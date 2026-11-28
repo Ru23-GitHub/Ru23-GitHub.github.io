@@ -96,6 +96,13 @@
       go: ['#shelf', 'The Shelf']
     },
     {
+      id: 'floppy',
+      keys: [[6,'floppy disk'],[6,'why a floppy'],[5,'floppy'],[5,'last character'],[5,'last thing'],[4,'emoji'],[4,'emojis'],[4,'pictograph'],[4,'pictographs'],[4,'diskette'],[4,'disk'],[3,'save icon'],[3,'ends'],[3,'punctuation'],[2,'icon']],
+      src: 'bio',
+      a: 'His bio ends on a picture rather than a word: U+1F4BE, which Unicode names <em>floppy disk</em>, closing the clause &ldquo;and collecting retro tech&rdquo;. It is the only storage medium among the eleven pictographs in that paragraph &mdash; and not one of the six machines he actually owns has ever read a floppy. Between them they take a compact cassette and three kinds of cartridge. He is not claiming otherwise; it is the save icon, and the obvious shorthand for old computing.',
+      go: ['#label', 'The Label']
+    },
+    {
       id: 'karaoke',
       keys: [[6,'what does he sing'],[5,'favourite song'],[5,'favorite song'],[4,'karaoke'],[4,'sings'],[4,'sing'],[4,'singing'],[4,'keshi'],[4,'setlist'],[3,'songs'],[3,'song'],[3,'music'],[3,'band'],[2,'favourite'],[2,'favorite']],
       src: 'email',

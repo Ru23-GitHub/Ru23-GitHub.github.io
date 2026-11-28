@@ -92,7 +92,8 @@
     sieve: 'ai',
     heart: '__whole',
     night: '__other',
-    edit: '__whole'
+    edit: '__whole',
+    label: 'retro'
   };
 
   /* The page's own table of contents, which is the navigator at the top:

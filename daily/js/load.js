@@ -1,4 +1,4 @@
-/* The loader — nineteen sections' stylesheets and eighteen sections'
+/* The loader — twenty sections' stylesheets and nineteen sections'
    scripts, fetched when you get near them
    ----------------------------------------------------------------------
    Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
@@ -12,7 +12,8 @@
    and #edit an eighteenth as of the 25th. #card, added on the 26th,
    is the nineteenth stylesheet and has no script of its own — the
    first entry here to use the css-only path, which this file has
-   always supported and nothing had exercised.
+   always supported and nothing had exercised. #label is the
+   nineteenth script and the twentieth stylesheet as of the 28th.
    The deleted #type stayed registered in this file for a night after its
    two files were gone — harmless, because the block below drops any
    entry whose section is not in the document, but it was dead config and
@@ -44,22 +45,23 @@
    those bytes — just under 70% of the page's stylesheet weight, held in
    front of a visitor who came for his name, his face, his bio and his
    three contact links, none of which any of the eighteen touches.
-   Those nineteen now arrive the same way their scripts do. (Thirteen on
+   Those twenty now arrive the same way their scripts do. (Thirteen on
    the day this was written; #chime made it fourteen on 11 November,
    #sieve fifteen on the 14th and #heart sixteen on the 19th. #type was a
    seventeenth on the 21st and went again on the 22nd, #night is the
    seventeenth as of the 23rd, #edit the eighteenth as of the 25th and
-   #card the nineteenth as of the 26th.)
+   #card the nineteenth as of the 26th and #label the twentieth as of
+   the 28th.)
 
    What stays in the <head>, and why: style, intro, reveal, panel, rail,
-   front, prov, theme. 42,859 bytes. Those are the page, the animation
+   front, prov, theme. 42,857 bytes. Those are the page, the animation
    of his name, the reveal rule every section shares, the shared panel
    chrome, the navigator that carries his contact links, the control
    under his bio, the provenance disclosures, and the theme — which is
    to say, everything a visitor sees before scrolling, plus the three
    small shared files a deferred section would otherwise have to wait
-   for twice. (panel.css is 3,651 bytes and is used by fourteen of the
-   nineteen — the five that want none of it are #source, #post, #heart,
+   for twice. (panel.css is 3,651 bytes and is used by fifteen of the
+   twenty — the five that want none of it are #source, #post, #heart,
    #edit and #card, each of which is a passage of prose rather than an
    instrument; it is still cheaper to hold the file than to work out who
    needs it. Recounted in the browser on 26 November 2026: this read
@@ -68,20 +70,20 @@
 
    Why this is safe, rather than clever:
 
-     - Every one of the eighteen scripts is an IIFE that looks its own
+     - Every one of the nineteen scripts is an IIFE that looks its own
        section up by id and returns if it is absent. None of them reads
        another's globals — every window.__x in js/ is a self-reference —
        so they can arrive in any order, late, or never.
-     - Every one of the nineteen stylesheets is scoped to its own
+     - Every one of the twenty stylesheets is scoped to its own
        section: an id selector, or a class prefix no other file uses.
        The only rules any of them puts on :root are three private custom
        properties read nowhere outside the section that declares them.
-       So none of the nineteen can change the look of anything that is
+       So none of the twenty can change the look of anything that is
        already on screen, which is the property that makes deferring
        them safe at all. If that ever stops being true of a new file,
        this is the paragraph it breaks.
      - Each link is inserted immediately before the <noscript> in the
-       <head> that lists all nineteen, not appended to the body. The
+       <head> that lists all twenty, not appended to the body. The
        cascade therefore holds exactly: after the seven that block, and
        before theme.css, which is where they were written.
      - A section's stylesheet is requested first and its script follows
@@ -97,18 +99,20 @@
        no-JavaScript version, and that version was designed rather than
        left over. Its prose is dressed by style.css either way.
      - With JavaScript off, nothing here runs and the browser applies
-       all nineteen out of the <noscript> itself. The page is then
+       all twenty out of the <noscript> itself. The page is then
        exactly what it was before 2026-11-06: every byte, up front.
 
    What it does NOT do is make the page smaller. Read to the bottom and
    you have fetched every byte you used to fetch. What it does is
    decline to spend them on somebody who came for the bio. Of the
-   459,872 bytes of stylesheet and script this page can ask for, an
+   479,085 bytes of stylesheet and script this page can ask for, an
    arrival that reads his name, his photo, his paragraph and his contact
-   links and then leaves now takes 90,660 — 42,857 of blocking
-   stylesheet, 42,492 of script in the <head>, and card.css at 5,311
+   links and then leaves now takes 90,709 — 42,857 of blocking
+   stylesheet, 42,541 of script in the <head>, and card.css at 5,311
    because #card sits inside the 1200px lead. Before 6 November the same
-   arrival took the lot.
+   arrival took the lot. #label added 18,319 bytes to the grand total on
+   28 November and 49 to the arrival, every one of those 49 this file
+   getting longer — which is the loader doing what it says.
 
    That middle figure fell by a quarter on 26 November, for a reason
    that has nothing to do with this file: #card went in between #about
@@ -142,6 +146,10 @@
    read 453,326 the day before, and css/card.css is 5,311 bytes of the
    difference — the rest is the three comment edits of this morning and
    this file getting longer again.
+   Recounted on 28 November, with #label: the grand total read 459,872
+   the day before, and css/label.css and js/label.js are 18,319 of the
+   19,213 difference; the remaining 894 are this comment, one answer
+   added to js/ask.js and one line added to js/source.js.
    Every figure above is the settled one, and will not stay that way.)
 
    Three limitations, stated rather than hidden. Text a section's script
@@ -154,7 +162,7 @@
    beforeprint, which for a script is merely late but for a stylesheet
    is a race the dialog can win — a first print from a cold load may set
    some sections in the browser's own default. A second print gets
-   everything. That is the honest cost of the nineteen, and it is worth
+   everything. That is the honest cost of the twenty, and it is worth
    it. */
 (function () {
   'use strict';
@@ -181,7 +189,8 @@
     sieve: { css: 'sieve.css', js: 'sieve.js' },
     heart: { css: 'heart.css', js: 'heart.js' },
     night: { css: 'night.css', js: 'night.js' },
-    edit: { css: 'edit.css', js: 'edit.js' }
+    edit: { css: 'edit.css', js: 'edit.js' },
+    label: { css: 'label.css', js: 'label.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so
@@ -192,7 +201,7 @@
   var cssBase = jsBase.replace(/js\/$/, 'css/');
 
   /* Where a stylesheet goes: immediately before the <noscript> that
-     lists all nineteen, which is the position they were written in. If
+     lists all twenty, which is the position they were written in. If
      that element is ever removed, fall back to the end of <head>, which
      puts them after theme.css — a cascade this page does not currently
      depend on either way, and the <noscript> is there to keep it that

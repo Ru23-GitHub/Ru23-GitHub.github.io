@@ -1,0 +1,252 @@
+/* The Label — the picture at the end of his bio, against the shelf it
+   stands for
+   ----------------------------------------------------------------------
+   Added 2026-11-28 for 18 / #label.
+
+   The section holds one small instrument: five storage media, six of his
+   machines, and the question of which reads which. Everything it does is
+   set an attribute — data-on on five buttons, data-lit on six machine
+   chips — so the five formats and the machines that take them are
+   legible prose with JavaScript off, and the rig only ever adds the
+   checking.
+
+   The accent is iron oxide, #e59a5c, and the reason is not decoration:
+   four of the five media on this panel are coated in it. It is 7.2:1 on
+   --panel-top (#1c1f27), 8.1:1 on --panel-bottom and 5.7:1 on the
+   lightest surface it lands on (#2a3040), and it is never the only
+   carrier of state — a lit machine also gains a filled dot and a word in
+   the status line, and the one medium nothing reads is drawn with a
+   dashed rule as well as a different colour. */
+
+#label{
+  background:var(--bg-alt);
+  border-top:1px solid var(--border);
+}
+
+.lb-intro,
+.lb-claim,
+.lb-close,
+.lb-shorthand{ max-width:66ch; }
+
+/* The glyph as he typed it, shown at reading size rather than as an
+   ornament: it is the subject of the sentence around it. */
+.lb-glyph{
+  font-size:1.35em;
+  line-height:1;
+  vertical-align:-.12em;
+}
+
+.lb-cp{
+  font-family:var(--mono);
+  font-size:.86em;
+  letter-spacing:0;
+  padding:1px 6px;
+  border-radius:var(--radius-sm);
+  background:rgba(22,24,29,.06);
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* ---------- the no-JavaScript list, which is also the find-in-page copy ---------- */
+
+.lb-plain{
+  list-style:none;
+  margin:var(--space-s) 0 0;
+  padding:0;
+  display:grid;
+  gap:8px;
+  max-width:66ch;
+}
+
+.lb-plain li{
+  padding-left:14px;
+  border-left:2px solid var(--border);
+  font-size:var(--fs-base);
+  line-height:1.55;
+}
+
+.lb-plain li[data-none="true"]{ border-left-style:dashed; }
+
+.lb-plain b{ font-weight:600; }
+
+/* ---------- the rig ---------- */
+
+.lb-rig{
+  --panel-accent:#e59a5c;
+  --panel-accent-soft:rgba(229,154,92,.7);
+  --panel-btn-on-top:#5a3418;
+  --panel-btn-on-bottom:#432512;
+  margin:var(--space-m) 0 var(--space-s);
+}
+
+.lb-rig-head{
+  margin:0 0 12px;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+/* ---------- the five media ---------- */
+
+.lb-media{
+  margin:0 0 16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(146px, 1fr));
+  gap:10px;
+}
+
+.lb-pick{
+  font:inherit;
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-rows:auto auto auto;
+  gap:7px;
+  justify-items:center;
+  text-align:center;
+  padding:12px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--panel-line);
+  background:rgba(255,255,255,.03);
+  color:var(--panel-ink);
+  cursor:pointer;
+}
+
+.lb-pick:hover{ border-color:rgba(255,255,255,.34); }
+
+.lb-pick[aria-pressed="true"]{
+  border-color:var(--panel-accent);
+  background:rgba(229,154,92,.1);
+  box-shadow:inset 0 0 0 1px rgba(229,154,92,.3);
+}
+
+/* The one medium nothing on his shelf reads is dashed whether it is
+   picked or not, so the odd one out is not carried by colour alone. */
+.lb-pick[data-none="true"]{ border-style:dashed; }
+
+.lb-art{
+  width:62px;
+  height:52px;
+  display:block;
+}
+
+.lb-art .lb-body{
+  fill:#2b3140;
+  stroke:var(--panel-dim);
+  stroke-width:1.4;
+}
+
+.lb-art .lb-label{ fill:rgba(255,255,255,.14); }
+.lb-art .lb-metal{ fill:var(--panel-dim); }
+.lb-art .lb-hole{ fill:#11131a; }
+
+.lb-pick[aria-pressed="true"] .lb-art .lb-body{
+  stroke:var(--panel-accent);
+  fill:#3a2a1c;
+}
+
+.lb-pick[aria-pressed="true"] .lb-art .lb-metal{ fill:var(--panel-accent); }
+
+.lb-pick-n{
+  font-size:var(--fs-base);
+  font-weight:600;
+  line-height:1.3;
+}
+
+.lb-pick-m{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:0;
+  color:var(--panel-dim);
+}
+
+/* ---------- his six machines ---------- */
+
+.lb-shelf-head{
+  margin:0 0 8px;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.lb-machines{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.lb-machine{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:var(--radius-pill);
+  border:1px solid var(--panel-line);
+  background:rgba(255,255,255,.03);
+  font-size:var(--fs-base);
+  color:var(--panel-dim);
+}
+
+.lb-machine[data-lit="true"]{
+  border-color:rgba(229,154,92,.45);
+  background:rgba(229,154,92,.12);
+  color:var(--panel-ink);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .lb-machine,
+  .lb-pick{ transition:background-color 160ms, border-color 160ms, color 160ms; }
+}
+
+/* The dot is the second, non-colour carrier of the same state. */
+.lb-mdot{
+  width:10px; height:10px;
+  border-radius:50%;
+  border:2px solid var(--panel-dim);
+  background:transparent;
+  flex:none;
+}
+
+.lb-machine[data-lit="true"] .lb-mdot{
+  border-color:var(--panel-accent);
+  background:var(--panel-accent);
+  box-shadow:0 0 8px 2px var(--panel-accent-soft);
+}
+
+/* ---------- the readout ---------- */
+
+.lb-say{
+  margin:14px 0 0;
+  padding-top:12px;
+  border-top:1px solid var(--panel-line);
+  font-size:var(--fs-base);
+  line-height:1.55;
+  color:var(--panel-ink);
+  min-height:3.4em;
+  max-width:62ch;
+}
+
+.lb-say b{ color:var(--panel-accent); font-weight:600; }
+
+.lb-tally{
+  margin:12px 0 0;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:0;
+  color:var(--panel-dim);
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width:520px){
+  .lb-media{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .lb-pick{ padding:10px 8px; }
+  .lb-art{ width:52px; height:44px; }
+  .lb-pick-n{ font-size:var(--fs-md); }
+  .lb-machine{ font-size:var(--fs-md); padding:6px 10px; }
+}
