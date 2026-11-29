@@ -172,6 +172,13 @@
       a: 'Fifty-three words, eleven emoji, one full stop and one comma. Take the pictures out and his sentences stop dividing &mdash; the emoji are doing most of the punctuation. There is a control under his bio that shows the same paragraph three ways.',
       go: ['#source', 'The Source']
     },
+    {
+      id: 'colors',
+      keys: [[6,'what color does he use'],[6,'favourite colour'],[6,'favorite color'],[5,'green heart'],[5,'blue heart'],[5,'his colors'],[5,'his colours'],[4,'color'],[4,'colour'],[4,'colors'],[4,'colours'],[4,'hex'],[4,'hexadecimal'],[4,'palette'],[3,'accent'],[3,'green'],[3,'blue'],[3,'swatch']],
+      src: 'bio',
+      a: 'Nine times, and in two different ways. Seven are hexadecimal, in one rule of his stylesheet &mdash; the stops each letter of his name runs through on its way up the screen, ending on <code>#1733ff</code>, which is also the single accent color of his site. The other two are words: the green heart and the blue heart in the clause about the Pacific Northwest. Those two have no value written anywhere in his repository, so whatever green and whatever blue you are seeing came from the device you are reading this on and not from him.',
+      go: ['#palette', 'The Palette']
+    },
 
     /* ---------- the ones with no answer ----------
        In the table on purpose. Each says what is known, what was asked,
@@ -217,7 +224,7 @@
       keys: [[6,'how old is he'],[5,'is he single'],[4,'girlfriend'],[4,'boyfriend'],[4,'married'],[4,'partner'],[4,'wife'],[4,'husband'],[4,'birthday'],[4,'religion'],[4,'politics'],[3,'family'],[3,'kids'],[3,'children'],[3,'dating'],[3,'age'],[3,'born'],[2,'old']],
       src: 'none',
       a: 'Nothing on this page says, and nothing on this page is going to guess. Everything here traces to one paragraph he wrote, the repository he published, or two emails he answered &mdash; and none of the three mentions any of that.',
-      go: ['#known', 'the seventeen']
+      go: ['#known', 'the nineteen']
     },
     {
       id: 'loves',
@@ -306,7 +313,7 @@
       em.textContent = '“' + String(asked).trim() + '”';
       p.appendChild(em);
       p.appendChild(document.createTextNode(
-        ' matches nothing in the seventeen things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the seventeen below.'
+        ' matches nothing in the nineteen things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the nineteen below.'
       ));
       chip.setAttribute('data-src', 'none');
       chip.textContent = SRC.none;

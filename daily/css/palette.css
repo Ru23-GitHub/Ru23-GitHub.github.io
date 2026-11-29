@@ -1,0 +1,277 @@
+/* The Palette — nine colors of his, and which two have no value
+   ----------------------------------------------------------------------
+   Added 2026-11-29. Scoped entirely to #palette: every selector below is
+   inside that id, so this sheet is safe to defer (js/load.js) and cannot
+   reach anything already painted.
+
+   The seven hex values his stylesheet names are swatched with his own
+   strings, written into the markup as --pl-hex on each row and read back
+   by the script. The two hearts have no hex anywhere in his repository,
+   which is the finding, so their swatches are the two characters
+   themselves at display size, drawn by whatever emoji face the reader
+   has — the one place on this page where the visitor's device is doing
+   the painting rather than a file. */
+
+#palette .pl-intro,
+#palette .pl-claim,
+#palette .pl-close{
+  max-width:62ch;
+  margin:0 0 1.1em;
+}
+
+#palette .pl-claim{
+  font-size:clamp(17px, 2.4vw, 20px);
+  line-height:1.5;
+}
+
+#palette .pl-cp{
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+#palette .pl-glyph{
+  font-size:1.35em;
+  line-height:1;
+}
+
+/* ---------- the static table: his nine, no script needed ----------
+
+   This is the whole finding without JavaScript. Seven rows carrying his
+   own hex strings, then two rows that carry a glyph where the hex would
+   be — because there is no hex. */
+
+#palette .pl-plain{
+  list-style:none;
+  margin:0 0 var(--space-m);
+  padding:0;
+  border-top:1px solid var(--border);
+}
+
+#palette .pl-plain li{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(10px, 2vw, 16px);
+  padding:11px 2px;
+  border-bottom:1px solid var(--border);
+}
+
+#palette .pl-chip{
+  width:44px;
+  height:28px;
+  border-radius:var(--radius-sm);
+  background:var(--pl-hex, var(--bg-alt));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  line-height:1;
+}
+
+#palette .pl-plain li[data-none] .pl-chip{
+  background:var(--bg-alt);
+  box-shadow:inset 0 0 0 1px var(--border);
+}
+
+#palette .pl-where{
+  font-size:var(--fs-md);
+  color:var(--muted);
+  min-width:0;
+}
+
+#palette .pl-where b{ color:var(--text); font-weight:600; }
+
+#palette .pl-val{
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--text);
+  text-align:right;
+  white-space:nowrap;
+}
+
+#palette .pl-plain li[data-none] .pl-val{
+  color:var(--muted);
+  font-family:var(--sans);
+  font-style:italic;
+}
+
+/* ---------- the rig ---------- */
+
+#palette .pl-rig{
+  --panel-accent:#8fd6a8;        /* his green heart's neighbourhood, not a
+                                    measurement: the lit colour of the
+                                    console, chosen to sit beside both
+                                    hearts without competing with either */
+  --panel-accent-soft:rgba(143,214,168,.7);
+  margin:0 0 var(--space-m);
+}
+
+#palette .pl-rig-head{
+  margin:0 0 4px;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+#palette .pl-sub{
+  margin:0 0 18px;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  max-width:56ch;
+}
+
+/* The two measured hearts, side by side and large. */
+
+#palette .pl-pair{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+  gap:clamp(12px, 2.4vw, 20px);
+  margin:0 0 22px;
+}
+
+#palette .pl-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px;
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,.04);
+  box-shadow:inset 0 0 0 1px var(--panel-line);
+}
+
+#palette .pl-card-glyph{
+  font-size:46px;
+  line-height:1;
+  flex:none;
+}
+
+#palette .pl-card-k{
+  display:block;
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+#palette .pl-card-hex{
+  display:block;
+  font-family:var(--mono);
+  font-size:19px;
+  color:var(--panel-ink);
+  margin:2px 0 1px;
+}
+
+#palette .pl-card-meta{
+  display:block;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+}
+
+#palette .pl-swatch{
+  width:26px;
+  height:26px;
+  border-radius:7px;
+  flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+
+/* The nine, in a strip that reorders. */
+
+#palette .pl-strip{
+  list-style:none;
+  margin:0 0 16px;
+  padding:0;
+  /* A grid rather than a wrapping flex row: with nine cells and a row
+     that holds eight, the ninth was growing to the full width of the
+     panel and reading as a banner rather than a swatch. */
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(104px, 1fr));
+  gap:9px;
+}
+
+#palette .pl-strip li{
+  min-width:0;
+  border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.04);
+  box-shadow:inset 0 0 0 1px var(--panel-line);
+  padding:8px 9px 9px;
+}
+
+#palette .pl-bar{
+  height:30px;
+  border-radius:6px;
+  margin-bottom:7px;
+  background:var(--pl-fill, #555);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  line-height:1;
+}
+
+#palette .pl-strip li[data-measured] .pl-bar{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 2px var(--panel-accent);
+}
+
+#palette .pl-bar-hex{
+  display:block;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  color:var(--panel-ink);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* This one wraps rather than clipping: the measured rows carry a glyph
+   and the word "your device", which is longer than a keyframe
+   percentage and was being cut off mid-figure in a narrow column. */
+#palette .pl-bar-k{
+  display:block;
+  font-size:var(--fs-xs);
+  line-height:1.35;
+  color:var(--panel-dim);
+}
+
+/* Reordering is a repaint of nine labels; it gets a transition only if
+   the visitor has not asked for less motion. */
+@media (prefers-reduced-motion: no-preference){
+  #palette .pl-strip li{ transition:background .18s ease; }
+}
+
+#palette .pl-order{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 0 16px;
+}
+
+#palette .pl-say{
+  margin:0;
+  font-size:var(--fs-md);
+  line-height:1.6;
+  color:var(--panel-ink);
+  max-width:62ch;
+}
+
+#palette .pl-say b{ color:#fff; }
+
+#palette .pl-note{
+  margin:10px 0 0;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  max-width:62ch;
+}
+
+@media (max-width:420px){
+  #palette .pl-plain li{
+    grid-template-columns:36px minmax(0,1fr);
+    row-gap:4px;
+  }
+  #palette .pl-chip{ width:36px; height:24px; font-size:18px; }
+  #palette .pl-val{ grid-column:2; text-align:left; }
+  #palette .pl-card-glyph{ font-size:38px; }
+}

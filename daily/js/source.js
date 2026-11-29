@@ -93,7 +93,8 @@
     heart: '__whole',
     night: '__other',
     edit: '__whole',
-    label: 'retro'
+    label: 'retro',
+    palette: 'pnw'
   };
 
   /* The page's own table of contents, which is the navigator at the top:
