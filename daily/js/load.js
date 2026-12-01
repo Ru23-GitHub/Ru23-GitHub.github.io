@@ -1,5 +1,5 @@
-/* The loader — twenty-one sections' stylesheets and twenty sections'
-   scripts, fetched when you get near them
+/* The loader — twenty-two sections' stylesheets and twenty-one
+   sections' scripts, fetched when you get near them
    ----------------------------------------------------------------------
    Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
    stylesheets too. No section of its own; this file is plumbing.
@@ -15,7 +15,8 @@
    always supported and nothing had exercised. #label is the
    nineteenth script and the twentieth stylesheet as of the 28th, and
    #palette the twentieth script and the twenty-first stylesheet as of
-   the 29th.
+   the 29th, and #screens the twenty-first script and the twenty-second
+   stylesheet as of 1 December.
    The deleted #type stayed registered in this file for a night after its
    two files were gone — harmless, because the block below drops any
    entry whose section is not in the document, but it was dead config and
@@ -47,16 +48,17 @@
    those bytes — just under 70% of the page's stylesheet weight, held in
    front of a visitor who came for his name, his face, his bio and his
    three contact links, none of which any of the eighteen touches.
-   Those twenty now arrive the same way their scripts do. (Thirteen on
+   Those twenty-one now arrive the same way their scripts do. (Thirteen on
    the day this was written; #chime made it fourteen on 11 November,
    #sieve fifteen on the 14th and #heart sixteen on the 19th. #type was a
    seventeenth on the 21st and went again on the 22nd, #night is the
    seventeenth as of the 23rd, #edit the eighteenth as of the 25th and
    #card the nineteenth as of the 26th, #label the twentieth as of
-   the 28th and #palette the twenty-first as of the 29th.)
+   the 28th, #palette the twenty-first as of the 29th and #screens the
+   twenty-second as of 1 December.)
 
    What stays in the <head>, and why: style, intro, reveal, panel, rail,
-   front, prov, theme. 42,857 bytes. Those are the page, the animation
+   front, prov, theme. 42,859 bytes. Those are the page, the animation
    of his name, the reveal rule every section shares, the shared panel
    chrome, the navigator that carries his contact links, the control
    under his bio, the provenance disclosures, and the theme — which is
@@ -72,11 +74,11 @@
 
    Why this is safe, rather than clever:
 
-     - Every one of the twenty scripts is an IIFE that looks its own
+     - Every one of the twenty-one scripts is an IIFE that looks its own
        section up by id and returns if it is absent. None of them reads
        another's globals — every window.__x in js/ is a self-reference —
        so they can arrive in any order, late, or never.
-     - Every one of the twenty-one stylesheets is scoped to its own
+     - Every one of the twenty-two stylesheets is scoped to its own
        section: an id selector, or a class prefix no other file uses.
        The only rules any of them puts on :root are three private custom
        properties read nowhere outside the section that declares them.
@@ -85,7 +87,7 @@
        them safe at all. If that ever stops being true of a new file,
        this is the paragraph it breaks.
      - Each link is inserted immediately before the <noscript> in the
-       <head> that lists all twenty-one, not appended to the body. The
+       <head> that lists all twenty-two, not appended to the body. The
        cascade therefore holds exactly: after the seven that block, and
        before theme.css, which is where they were written.
      - A section's stylesheet is requested first and its script follows
@@ -101,20 +103,26 @@
        no-JavaScript version, and that version was designed rather than
        left over. Its prose is dressed by style.css either way.
      - With JavaScript off, nothing here runs and the browser applies
-       all twenty-one out of the <noscript> itself. The page is then
+       all twenty-two out of the <noscript> itself. The page is then
        exactly what it was before 2026-11-06: every byte, up front.
 
    What it does NOT do is make the page smaller. Read to the bottom and
    you have fetched every byte you used to fetch. What it does is
    decline to spend them on somebody who came for the bio. Of the
-   504,981 bytes of stylesheet and script this page can ask for, an
+   534,945 bytes of stylesheet and script this page can ask for, an
    arrival that reads his name, his photo, his paragraph and his contact
-   links and then leaves now takes 92,099 — 42,857 of blocking
+   links and then leaves now takes 92,101 — 42,859 of blocking
    stylesheet, 43,931 of script in the <head>, and card.css at 5,311
    because #card sits inside the 1200px lead. Before 6 November the same
    arrival took the lot. #palette added 23,266 bytes to the grand total
    on 29 November and 837 to the arrival, every one of those 837 this
    file getting longer — which is the loader doing what it says.
+   #screens added 27,588 on 1 December and two bytes to the arrival, and
+   those two are not this file at all: they are a comment in
+   css/style.css that counts the deferred sheets. The set of files such
+   an arrival requests is unchanged, which is why that figure is
+   arithmetic today rather than a fresh headless measurement — the
+   measurement is what established which files they are.
 
    That middle figure fell by a quarter on 26 November, for a reason
    that has nothing to do with this file: #card went in between #about
@@ -161,6 +169,11 @@
    what they were before #label, and the <script> comment at the foot of
    index.html said eighteen and nineteen, which is what they were before
    that. Both are corrected above and in the markup.
+   Recounted on 1 December, with #screens: the grand total read 504,981
+   on 29 November, and css/screens.css and js/screens.js are 27,588 of
+   the 29,964 difference; the remaining 2,376 are this comment, the two
+   bytes in css/style.css, one line in js/source.js filing the new
+   section, and the count edits in the <head>.
    Every figure above is the settled one, and will not stay that way.)
 
    Three limitations, stated rather than hidden. Text a section's script
@@ -202,7 +215,8 @@
     night: { css: 'night.css', js: 'night.js' },
     edit: { css: 'edit.css', js: 'edit.js' },
     label: { css: 'label.css', js: 'label.js' },
-    palette: { css: 'palette.css', js: 'palette.js' }
+    palette: { css: 'palette.css', js: 'palette.js' },
+    screens: { css: 'screens.css', js: 'screens.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so

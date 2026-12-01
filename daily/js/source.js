@@ -94,7 +94,8 @@
     night: '__other',
     edit: '__whole',
     label: 'retro',
-    palette: 'pnw'
+    palette: 'pnw',
+    screens: 'retro'
   };
 
   /* The page's own table of contents, which is the navigator at the top:

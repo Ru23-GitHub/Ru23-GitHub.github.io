@@ -224,7 +224,7 @@
       keys: [[6,'how old is he'],[5,'is he single'],[4,'girlfriend'],[4,'boyfriend'],[4,'married'],[4,'partner'],[4,'wife'],[4,'husband'],[4,'birthday'],[4,'religion'],[4,'politics'],[3,'family'],[3,'kids'],[3,'children'],[3,'dating'],[3,'age'],[3,'born'],[2,'old']],
       src: 'none',
       a: 'Nothing on this page says, and nothing on this page is going to guess. Everything here traces to one paragraph he wrote, the repository he published, or two emails he answered &mdash; and none of the three mentions any of that.',
-      go: ['#known', 'the nineteen']
+      go: ['#known', 'the twenty']
     },
     {
       id: 'loves',
@@ -246,6 +246,13 @@
       src: 'none',
       a: 'No idea. His bio names four things he does with his free time &mdash; traveling, cooking, karaoke and collecting retro tech &mdash; and an animal is not one of them. That is not evidence of absence, and this page will not treat it as any.',
       go: ['#source', 'The Source']
+    },
+    {
+      id: 'photo',
+      keys: [[6,'what does he look like'],[6,'his photograph'],[5,'his photo'],[5,'the photo'],[5,'his picture'],[5,'his face'],[4,'photo'],[4,'photograph'],[4,'picture'],[4,'headshot'],[4,'portrait'],[4,'profile picture'],[3,'image'],[3,'pixels'],[3,'resolution']],
+      src: 'repo',
+      a: 'There is exactly one picture of him on this domain &mdash; <code>images/profile.jpg</code>, 900&times;900, square, at the top of this page and of his own &mdash; and it arrived in the very first commit, an hour before he wrote a word about himself. It is also the heaviest single file he ever shipped. What it is not is small: 810,000 pixels, against 221,184 on every screen in his retro collection added together. Where it was taken this page cannot say; the file carries no location data, and guessing is not allowed here.',
+      go: ['#screens', 'The Screens']
     }
   ];
 
@@ -313,7 +320,7 @@
       em.textContent = '“' + String(asked).trim() + '”';
       p.appendChild(em);
       p.appendChild(document.createTextNode(
-        ' matches nothing in the nineteen things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the nineteen below.'
+        ' matches nothing in the twenty things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the twenty below.'
       ));
       chip.setAttribute('data-src', 'none');
       chip.textContent = SRC.none;

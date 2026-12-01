@@ -1,0 +1,241 @@
+/* The Screens — his face at the resolution of the things he collects
+   ----------------------------------------------------------------------
+   Added 2026-12-01 with #screens. Scoped to that section: every selector
+   below is either #screens or the .scr- prefix, which no other file in
+   this directory uses. That is what lets js/load.js fetch this sheet on
+   approach rather than in the <head>.
+
+   The one rule doing real work is image-rendering:pixelated. A 160x144
+   canvas stretched to 300px of column has to show 160 squares and not a
+   smooth gradient, or the section is a lie about what the hardware could
+   draw. Everything else here is a dark console in the shared .panel
+   idiom and a grid that collapses to one column on a phone. */
+
+#screens .scr-intro{ color:var(--muted); max-width:62ch; }
+#screens .scr-intro strong{ color:var(--text); }
+
+#screens .scr-rig{
+  --panel-top:#1b2026;
+  --panel-bottom:#0f1317;
+  --panel-accent:#9bbc0f;      /* the lightest of the four DMG greens */
+  --panel-accent-soft:rgba(155,188,15,.55);
+  --panel-btn-on-top:#36431a;
+  --panel-btn-on-bottom:#262f12;
+  margin-top:var(--space-m);
+}
+
+#screens .scr-grid{
+  display:grid;
+  gap:clamp(18px, 3vw, 28px);
+  grid-template-columns:1fr;
+  margin:0 0 var(--space-m);
+}
+@media (min-width:620px){
+  #screens .scr-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (min-width:900px){
+  #screens .scr-grid{ grid-template-columns:1fr 1fr 1fr; }
+}
+
+#screens .scr-tile{
+  --scr-w:100%;
+  margin:0;
+  min-width:0;
+}
+
+#screens .scr-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 8px;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+#screens .scr-name{ color:var(--panel-ink); font-weight:600; }
+#screens .scr-year{ font-family:var(--mono); letter-spacing:0; flex:none; }
+
+/* The screen itself. The bezel is the dark frame; the canvas inside it
+   is the panel. width comes from --scr-w so the one control on this
+   section can size every tile by its real pixel count. */
+#screens .scr-shell{
+  width:var(--scr-w);
+  max-width:100%;
+  padding:7px;
+  border-radius:7px;
+  background:#07090b;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    inset 0 2px 8px rgba(0,0,0,.8);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  #screens .scr-shell{ transition:width 220ms ease; }
+}
+
+#screens .scr-canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;   /* older Firefox; the line above wins where both are known */
+  background:#000;
+  border-radius:2px;
+}
+
+/* The frontlit pair. A faint lift along the top edge of the glass, which
+   is what a frontlight looked like — not a brighter picture, since the
+   pixels under it are byte-identical and the caption says so. */
+#screens .scr-shell.is-lit{
+  background:#0a0e11;
+  box-shadow:
+    inset 0 0 0 1px rgba(190,220,255,.16),
+    inset 0 2px 8px rgba(0,0,0,.7),
+    0 0 18px rgba(150,190,230,.13);
+}
+
+#screens .scr-hinge{
+  height:clamp(7px, 1.6vw, 11px);
+  margin:0;
+  background:
+    linear-gradient(#0a0c0f, #15191e 45%, #0a0c0f);
+  border-radius:2px;
+}
+
+#screens .scr-shell-none{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:10/9;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,.035) 0 6px,
+      transparent 6px 12px),
+    #0b0d10;
+}
+
+#screens .scr-none{
+  margin:0;
+  font-family:var(--mono);
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:#5d6577;
+}
+
+#screens .scr-read{
+  margin:10px 0 8px;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:2px 10px;
+  font-size:var(--fs-xs);
+}
+#screens .scr-read > div{ display:contents; }
+#screens .scr-read dt{
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  min-width:0;
+}
+#screens .scr-read dd{
+  margin:0;
+  font-family:var(--mono);
+  letter-spacing:0;
+  color:var(--panel-ink);
+  text-align:right;
+  white-space:nowrap;
+}
+
+#screens .scr-tile figcaption{
+  margin:0;
+  font-size:var(--fs-md);
+  line-height:1.5;
+  color:var(--panel-dim);
+}
+
+/* The source plate — his photograph as it actually is, for scale. It is
+   the second reference to images/profile.jpg on this page and is meant
+   to be: the whole section is an argument about that one file. */
+#screens .scr-src{
+  display:grid;
+  gap:clamp(14px, 3vw, 24px);
+  grid-template-columns:1fr;
+  align-items:center;
+  padding:clamp(14px, 2.4vw, 20px);
+  margin:0 0 var(--space-m);
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+@media (min-width:520px){
+  #screens .scr-src{ grid-template-columns:auto 1fr; }
+}
+
+#screens .scr-src img{
+  width:clamp(104px, 22vw, 150px);
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:6px;
+  image-rendering:auto;
+}
+
+#screens .scr-src p{ margin:0; color:var(--panel-dim); font-size:var(--fs-md); }
+#screens .scr-src p strong{ color:var(--panel-ink); }
+#screens .scr-src .scr-src-k{
+  display:block;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  margin-bottom:4px;
+}
+#screens .scr-src-n{ font-family:var(--mono); letter-spacing:0; color:var(--panel-ink); }
+
+#screens .scr-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+
+#screens .scr-status{
+  margin:10px 0 0;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  min-height:1.5em;
+}
+
+#screens .scr-verdict{
+  margin:var(--space-m) 0 0;
+  max-width:62ch;
+  color:var(--muted);
+}
+#screens .scr-verdict strong{ color:var(--text); }
+
+/* The no-JavaScript fallback: the same six machines as a plain list,
+   with the figures that do not need a canvas to be true. */
+#screens .scr-list{
+  list-style:none;
+  margin:var(--space-m) 0 0;
+  padding:0;
+  display:grid;
+  gap:8px;
+  grid-template-columns:1fr;
+  max-width:62ch;
+}
+#screens .scr-list li{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  justify-content:space-between;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-size:var(--fs-base);
+}
+#screens .scr-list b{ font-weight:600; }
+#screens .scr-list span{ font-family:var(--mono); font-size:var(--fs-md); color:var(--muted); }
