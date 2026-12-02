@@ -1,0 +1,186 @@
+/* The Seam — section 21
+   ----------------------------------------------------------------------
+   Added 2026-12-02. Every rule here is scoped to #seam.
+
+   The shape the section wants: two lists of his, side by side, with the
+   two words they share straddling the gap between them. So the panel is
+   three bands stacked — the shared words, the sentences each one sits
+   in, and underneath both of his vocabularies as chips, with the shared
+   two lit in each.
+
+   On a phone the two vocabularies stack, which is the right way round:
+   the sixteen-word list is short enough that it never looks stranded
+   under the fifty-three-word one.
+
+   Chips are a wrapping list of single words. Every one of them is a word
+   of his, so the fill is the same tint card.css uses to mark his words,
+   and the shared pair gets the panel accent. */
+
+#seam .sm-intro{ max-width:74ch; }
+
+#seam .sm-rig{
+  --panel-accent:#7ee0b0;
+  --panel-accent-soft:rgba(126,224,176,.65);
+  margin-top:var(--space-m);
+}
+
+/* ---------- the two words ---------- */
+
+#seam .sm-seam-head,
+#seam .sm-side-k,
+#seam .sm-card-head{
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  margin:0;
+}
+
+#seam .sm-picks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-s);
+  margin-top:10px;
+}
+
+#seam .sm-pick{
+  font-family:var(--mono);
+  letter-spacing:0;
+  min-width:0;
+}
+
+/* ---------- the sentences each word sits in ---------- */
+
+#seam .sm-ctx{
+  display:grid;
+  gap:var(--space-s);
+  margin-top:var(--space-m);
+}
+
+@media (min-width: 720px){
+  #seam .sm-ctx{ grid-template-columns:1fr 1fr; align-items:start; }
+}
+
+#seam .sm-card{
+  padding:14px 16px;
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+}
+
+#seam .sm-card-head{ margin-bottom:8px; }
+
+#seam .sm-quote{
+  margin:0 0 6px;
+  color:var(--panel-ink);
+  /* His sentences, so the reading face rather than the display one, and
+     a hanging quote mark would imply an edit that is not there. */
+  font-family:var(--sans);
+}
+
+#seam .sm-quote:last-child{ margin-bottom:0; }
+
+#seam .sm-mark{
+  background:transparent;
+  color:var(--panel-accent);
+  font-weight:700;
+  padding:0;
+  /* Marked text should still read as marked with colour alone removed. */
+  border-bottom:2px solid var(--panel-accent);
+}
+
+/* The fade on a context swap. 160ms, the same as the question box's. */
+#seam .sm-ctx{ opacity:1; }
+#seam .sm-ctx-in{ animation:sm-fade 160ms ease-out; }
+
+@keyframes sm-fade{ from{ opacity:0; } to{ opacity:1; } }
+
+@media (prefers-reduced-motion: reduce){
+  #seam .sm-ctx-in{ animation:none; }
+}
+
+/* ---------- his two vocabularies ---------- */
+
+#seam .sm-sides{
+  display:grid;
+  gap:var(--space-m);
+  margin-top:var(--space-m);
+  padding-top:var(--space-m);
+  border-top:1px solid var(--panel-line);
+}
+
+@media (min-width: 720px){
+  #seam .sm-sides{ grid-template-columns:1fr 1fr; }
+  /* The seam itself: one hairline between the two vocabularies. */
+  #seam .sm-side + .sm-side{
+    border-left:1px solid var(--panel-line);
+    padding-left:var(--space-m);
+  }
+}
+
+#seam .sm-side-head{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  align-items:baseline;
+  margin:0 0 10px;
+}
+
+#seam .sm-side-n{
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--panel-ink);
+}
+
+#seam .sm-cloud{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+#seam .sm-chip{
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  line-height:1.3;
+  padding:4px 8px;
+  border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.05);
+  border:1px solid transparent;
+  color:var(--panel-dim);
+}
+
+#seam .sm-chip-on{
+  color:var(--panel-ink);
+  background:rgba(126,224,176,.14);
+  border-color:var(--panel-accent);
+  font-weight:700;
+}
+
+#seam .sm-chip-on[data-sm-now]{
+  background:rgba(126,224,176,.30);
+}
+
+#seam .sm-status{
+  margin:var(--space-s) 0 0;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  min-height:1.4em;
+}
+
+/* ---------- the line about his replies, and the verdict ---------- */
+
+#seam .sm-mail,
+#seam .sm-verdict{ max-width:74ch; }
+
+#seam .sm-mail{
+  margin-top:var(--space-m);
+  padding-left:var(--space-s);
+  border-left:3px solid var(--border);
+  color:var(--muted);
+  font-size:var(--fs-md);
+}
+
+#seam .sm-verdict{ margin-top:var(--space-m); }

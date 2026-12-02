@@ -97,7 +97,7 @@
     },
     {
       id: 'floppy',
-      keys: [[6,'floppy disk'],[6,'why a floppy'],[5,'floppy'],[5,'last character'],[5,'last thing'],[4,'emoji'],[4,'emojis'],[4,'pictograph'],[4,'pictographs'],[4,'diskette'],[4,'disk'],[3,'save icon'],[3,'ends'],[3,'punctuation'],[2,'icon']],
+      keys: [[6,'floppy disk'],[6,'why a floppy'],[5,'floppy'],[5,'last character'],[5,'last thing'],[4,'pictograph'],[4,'pictographs'],[4,'diskette'],[4,'disk'],[3,'save icon'],[3,'ends'],[2,'icon']],
       src: 'bio',
       a: 'His bio ends on a picture rather than a word: U+1F4BE, which Unicode names <em>floppy disk</em>, closing the clause &ldquo;and collecting retro tech&rdquo;. It is the only storage medium among the eleven pictographs in that paragraph &mdash; and not one of the six machines he actually owns has ever read a floppy. Between them they take a compact cassette and three kinds of cartridge. He is not claiming otherwise; it is the save icon, and the obvious shorthand for old computing.',
       go: ['#label', 'The Label']
@@ -253,6 +253,13 @@
       src: 'repo',
       a: 'There is exactly one picture of him on this domain &mdash; <code>images/profile.jpg</code>, 900&times;900, square, at the top of this page and of his own &mdash; and it arrived in the very first commit, an hour before he wrote a word about himself. It is also the heaviest single file he ever shipped. What it is not is small: 810,000 pixels, against 221,184 on every screen in his retro collection added together. Where it was taken this page cannot say; the file carries no location data, and guessing is not allowed here.',
       go: ['#screens', 'The Screens']
+    },
+    {
+      id: 'seam',
+      keys: [[8,'bio and skills'],[8,'skills and bio'],[8,'words in common'],[7,'have in common'],[6,'the same word'],[6,'shared words'],[6,'overlap'],[6,'in common'],[5,'vocabulary'],[5,'two words']],
+      src: 'bio',
+      a: 'Two, and only two: <em>AI</em> and <em>learning</em>. Those are the only words appearing both in the fifty-three-word paragraph he wrote about himself and in the sixteen words of his skills list beside it. <em>AI</em> is no surprise &mdash; it is the one subject he calls an interest, and it is in two of the six skills. <em>Learning</em> is the other one: in the list it is the back half of <em>machine learning</em>, and in his own sentence it is the front of &ldquo;learning to cook without blowing up the kitchen&rdquo;. His two email replies share nothing with the list at all.',
+      go: ['#seam', 'The Seam']
     }
   ];
 
@@ -388,6 +395,38 @@
   if (nojs) nojs.hidden = true;
   rig.hidden = false;
 
+  /* ---------- the two figures the index states about itself ----------
+     The disclosure at the foot of #known says how many summary lines
+     there are and how long they come to. Both were typed until
+     2 December 2026, in a sentence claiming they were counted — so they
+     are counted here, off the lines as they stand in the document, by
+     the rule that sentence names: whitespace-separated runs containing
+     at least one letter or digit. #known is this file's section, so the
+     counting belongs here and nowhere else. */
+
+  var NUMS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
+              'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+              'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
+              'nineteen', 'twenty', 'twenty-one', 'twenty-two',
+              'twenty-three', 'twenty-four', 'twenty-five'];
+
+  function tally() {
+    var lines = [].slice.call(root.querySelectorAll('.kn-list .kn-fact'));
+    var words = 0;
+    lines.forEach(function (el) {
+      el.textContent.split(/\s+/).forEach(function (run) {
+        if (/[0-9A-Za-z]/.test(run)) words++;
+      });
+    });
+    return { lines: lines.length, words: words };
+  }
+
+  var counted = tally();
+  var nSlot = root.querySelector('[data-kn-n]');
+  var wSlot = root.querySelector('[data-kn-w]');
+  if (nSlot) nSlot.textContent = counted.lines < NUMS.length ? NUMS[counted.lines] : String(counted.lines);
+  if (wSlot) wSlot.textContent = String(counted.words);
+
   /* Self-reference only, for checking the table from the console: every
      suggestion and every key should resolve to the entry that owns it. */
   window.__ask = {
@@ -404,6 +443,7 @@
       });
       CHIPS.forEach(function (q) { if (!best(q)) bad.push('chip: ' + q + ' -> none'); });
       return bad.length ? bad : 'all ' + ENTRIES.length + ' entries resolve from their own keys';
-    }
+    },
+    tally: function () { return tally(); }
   };
 })();
