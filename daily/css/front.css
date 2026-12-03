@@ -20,7 +20,12 @@
 
    Everything here is progressive. The paragraph ships verbatim in the
    markup and js/front.js unhides the controls only once it has run, so
-   with the file removed #about is exactly what it was, plus the links. */
+   with the file removed #about is exactly what it was, plus the links.
+
+   Second job as of 2026-12-03: the .kw- block at the foot of this file,
+   which dresses the list of what is known about him. That list was its
+   own deferred section until that day. Its own header explains the
+   move. */
 
 .fd-head{
   display:flex;
@@ -160,5 +165,221 @@
   color:var(--accent);
 }
 
-/* ---------- footnote ---------- */
 
+/* ======================================================================
+   The list — everything known about him, at a line each
+   ----------------------------------------------------------------------
+   Was css/card.css, deferred, dressing a section of its own called
+   #card. On 3 December 2026 that section was folded into #about, and a
+   sheet for something inside #about cannot be deferred: it would arrive
+   after the first paint of the one block on this page a visitor came
+   for. So the rules live here, in a sheet that blocks, and card.css is
+   deleted.
+
+   Renamed .cd- to .kw- in the move. The list is no longer a card and
+   calling it one in the class names would be the only place left that
+   still said so.
+
+   Depth follows the rule css/theme.css keeps in both modes: the list is
+   a step back from the page it sits in, its rows a step forward from
+   the list. No animation of its own — the rows ride the page's shared
+   .reveal-stagger, which is already behind @supports and
+   prefers-reduced-motion: no-preference. */
+
+.kw{
+  margin-top:var(--space-l, 48px);
+  padding:var(--space-m) 0 0;
+  border-top:1px solid var(--border);
+
+  /* The tint marking his words. A private custom property on the block
+     rather than on :root. Dark mode needs a great deal more of it: 9%
+     of the accent over #141720 is invisible. */
+  --kw-tint: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .kw{
+    --kw-tint: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+:root[data-theme="dark"] .kw{
+  --kw-tint: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.kw-title{
+  font-size:clamp(19px, 2.8vw, 25px);
+  line-height:1.25;
+  margin:0 0 var(--space-s);
+  max-width:34ch;
+}
+
+.kw-sub{
+  margin:0;
+  max-width:68ch;
+  line-height:1.6;
+  color:var(--muted);
+}
+.kw-sub strong{ color:var(--text); }
+
+/* ---- the eight ----------------------------------------------------- */
+
+.kw-grid{
+  display:grid;
+  margin:var(--space-m) 0 0;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+}
+
+/* One hairline between rows rather than eight separate cards: the lines
+   are one line long now, and a card apiece made eight boxes of mostly
+   padding. */
+.kw-row{
+  display:grid;
+  grid-template-columns:minmax(132px, 172px) 1fr;
+  column-gap:var(--space-s);
+  row-gap:6px;
+  background:var(--bg);
+  padding:14px 17px;
+}
+
+/* The separator is the row's own top border rather than a 1px grid gap
+   over a grey backdrop: the rows fade in one by one on the shared
+   .reveal-stagger, and a backdrop showing through a half-faded row made
+   each one grey on the way in. */
+.kw-row + .kw-row{ border-top:1px solid var(--border); }
+
+.kw-k{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--muted);
+  line-height:1.5;
+  padding-top:3px;
+}
+
+.kw-v{ margin:0; }
+
+.kw-fact{
+  margin:0;
+  line-height:1.6;
+}
+
+/* His own words, tinted. Everything untinted is mine. */
+.kw-fact [data-from="site"],
+.kw-fact [data-from="email"]{
+  background:var(--kw-tint);
+  border-radius:4px;
+  padding:0 .18em;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+
+.kw-meta{
+  grid-column:2;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0;
+}
+
+.kw-src{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  border:1px solid var(--border);
+  background:var(--bg-alt);
+  color:var(--muted);
+}
+
+.kw-src[data-src="email"]{
+  color:var(--accent);
+  border-color:color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.kw-go{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.kw-go:first-of-type{ margin-inline-start:auto; }
+
+/* A line may cite three sections. Without a separator they run together
+   as one string: "06 · The Line 10 · The Proxy". */
+.kw-go + .kw-go::before{
+  content:"/";
+  color:var(--muted);
+  margin-inline-end:7px;
+}
+.kw-go:hover{ text-decoration:underline; }
+
+/* ---- the three blanks ---------------------------------------------- */
+
+.kw-gap-head{
+  font-size:clamp(17px, 2.4vw, 21px);
+  margin:var(--space-m) 0 var(--space-s);
+}
+
+.kw-gaps{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+
+.kw-gap{
+  border:1px dashed color-mix(in srgb, var(--border) 85%, var(--muted));
+  border-radius:var(--radius-md);
+  padding:14px 17px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.kw-gap b{
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:4px;
+}
+
+.kw-gap p{
+  margin:0;
+  color:inherit;
+}
+
+.kw-gap .kw-meta{
+  grid-column:auto;
+  margin-top:8px;
+}
+.kw-gap .kw-go:first-of-type{ margin-inline-start:0; }
+
+.kw-close{
+  max-width:68ch;
+  margin-top:var(--space-m);
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.kw-go:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  border-radius:var(--radius-sm);
+}
+
+@media (max-width: 640px){
+  .kw-row{ grid-template-columns:1fr; row-gap:6px; padding:13px 14px; }
+  .kw-meta{ grid-column:1; margin-top:2px; }
+  .kw-go:first-of-type{ margin-inline-start:0; }
+}

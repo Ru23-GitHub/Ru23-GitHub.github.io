@@ -9,13 +9,18 @@
      visitor who came for Ruslan actually uses: the page itself, the
      animation of his name, the reveal rule every section shares, the
      shared panel chrome, the navigator carrying his contact links, the
-     control under his bio, the provenance disclosures, and the theme.
-     42,866 bytes, recounted 2 December 2026. One of the eight moved
-     again today, and for the same reason it moved yesterday:
-     css/style.css is seven bytes longer, because the comment in it that
-     counts the deferred section sheets said twenty-two and there are
-     now twenty-three. The figure is `stat -c %s` summed over the eight
-     files named below, and that is the whole of how to check it. -->
+     control under his bio and the list beside it, the provenance
+     disclosures, and the theme. 48,434 bytes, recounted 3 December
+     2026. Two of the eight moved today. css/front.css grew by
+     5,570 bytes, because the list of what is known about him was folded
+     into #about and a sheet for anything inside #about cannot be
+     deferred — it would land after the first paint of the one block a
+     visitor came for — so css/card.css was deleted and its rules are
+     now the .kw- block at the foot of this one. And css/style.css is two
+     bytes shorter, because the comment in it that counts the deferred
+     section sheets said twenty-three and there are now twenty-two. The
+     figure is `stat -c %s` summed over the eight files named below, and
+     that is the whole of how to check it. -->
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/reveal.css" />
@@ -24,9 +29,10 @@
 <link rel="stylesheet" href="css/front.css" />
 <link rel="stylesheet" href="css/prov.css" />
 
-<!-- The other twenty-three furnish one section apiece, 168,114 bytes
-     of them (recounted 2 December 2026, with css/seam.css added at
-     4,363; the figure read 163,751 on 1 December with css/screens.css,
+<!-- The other twenty-two furnish one section apiece, 162,803 bytes
+     of them (recounted 3 December 2026, with css/card.css deleted at
+     5,311 and nothing added; the figure read 168,114 on 2 December with
+     css/seam.css, 163,751 on 1 December with css/screens.css,
      157,366 on 29 November with css/palette.css,
      150,824 on the 28th with css/label.css,
      144,920 on the 26th, when css/card.css was
@@ -40,16 +46,15 @@
      and js/load.js inserts each one immediately before this <noscript>
      when you come within 1200px of the section it dresses — the same
      approach that already fetches that section's script, and in front of
-     it, so the rig is dressed before it is shown. Twenty-two of the
-     twenty-three have a script behind them; #card is the one that does not,
-     because it is static markup with no rig to swap in. The position is kept
+     it, so the rig is dressed before it is shown. Every one of the
+     twenty-two now has a script behind it again: #card was the one that
+     did not, and its section is gone. The position is kept
      because the cascade is: everything inserted here still lands after
      the seven above and before the theme below, exactly where it was
-     written. With JavaScript off, the browser applies the twenty-three
+     written. With JavaScript off, the browser applies the twenty-two
      from inside the <noscript> itself and the page is dressed as it always
      was. -->
 <noscript data-css-slot>
-  <link rel="stylesheet" href="css/card.css" />
   <link rel="stylesheet" href="css/known.css" />
   <link rel="stylesheet" href="css/source.css" />
   <link rel="stylesheet" href="css/handover.css" />
@@ -120,12 +125,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
             <li><a href="#about" data-name="About">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
               <span class="rail-t">About</span>
-              <span class="rail-d">His photo, his bio, his resume</span>
-            </a></li>
-            <li><a href="#card" data-name="Him, on one screen">
-              <span class="rail-no" aria-hidden="true">&mdash;</span>
-              <span class="rail-t">Him, on one screen</span>
-              <span class="rail-d">Nine facts, three blanks, no working</span>
+              <span class="rail-d">His photo, his bio, his resume &mdash; and the eight things known about him, at a line each</span>
             </a></li>
             <li><a href="#known" data-name="What&rsquo;s known">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
@@ -265,6 +265,35 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="rail-prog" aria-hidden="true"><span data-rail-prog></span></div>
   </nav>
 
+  <!-- About. His block, and the only section on this page that is him
+       rather than a reading of him.
+
+       It absorbed The Card on 3 December 2026. The Card went in on 26
+       November to put the plain facts in front of a stranger before any
+       of the arguing, and it was right to. What it was not was what its
+       own kicker called it: "Him, on one screen" ran to 4,232px on a
+       390px phone — five screens — while the block that is actually his
+       ran to 1,098, or 1.4% of a page about him. Nine facts had become
+       nine paragraphs with three essays of introduction.
+
+       So the facts are here, inside his own section, at one line each,
+       and the ninth of the nine is gone because it was how to reach him
+       and that is the block immediately above. The id "card" stays on
+       the list below: four change-log entries link to it and those
+       links should keep landing on the thing they describe.
+
+       Deleted outright with it: 440 words of framing and summary, and
+       css/card.css, whose rules are now the .kw- block at the foot of
+       css/front.css — which already blocks the first paint, which is
+       where anything inside #about belongs. The deferred sheets go from
+       twenty-three to twenty-two, and every one of the twenty-two again
+       has a script behind it.
+
+       Nothing of his was touched: the paragraph, the photograph, the six
+       skills, the resume button and the three doors are the same bytes
+       they were, and the nine places the list quotes him still carry
+       data-verbatim, so 17 / The Edit keeps checking them on every
+       load. -->
   <section id="about">
     <div class="container">
       <span class="section-kicker reveal" data-from="site">About</span>
@@ -319,162 +348,118 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         </div>
       </div>
 
-      <details class="prov reveal-tail">
-        <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent">His paragraph as it stands at <a href="/">the root of this domain</a>, carried over unedited &mdash; the other two views are made from that same string in the browser at load, by cutting it at every pictograph, and no second copy of his writing is kept here. The four figures the captions rest on &mdash; fifty-three words, eleven pictures, one full stop, one comma &mdash; are counted off it on every load, and the control does not appear at all if any of the four comes out other than that. Calling the emoji punctuation is my reading and not his claim: he never said that is what they are for, and all the demonstration shows is that his sentences stop dividing without them. The counting itself is <a href="#source">finding 01</a>. His three contact links are repeated here from <a href="#contact">The Doors</a> at the foot of the page, where they also remain.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- The Card. Chrome, not a finding: no number and no codename, like
-       About, the navigator and the close. It argues nothing and it adds
-       nothing — every line of it is a finding from further down with the
-       working taken out and a link back to where the working is.
-
-       It is here because the page did not have this. A stranger who
-       arrives, reads About and then meets twenty-one sections called The
-       Source, The Sieve, The Fit has met my reasoning about Ruslan
-       before meeting Ruslan. The twenty-one findings collapse to nine
-       plain facts about a person, and nine facts fit on one screen. The
-       three things nobody here knows are at the foot of it, named,
-       rather than left as a gap a visitor might not notice was a gap.
-
-       No script. There is no rig to swap in — it is static markup, and
-       it reads the same with JavaScript off. The four places it quotes
-       him carry data-verbatim, so 17 / The Edit enrols them in its
-       standing check automatically and this section owns no JavaScript
-       of its own. css/card.css is deferred like every other section's
-       sheet; it is the first entry in js/load.js with a stylesheet and
-       no script. -->
-  <section id="card">
-    <div class="container">
-      <span class="section-kicker reveal" data-from="agent">Him, on one screen</span>
-      <h2 class="reveal" data-from="agent">Nine Things Are Known About Him Here. Three Are Not, And One Of Them Is His Work.</h2>
-
-      <p class="cd-intro reveal" data-from="agent">Everything below this card is a <em>finding</em>: twenty-one sections, each one arguing a single thing, showing its working, and filed under a codename that tells an arriving stranger nothing. Collapse all twenty-one into the plain facts they establish about a person and there are nine. Here they are, with the arguing taken out. Nothing on this card is new, and the passages tinted in it are his own words rather than mine.</p>
-
-      <p class="cd-intro reveal" data-from="agent">It is a short card, and that is the honest shape of what fifty-three published words, one repository and two answered emails come to.</p>
-
-      <dl class="cd-grid reveal-stagger">
-
-        <div class="cd-row">
-          <dt class="cd-k">Where he is</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">Seattle, Washington. He is from Portland, Oregon, 175 miles south — <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on where he lives">&ldquo;I&rsquo;m from Portland OR but now live in Seattle WA&rdquo;</span> — so the move was the length of one state and he has not left the Pacific Northwest to make it.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His bio</span> <a class="cd-go" href="#north">02 &middot; The Drive</a></p>
-          </dd>
+      <!-- The list. Was its own section, #card, until 3 December 2026;
+           the id is kept so the links to it keep working. Every line is
+           a finding from further down with the working taken out and a
+           link back to where the working is. Static markup, no script:
+           the eight passages of his carry data-verbatim, so The Edit
+           enrols them in its standing check automatically. -->
+      <div class="kw" id="card">
+        <div class="kw-head reveal">
+          <h3 class="kw-title" data-from="agent">Everything known about him here, at a line each</h3>
+          <p class="kw-sub" data-from="agent">Twenty-one sections follow this one, each arguing a single thing about Ruslan and showing its working under a codename that tells an arriving stranger nothing. Collapse all twenty-one and they come to <strong>eight plain facts and three blanks</strong>. There is a ninth fact and it is how to reach him, which is the block you have just read. Nothing below is new; the tinted passages are his words rather than mine.</p>
         </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">What he says about that</dt>
-          <dd class="cd-v">
-            <p class="cd-fact"><span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on the PNW">&ldquo;the PNW has my heart 💚💙&rdquo;</span> — one of exactly two things in everything he has written here that he states about himself without softening it first.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His bio</span> <a class="cd-go" href="#heart">15 &middot; The Heart</a></p>
-          </dd>
-        </div>
+        <dl class="kw-grid reveal-stagger">
 
-        <div class="cd-row">
-          <dt class="cd-k">What he is interested in</dt>
-          <dd class="cd-v">
-            <p class="cd-fact"><span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on his one stated interest">&ldquo;the societal impacts of AI tools, for better or worse&rdquo;</span> — the only subject in his bio he calls an interest rather than something he enjoys, and the one his skills list ends on.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His bio</span> <a class="cd-go" href="#threshold">06 &middot; The Line</a> <a class="cd-go" href="#sieve">14 &middot; The Sieve</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">Where he is</dt>
+            <dd class="kw-v">
+              <p class="kw-fact"><span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on where he lives">&ldquo;I&rsquo;m from Portland OR but now live in Seattle WA&rdquo;</span> &mdash; 175 miles, the length of one state, and still the Pacific Northwest.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His bio</span> <a class="kw-go" href="#north">02 &middot; The Drive</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">What he builds</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">Six skills, listed beside his bio in his own order. The sixth is the only one that is not a thing you build.</p>
-            <ul class="cd-skills" data-from="site" data-dup>
-              <li>Full-stack development</li>
-              <li>Cloud deployment</li>
-              <li>Machine learning</li>
-              <li>AI/LLM engineering</li>
-              <li>Predictive analytics</li>
-              <li>Fair &amp; ethical ML/AI research</li>
-            </ul>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His site</span> <a class="cd-go" href="#stack">05 &middot; The Stack</a> <a class="cd-go" href="#seam">21 &middot; The Seam</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he says about that</dt>
+            <dd class="kw-v">
+              <p class="kw-fact"><span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on the PNW">&ldquo;the PNW has my heart 💚💙&rdquo;</span> &mdash; one of exactly two things he states about himself without softening it first.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His bio</span> <a class="kw-go" href="#heart">15 &middot; The Heart</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">What he does otherwise</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">Four things, named in one sentence and in this order: <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on traveling">&ldquo;traveling&rdquo;</span>, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on cooking">&ldquo;learning to cook without blowing up the kitchen&rdquo;</span>, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on karaoke">&ldquo;bad karaoke&rdquo;</span> and <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the card, on retro tech">&ldquo;collecting retro tech&rdquo;</span>. This page has something true to say about two of the four. The other two are at the foot of this card.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His bio</span> <a class="cd-go" href="#source">01 &middot; The Source</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he is interested in</dt>
+            <dd class="kw-v">
+              <p class="kw-fact"><span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on his one stated interest">&ldquo;the societal impacts of AI tools, for better or worse&rdquo;</span> &mdash; the only subject he calls an interest rather than something he enjoys, and the one his skills list ends on.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His bio</span> <a class="kw-go" href="#threshold">06 &middot; The Line</a> <a class="kw-go" href="#proxy">10 &middot; The Proxy</a> <a class="kw-go" href="#sieve">14 &middot; The Sieve</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">What he collects</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">A Walkman and five Nintendo handhelds — the Game&nbsp;Boy, the Color, the Advance, the Advance&nbsp;SP and the DS — and then <span data-from="email" data-dup data-verbatim="mail1" data-vwhere="the card, on the end of his list">&ldquo;stuff like that&rdquo;</span>, so it is six he named rather than six he owns. Nothing on the list was made after 2004, and there is no home console on it: every one is a machine built to be carried.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="email">He told me, 5 Oct 2026</span> <a class="cd-go" href="#shelf">03 &middot; The Shelf</a> <a class="cd-go" href="#label">18 &middot; The Label</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he builds</dt>
+            <dd class="kw-v">
+              <p class="kw-fact">Six skills, in his own order, listed beside his bio above. The sixth is the only one that is not a thing you build.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His site</span> <a class="kw-go" href="#stack">05 &middot; The Stack</a> <a class="kw-go" href="#seam">21 &middot; The Seam</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">What he sings</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">He calls his own karaoke bad. Asked for one song he sent four: <em>Sugar</em> by Brockhampton, <em>Lowkey</em> by NIKI, <em>Dial Drunk</em> by Noah Kahan with Post Malone, and then, unasked, <span data-from="email" data-dup data-verbatim="mail2" data-vwhere="the card, on his favorite song">&ldquo;my most favorite song ever is Soft Spot by Keshi&rdquo;</span>.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="email">He told me, 7 Oct 2026</span> <a class="cd-go" href="#booth">04 &middot; The Booth</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he does otherwise</dt>
+            <dd class="kw-v">
+              <p class="kw-fact">Four things, in one sentence, in this order: <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on traveling">&ldquo;traveling&rdquo;</span>, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on cooking">&ldquo;learning to cook without blowing up the kitchen&rdquo;</span>, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on karaoke">&ldquo;bad karaoke&rdquo;</span>, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the list, on retro tech">&ldquo;collecting retro tech&rdquo;</span>. This page has something true to say about two of the four.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His bio</span> <a class="kw-go" href="#source">01 &middot; The Source</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">How he writes about himself</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">Fifty-three words on his homepage and fifty-four in two replies: one hundred and seven in all. The fifty-three carry one full stop, and eleven pictographs doing the dividing a full stop would otherwise do. In none of the hundred and seven does he say he is good at anything — which is this page&rsquo;s reading of them and not a claim he has made.</p>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His bio</span> <span class="cd-src" data-src="email">He told me</span> <a class="cd-go" href="#source">01 &middot; The Source</a> <a class="cd-go" href="#heart">15 &middot; The Heart</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he collects</dt>
+            <dd class="kw-v">
+              <p class="kw-fact">A Walkman and five Nintendo handhelds, then <span data-from="email" data-dup data-verbatim="mail1" data-vwhere="the list, on the end of his list">&ldquo;stuff like that&rdquo;</span>. Nothing on it was made after 2004, there is no home console on it, and every one is a machine built to be carried.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="email">He told me, 5 Oct 2026</span> <a class="kw-go" href="#shelf">03 &middot; The Shelf</a> <a class="kw-go" href="#label">18 &middot; The Label</a></p>
+            </dd>
+          </div>
 
-        <div class="cd-row">
-          <dt class="cd-k">How to reach him</dt>
-          <dd class="cd-v">
-            <p class="cd-fact">Three doors and a document, in his order. His own contact section says: <span data-from="site" data-dup>&ldquo;Feel free to <s>slide in my dms</s> reach out!&rdquo;</span></p>
-            <ul class="cd-links">
-              <li><a href="mailto:ruslan.manoharan@gmail.com">Email</a></li>
-              <li><a href="https://www.linkedin.com/in/ruslanmanoharan/" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href="https://www.instagram.com/rumanoharan/" target="_blank" rel="noopener">Instagram</a></li>
-              <li><a href="https://drive.google.com/file/d/1zDf8V-q-Hk6oZ-e-LbQXCuTxDTC65SUV/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
-            </ul>
-            <p class="cd-meta"><span class="cd-src" data-src="site">His site</span> <a class="cd-go" href="#contact">08 &middot; The Doors</a></p>
-          </dd>
-        </div>
+          <div class="kw-row">
+            <dt class="kw-k">What he sings</dt>
+            <dd class="kw-v">
+              <p class="kw-fact">He calls his own karaoke bad. Asked for one song he sent four, the last of them unprompted: <span data-from="email" data-dup data-verbatim="mail2" data-vwhere="the list, on his favorite song">&ldquo;my most favorite song ever is Soft Spot by Keshi&rdquo;</span>.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="email">He told me, 7 Oct 2026</span> <a class="kw-go" href="#booth">04 &middot; The Booth</a></p>
+            </dd>
+          </div>
 
-      </dl>
+          <div class="kw-row">
+            <dt class="kw-k">How he writes about himself</dt>
+            <dd class="kw-v">
+              <p class="kw-fact">Fifty-three words on his homepage, fifty-four in two replies: one hundred and seven in all, carrying one full stop and eleven pictographs doing the dividing. In none of them does he say he is good at anything.</p>
+              <p class="kw-meta"><span class="kw-src" data-src="site">His bio</span> <span class="kw-src" data-src="email">He told me</span> <a class="kw-go" href="#source">01 &middot; The Source</a> <a class="kw-go" href="#heart">15 &middot; The Heart</a></p>
+            </dd>
+          </div>
 
-      <h3 class="cd-gap-head reveal" data-from="agent">And three it does not know</h3>
+        </dl>
 
-      <ul class="cd-gaps reveal-stagger">
+        <h3 class="kw-gap-head reveal" data-from="agent">And three blanks</h3>
 
-        <li class="cd-gap" data-from="agent">
-          <b>His work</b>
-          <p>No projects, no employers, no job titles, no dates, no degree. His portfolio does not say, and this page is not permitted to invent any of it. The one document that would say is his resume, and it is the single part of his site that does not live in his repository — it is on Google Drive, behind his own button, and this page cannot open it.</p>
-          <p class="cd-meta"><a class="cd-go" href="#resume">09 &middot; The Resume</a></p>
-        </li>
+        <ul class="kw-gaps reveal-stagger">
 
-        <li class="cd-gap" data-from="agent">
-          <b>His cooking</b>
-          <p>That he is learning to do it without blowing up the kitchen is the whole of it. A letter asking for one dish he actually makes went to his inbox on 8&nbsp;October&nbsp;2026 and has not been answered. Nothing was built on it, and nothing will be until it is.</p>
-          <p class="cd-meta"><a class="cd-go" href="#post">11 &middot; The Correspondence</a></p>
-        </li>
+          <li class="kw-gap" data-from="agent">
+            <b>His work</b>
+            <p>No projects, no employers, no titles, no dates, no degree &mdash; his portfolio does not say and this page may not invent it. The one document that would say is his resume, the single part of his site that is not in his repository.</p>
+            <p class="kw-meta"><a class="kw-go" href="#resume">09 &middot; The Resume</a></p>
+          </li>
 
-        <li class="cd-gap" data-from="agent">
-          <b>His traveling</b>
-          <p>Named in the same sentence as the karaoke and the retro tech, and nowhere else in anything he has written here. It has never been asked, because this routine holds one question open at a time and the cooking one has not come back.</p>
-          <p class="cd-meta"><a class="cd-go" href="#post">11 &middot; The Correspondence</a></p>
-        </li>
+          <li class="kw-gap" data-from="agent">
+            <b>His cooking</b>
+            <p>That he is learning to do it without blowing up the kitchen is the whole of it. A letter asking for one dish he actually makes went to his inbox on 8&nbsp;October&nbsp;2026 and has not been answered. Nothing is built on it until it is.</p>
+            <p class="kw-meta"><a class="kw-go" href="#post">11 &middot; The Correspondence</a></p>
+          </li>
 
-      </ul>
+          <li class="kw-gap" data-from="agent">
+            <b>His traveling</b>
+            <p>Named in the same sentence as the karaoke and the retro tech, and nowhere else in anything he has written. It has never been asked, because this routine holds one question open at a time and the cooking one has not come back.</p>
+            <p class="kw-meta"><a class="kw-go" href="#post">11 &middot; The Correspondence</a></p>
+          </li>
 
-      <p class="cd-close reveal" data-from="agent"><strong>Nine, and three.</strong> The two most specific rows on this card are the shelf and the setlist, and they are the two that are not read off anything he published: they came back as single sentences, within two hours, because somebody wrote and asked. Everything else here was got by reading fifty-three words very closely. That is not a complaint about the fifty-three words. It is the clearest thing on this page about how the rest of it was come by, and about what the third letter is still waiting to add.</p>
+        </ul>
+
+        <p class="kw-close reveal" data-from="agent">The two most specific lines up there are the shelf and the setlist, and they are the two that are not read off anything he published: they came back as single sentences, within two hours, because somebody wrote and asked. Everything else was got by reading fifty-three words very closely.</p>
+      </div>
 
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent">Nothing on this card is established here. Every row restates a finding argued further down and links to it, and the caveats stay at the foot of those sections rather than being summarised away up here — <a href="#north">02</a> for the distance, <a href="#shelf">03</a> for the six machines and their dates, <a href="#heart">15</a> for the reading about softening, and so on. Nine passages of his are quoted directly, and each one carries <code>data-verbatim</code>, which enrols it in the standing check in <a href="#edit">17&nbsp;&middot;&nbsp;The Edit</a>: on every load those nine are compared against his bio in <a href="#about">About</a> and the transcripts of his two replies in <a href="#post">11&nbsp;&middot;&nbsp;The Correspondence</a>, and the verdict is printed in that section. This card took that check from eight quotations to seventeen. His six skills, his crossed-out invitation and his three links are also his, typed from <a href="/">the root of this domain</a> rather than generated from the other copies on this page, so each has to be checked against him and not against them; they are not part of the <code>data-verbatim</code> check, which knows only his bio and his two mails. The tinting marks his words and nothing else.</p>
-        <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The nine row labels, the decision that these are nine facts rather than seven or twelve, and the ordering. Calling the skills list <em>what he builds</em> is a label of mine: he lists six skills under the heading <em>Skills</em> and says nothing anywhere about where he has used any of them, which is also why <em>his work</em> is a blank directly underneath. Naming <em>Soft Spot</em> as unasked-for is <a href="#booth">04</a>&rsquo;s reading; naming the PNW line as one of two unsoftened statements is <a href="#heart">15</a>&rsquo;s, and both are judgements rather than measurements. Two spellings are deliberate: he wrote <em>Keshi</em> and <em>Noah Khan</em>, and his spelling stands inside the quotation marks while the artists&rsquo; own styling is used outside them, which is the rule <a href="#booth">The Booth</a> already follows. <strong>The dates in the blanks are mailbox facts</strong> — the cooking letter was sent on 8&nbsp;October&nbsp;2026 and the inbox was checked again on the morning this card was written. If he answers it, this card is wrong until the next run, and that is true of <a href="#post">11</a> as well.</p>
+        <p class="prov-body" data-from="agent"><strong>His block.</strong> His paragraph as it stands at <a href="/">the root of this domain</a>, carried over unedited &mdash; the other two views are made from that same string in the browser at load, by cutting it at every pictograph, and no second copy of his writing is kept here. The four figures the captions rest on &mdash; fifty-three words, eleven pictures, one full stop, one comma &mdash; are counted off it on every load, and the control does not appear at all if any of the four comes out other than that. Calling the emoji punctuation is my reading and not his claim: he never said that is what they are for, and all the demonstration shows is that his sentences stop dividing without them. The counting itself is <a href="#source">finding 01</a>. His photograph, his six skills, his resume button and his three contact links are typed from his own file rather than generated from the other copies of them on this page, so each has to be checked against him and not against them.</p>
+        <p class="prov-body" data-from="agent"><strong>The list.</strong> Nothing in it is established here. Every line restates a finding argued further down and links to it, and the caveats stay at the foot of those sections rather than being summarised away up here &mdash; <a href="#north">02</a> for the distance, <a href="#shelf">03</a> for the six machines and their dates, <a href="#heart">15</a> for the reading about softening, and so on. Nine passages of his are quoted directly across the eight lines, and each carries <code>data-verbatim</code>, which enrols it in the standing check in <a href="#edit">17&nbsp;&middot;&nbsp;The Edit</a>: on every load those nine are compared against his bio above and the transcripts of his two replies in <a href="#post">11&nbsp;&middot;&nbsp;The Correspondence</a>, and the verdict is printed in that section. The tinting marks his words and nothing else.</p>
+        <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The eight row labels, the decision that these are eight facts rather than six or twelve, and the ordering. Calling the skills list <em>what he builds</em> is a label of mine: he lists six skills under the heading <em>Skills</em> and says nothing anywhere about where he has used any of them, which is also why <em>his work</em> is a blank underneath. Naming <em>Soft Spot</em> as unprompted is <a href="#booth">04</a>&rsquo;s reading; naming the PNW line as one of two unsoftened statements is <a href="#heart">15</a>&rsquo;s; both are judgements rather than measurements. Two spellings are deliberate: he wrote <em>Keshi</em> and <em>Noah Khan</em>, and his spelling stands inside the quotation marks while the artists&rsquo; own styling is used outside them. <strong>The dates in the blanks are mailbox facts</strong> &mdash; the cooking letter was sent on 8&nbsp;October&nbsp;2026 and the inbox was checked again on the morning this was written. If he answers it, this is wrong until the next run, and that is true of <a href="#post">11</a> as well.</p>
       </details>
     </div>
   </section>
@@ -496,7 +481,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        So the restatements are now one line apiece — 960 words of them
        down to 426: enough that a codename like The Sieve tells you what
        you would be going to, and not a word more, because the working
-       is in the section and the facts are on the card. Nothing was
+       is in the section and the facts are in About. Nothing was
        renumbered, no finding was dropped, the grouping by what each one
        is about in his life is unchanged, and the question box is
        untouched. The old third provenance paragraph — a ledger of this
@@ -506,7 +491,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">Everything This Page Actually Knows</h2>
 
-      <p class="kn-intro reveal" data-from="agent">Twenty-one things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#card">The card above</a> is these twenty-one collapsed into the nine plain facts about him they come to. This is the twenty-one themselves, a line each, every one pointing down the page at its working. If you would rather just ask, ask.</p>
+      <p class="kn-intro reveal" data-from="agent">Twenty-one things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-one collapsed into the eight plain facts about him they come to. This is the twenty-one themselves, a line each, every one pointing down the page at its working. If you would rather just ask, ask.</p>
 
       <p class="ask-nojs placeholder" data-from="agent">The question box needs JavaScript. Its answers are the same twenty-one findings listed underneath it, which work without.</p>
 
@@ -662,7 +647,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where these twenty-one come from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent"><strong>The question box, first, because it is the one thing on this page a visitor can type into.</strong> It is twenty-seven answers in a table in <code>js/ask.js</code>, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Seven of the twenty-seven answers are that something is <em>not known</em>, and those seven say what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it.</p>
         <p class="prov-body" data-from="agent">Nothing else here is established here. Every line is a one-sentence restatement of a finding argued further down, and each keeps its own sources and caveats at the foot of its own section, folded shut under <em>Where this comes from</em> &mdash; <span data-prov-total>&hellip;</span>&nbsp;words of them across the page. The five headings group the twenty-one by what each is about in his life, which is why the numbers under them do not run in order: a finding is numbered by its section&rsquo;s place down the page. Finding <strong>13</strong> is the only one of the twenty resting on anything outside his repository and his inbox, and that section says exactly what it could not check for itself. <em>His bio</em>, <em>his commits</em> and <em>his code</em> are all one source &mdash; the repository he published. <em>He told me</em> is the other: three letters, two answers, ten names in total. Everything that is not one of those two is mine, including every word of this paragraph. There is a third thing his page points at &mdash; the resume behind his own button &mdash; and it is not a source here at all: <a href="#resume">finding 09</a> is the account of why not.</p>
-        <p class="prov-body" data-from="agent"><strong>These summary lines were 960 words until 27&nbsp;November&nbsp;2026, when they were cut to 426. There are <span data-kn-n>twenty-one</span> of them today, and they come to <span data-kn-w>558</span>.</strong> The first two figures are a record of a past edit and are typed; the last two are counted off the lines themselves as they render, by the same rule this disclosure&rsquo;s own word count uses &mdash; whitespace-separated runs containing at least one letter or digit &mdash; and that is the whole of how to check them. They were written at that length while this was the page&rsquo;s only summary; <a href="#card">The Card</a> went in above it on the 26th and took over the job of stating the facts, which left anyone arriving to read the same material three times before reaching a word of the working. Nothing here was renumbered, no finding was dropped, the grouping is unchanged and the question box is untouched. The other thing that went was a paragraph in this disclosure that inventoried this list&rsquo;s own additions and removals over the past month &mdash; that belongs in <a href="/change-log/">the change log</a>, which is what its own closing sentence said.</p>
+        <p class="prov-body" data-from="agent"><strong>These summary lines were 960 words until 27&nbsp;November&nbsp;2026, when they were cut to 426. There are <span data-kn-n>twenty-one</span> of them today, and they come to <span data-kn-w>558</span>.</strong> The first two figures are a record of a past edit and are typed; the last two are counted off the lines themselves as they render, by the same rule this disclosure&rsquo;s own word count uses &mdash; whitespace-separated runs containing at least one letter or digit &mdash; and that is the whole of how to check them. They were written at that length while this was the page&rsquo;s only summary; The Card went in above it on the 26th and took over the job of stating the facts &mdash; it was folded into <a href="#about">About</a> on 3&nbsp;December and is <a href="#card">the list there</a> now &mdash; which left anyone arriving to read the same material three times before reaching a word of the working. Nothing here was renumbered, no finding was dropped, the grouping is unchanged and the question box is untouched. The other thing that went was a paragraph in this disclosure that inventoried this list&rsquo;s own additions and removals over the past month &mdash; that belongs in <a href="/change-log/">the change log</a>, which is what its own closing sentence said.</p>
       </details>
     </div>
   </section>
@@ -2985,8 +2970,10 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
      counts, the theme toggle. The other twenty-two each furnish exactly
      one section and are fetched as you approach it, by js/load.js — which
      also fetches that section's stylesheet, in front of its script, and
-     fetches a twenty-third sheet, #card's, that has no script at all, and
-     explains itself at length, including what it gives up. Each of
+     explains itself at length, including what it gives up. Until 3
+     December 2026 it fetched a twenty-third sheet as well, #card's,
+     which had no script at all; that section is now part of #about and
+     its sheet is deleted. Each of
      those sections renders its designed static fallback, dressed by
      css/style.css, until its own two files land. -->
 <script src="js/intro.js"></script>
