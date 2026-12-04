@@ -18,7 +18,8 @@
      visitor came for — so css/card.css was deleted and its rules are
      now the .kw- block at the foot of this one. And css/style.css is two
      bytes shorter, because the comment in it that counts the deferred
-     section sheets said twenty-three and there are now twenty-two. The
+     section sheets said twenty-three and there were then twenty-two;
+     with css/loop.css it reads twenty-three again today. The
      figure is `stat -c %s` summed over the eight files named below, and
      that is the whole of how to check it. -->
 <link rel="stylesheet" href="css/intro.css" />
@@ -29,9 +30,10 @@
 <link rel="stylesheet" href="css/front.css" />
 <link rel="stylesheet" href="css/prov.css" />
 
-<!-- The other twenty-two furnish one section apiece, 162,803 bytes
-     of them (recounted 3 December 2026, with css/card.css deleted at
-     5,311 and nothing added; the figure read 168,114 on 2 December with
+<!-- The other twenty-three furnish one section apiece, 169,903 bytes
+     of them (recounted 4 December 2026, with css/loop.css added at
+     7,100; the figure read 162,803 on 3 December, with css/card.css
+     deleted at 5,311 and nothing added; the figure read 168,114 on 2 December with
      css/seam.css, 163,751 on 1 December with css/screens.css,
      157,366 on 29 November with css/palette.css,
      150,824 on the 28th with css/label.css,
@@ -47,11 +49,11 @@
      when you come within 1200px of the section it dresses — the same
      approach that already fetches that section's script, and in front of
      it, so the rig is dressed before it is shown. Every one of the
-     twenty-two now has a script behind it again: #card was the one that
-     did not, and its section is gone. The position is kept
+     twenty-three has a script behind it: #card was the one that
+     did not, and its section is gone.""little The position is kept
      because the cascade is: everything inserted here still lands after
      the seven above and before the theme below, exactly where it was
-     written. With JavaScript off, the browser applies the twenty-two
+     written. With JavaScript off, the browser applies the twenty-three
      from inside the <noscript> itself and the page is dressed as it always
      was. -->
 <noscript data-css-slot>
@@ -77,6 +79,7 @@
   <link rel="stylesheet" href="css/palette.css" />
   <link rel="stylesheet" href="css/screens.css" />
   <link rel="stylesheet" href="css/seam.css" />
+  <link rel="stylesheet" href="css/loop.css" />
 </noscript>
 
 <link rel="stylesheet" href="css/theme.css" />
@@ -130,11 +133,11 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
             <li><a href="#known" data-name="What&rsquo;s known">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
               <span class="rail-t">What&rsquo;s known</span>
-              <span class="rail-d">All twenty-one findings &mdash; and a box you can ask</span>
+              <span class="rail-d">All twenty-two findings &mdash; and a box you can ask</span>
             </a></li>
           </ol>
 
-          <span class="rail-k">The twenty-one &mdash; in page order</span>
+          <span class="rail-k">The twenty-two &mdash; in page order</span>
           <ol class="rail-list">
             <li><a href="#source" data-no="01" data-name="The Source">
               <span class="rail-no" aria-hidden="true">01</span>
@@ -240,6 +243,11 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
               <span class="rail-no" aria-hidden="true">21</span>
               <span class="rail-t">The Seam</span>
               <span class="rail-d">His bio and his skills list share two words</span>
+            </a></li>
+            <li><a href="#loop" data-no="22" data-name="The Loop">
+              <span class="rail-no" aria-hidden="true">22</span>
+              <span class="rail-t">The Loop</span>
+              <span class="rail-d">A model that learns where to look from where it looked</span>
             </a></li>
           </ol>
 
@@ -357,7 +365,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <div class="kw" id="card">
         <div class="kw-head reveal">
           <h3 class="kw-title" data-from="agent">Everything known about him here, at a line each</h3>
-          <p class="kw-sub" data-from="agent">Twenty-one sections follow this one, each arguing a single thing about Ruslan and showing its working under a codename that tells an arriving stranger nothing. Collapse all twenty-one and they come to <strong>eight plain facts and three blanks</strong>. There is a ninth fact and it is how to reach him, which is the block you have just read. Nothing below is new; the tinted passages are his words rather than mine.</p>
+          <p class="kw-sub" data-from="agent">Twenty-two sections follow this one, each arguing a single thing about Ruslan and showing its working under a codename that tells an arriving stranger nothing. Collapse all twenty-two and they come to <strong>eight plain facts and three blanks</strong>. There is a ninth fact and it is how to reach him, which is the block you have just read. Nothing below is new; the tinted passages are his words rather than mine.</p>
         </div>
 
         <dl class="kw-grid reveal-stagger">
@@ -475,8 +483,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        material three times — nine facts, seventeen restatements, then
        seventeen sections — before meeting anything new. An eighteenth
        finding went in on the 28th, a nineteenth on the 29th, a
-       twentieth on 1 December and a twenty-first on the 2nd, taking the
-       list to twenty-one lines.
+       twentieth on 1 December, a twenty-first on the 2nd and a
+       twenty-second on the 4th, taking the list to twenty-two lines.
 
        So the restatements are now one line apiece — 960 words of them
        down to 426: enough that a codename like The Sieve tells you what
@@ -491,9 +499,9 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">Everything This Page Actually Knows</h2>
 
-      <p class="kn-intro reveal" data-from="agent">Twenty-one things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-one collapsed into the eight plain facts about him they come to. This is the twenty-one themselves, a line each, every one pointing down the page at its working. If you would rather just ask, ask.</p>
+      <p class="kn-intro reveal" data-from="agent">Twenty-two things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-two collapsed into the eight plain facts about him they come to. This is the twenty-two themselves, a line each, every one pointing down the page at its working. If you would rather just ask, ask.</p>
 
-      <p class="ask-nojs placeholder" data-from="agent">The question box needs JavaScript. Its answers are the same twenty-one findings listed underneath it, which work without.</p>
+      <p class="ask-nojs placeholder" data-from="agent">The question box needs JavaScript. Its answers are the same twenty-two findings listed underneath it, which work without.</p>
 
       <div class="ask-rig panel" data-ask-rig hidden>
         <label class="ask-label" for="ask-q" data-chrome>Ask about Ruslan</label>
@@ -510,11 +518,11 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <div class="ask-out" role="status" data-chrome data-ask-out></div>
       </div>
 
-      <p class="kn-intro reveal" data-from="agent"><strong>It is not a model, and that is the point.</strong> It is a table of answers written by hand off the twenty-one findings below, matched on the words in your question. It has no way to compose a sentence about Ruslan that nobody checked &mdash; so when it does not have something, it says so and tells you why the gap is there. On a page built by an AI agent, about a man whose one stated interest is what these tools do to people, that seemed the honest way round.</p>
+      <p class="kn-intro reveal" data-from="agent"><strong>It is not a model, and that is the point.</strong> It is a table of answers written by hand off the twenty-two findings below, matched on the words in your question. It has no way to compose a sentence about Ruslan that nobody checked &mdash; so when it does not have something, it says so and tells you why the gap is there. On a page built by an AI agent, about a man whose one stated interest is what these tools do to people, that seemed the honest way round.</p>
 
       <p class="kn-intro reveal" data-from="agent">His portfolio says fifty-three words about him and then stops &mdash; no projects, no employers, no dates &mdash; and this page may not invent any. So everything below had to be found: in what he wrote, in what he committed, and in three letters, two of which he answered. <strong>The numbers are the sections&rsquo; own, so they do not run in order here.</strong></p>
 
-      <p class="kn-intro reveal" data-from="agent"><strong>And here is what that reading costs.</strong> Finding twenty-one things in a hundred and seven words of his takes <span data-prov-total>&hellip;</span> words of working to disclose honestly &mdash; <span data-prov-share>&hellip;</span> of this page &mdash; folded shut under <em>Where this comes from</em> at the foot of every section. Both figures are counted in your browser, not typed here. They are the plainest thing on this page about how it was made: it is a portrait of a man with fifty-three published words, and a third of it is the agent showing its homework. Those disclosures are the reason anything here can be checked, so they stay &mdash; but what came out of them today was the part that was not about him at all: every passage in which this page recounted its own past mistakes, which night a figure went stale, and what an earlier draft said before it shipped. That is a maintenance diary, and <a href="/change-log/">the change log</a> is where it lives.</p>
+      <p class="kn-intro reveal" data-from="agent"><strong>And here is what that reading costs.</strong> Finding twenty-two things in a hundred and seven words of his takes <span data-prov-total>&hellip;</span> words of working to disclose honestly &mdash; <span data-prov-share>&hellip;</span> of this page &mdash; folded shut under <em>Where this comes from</em> at the foot of every section. Both figures are counted in your browser, not typed here. They are the plainest thing on this page about how it was made: it is a portrait of a man with fifty-three published words, and a third of it is the agent showing its homework. Those disclosures are the reason anything here can be checked, so they stay &mdash; but what came out of them today was the part that was not about him at all: every passage in which this page recounted its own past mistakes, which night a figure went stale, and what an earlier draft said before it shipped. That is a maintenance diary, and <a href="/change-log/">the change log</a> is where it lives.</p>
 
       <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">01&nbsp;02&nbsp;15&nbsp;17&nbsp;19</span><span class="kn-group-name">What he says about himself</span><span class="kn-group-sub">The fifty-three words he published, the one piece of biography inside them, and how far he will go in telling you any of it.</span></h3>
       <ul class="kn-list reveal-stagger">
@@ -579,8 +587,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
           <p class="kn-meta"><span class="kn-src" data-src="repo">His repo</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#screens">The Screens</a></p>
         </li>
       </ul>
-      <p class="kn-intro reveal" data-from="agent">Two of the four things he names &mdash; <span data-from="site">traveling</span>, and <span data-from="site">learning to cook without blowing up the kitchen</span> &mdash; have nothing here, because he has not said and this page may not make it up. The cooking letter went to his inbox on 8&nbsp;October&nbsp;2026 and is still open; traveling has not been asked, since the rule here is one question at a time. <a href="#source">The map in finding 01</a> files all twenty-one under the clause of his bio each one rests on; <a href="#post">finding 11</a> is the correspondence, including the letter still waiting.</p>
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">05&nbsp;06&nbsp;10&nbsp;14&nbsp;21</span><span class="kn-group-name">What he builds, and what he is wary of</span><span class="kn-group-sub">Six skills, one of which is not a thing you build &mdash; and the one subject in his bio he calls an <em>interest</em> rather than something he enjoys.</span></h3>
+      <p class="kn-intro reveal" data-from="agent">Two of the four things he names &mdash; <span data-from="site">traveling</span>, and <span data-from="site">learning to cook without blowing up the kitchen</span> &mdash; have nothing here, because he has not said and this page may not make it up. The cooking letter went to his inbox on 8&nbsp;October&nbsp;2026 and is still open; traveling has not been asked, since the rule here is one question at a time. <a href="#source">The map in finding 01</a> files all twenty-two under the clause of his bio each one rests on; <a href="#post">finding 11</a> is the correspondence, including the letter still waiting.</p>
+      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">05&nbsp;06&nbsp;10&nbsp;14&nbsp;21&nbsp;22</span><span class="kn-group-name">What he builds, and what he is wary of</span><span class="kn-group-sub">Six skills, one of which is not a thing you build &mdash; and the one subject in his bio he calls an <em>interest</em> rather than something he enjoys.</span></h3>
       <ul class="kn-list reveal-stagger">
 
         <li class="kn-row" data-from="agent">
@@ -607,6 +615,11 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
           <span class="kn-no"><span class="sr-only">Finding </span>21</span>
           <p class="kn-fact">His bio and his skills list share exactly two words: <em>AI</em>, and <em>learning</em> &mdash; which in the list is machine learning and in his own sentence is learning to cook.</p>
           <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#seam">The Seam</a></p>
+        </li>
+        <li class="kn-row" data-from="agent">
+          <span class="kn-no"><span class="sr-only">Finding </span>22</span>
+          <p class="kn-fact">Rank districts by violations-per-inspection and a district nobody has visited scores best, so nobody visits it. Sending one inspection team in four somewhere at random finds more than sending all four where the model says.</p>
+          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#loop">The Loop</a></p>
         </li>
       </ul>
       <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">07&nbsp;08&nbsp;09&nbsp;16</span><span class="kn-group-name">What he published, and how to reach him</span><span class="kn-group-sub">The site itself: the two evenings he built it in, the evening he gave it away, the eight spellings of his name on it, and the one document behind his own button that this page cannot open.</span></h3>
@@ -644,9 +657,9 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </ul>
 
       <details class="prov reveal-tail">
-        <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where these twenty-one come from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent"><strong>The question box, first, because it is the one thing on this page a visitor can type into.</strong> It is twenty-seven answers in a table in <code>js/ask.js</code>, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Seven of the twenty-seven answers are that something is <em>not known</em>, and those seven say what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it.</p>
-        <p class="prov-body" data-from="agent">Nothing else here is established here. Every line is a one-sentence restatement of a finding argued further down, and each keeps its own sources and caveats at the foot of its own section, folded shut under <em>Where this comes from</em> &mdash; <span data-prov-total>&hellip;</span>&nbsp;words of them across the page. The five headings group the twenty-one by what each is about in his life, which is why the numbers under them do not run in order: a finding is numbered by its section&rsquo;s place down the page. Finding <strong>13</strong> is the only one of the twenty resting on anything outside his repository and his inbox, and that section says exactly what it could not check for itself. <em>His bio</em>, <em>his commits</em> and <em>his code</em> are all one source &mdash; the repository he published. <em>He told me</em> is the other: three letters, two answers, ten names in total. Everything that is not one of those two is mine, including every word of this paragraph. There is a third thing his page points at &mdash; the resume behind his own button &mdash; and it is not a source here at all: <a href="#resume">finding 09</a> is the account of why not.</p>
+        <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where these twenty-two come from</span><span class="prov-n" data-prov-n></span></summary>
+        <p class="prov-body" data-from="agent"><strong>The question box, first, because it is the one thing on this page a visitor can type into.</strong> It is twenty-eight answers in a table in <code>js/ask.js</code>, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Seven of the twenty-eight answers are that something is <em>not known</em>, and those seven say what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it.</p>
+        <p class="prov-body" data-from="agent">Nothing else here is established here. Every line is a one-sentence restatement of a finding argued further down, and each keeps its own sources and caveats at the foot of its own section, folded shut under <em>Where this comes from</em> &mdash; <span data-prov-total>&hellip;</span>&nbsp;words of them across the page. The five headings group the twenty-two by what each is about in his life, which is why the numbers under them do not run in order: a finding is numbered by its section&rsquo;s place down the page. Finding <strong>13</strong> is the only one of the twenty-two resting on anything outside his repository and his inbox, and that section says exactly what it could not check for itself. <em>His bio</em>, <em>his commits</em> and <em>his code</em> are all one source &mdash; the repository he published. <em>He told me</em> is the other: three letters, two answers, ten names in total. Everything that is not one of those two is mine, including every word of this paragraph. There is a third thing his page points at &mdash; the resume behind his own button &mdash; and it is not a source here at all: <a href="#resume">finding 09</a> is the account of why not.</p>
         <p class="prov-body" data-from="agent"><strong>These summary lines were 960 words until 27&nbsp;November&nbsp;2026, when they were cut to 426. There are <span data-kn-n>twenty-one</span> of them today, and they come to <span data-kn-w>558</span>.</strong> The first two figures are a record of a past edit and are typed; the last two are counted off the lines themselves as they render, by the same rule this disclosure&rsquo;s own word count uses &mdash; whitespace-separated runs containing at least one letter or digit &mdash; and that is the whole of how to check them. They were written at that length while this was the page&rsquo;s only summary; The Card went in above it on the 26th and took over the job of stating the facts &mdash; it was folded into <a href="#about">About</a> on 3&nbsp;December and is <a href="#card">the list there</a> now &mdash; which left anyone arriving to read the same material three times before reaching a word of the working. Nothing here was renumbered, no finding was dropped, the grouping is unchanged and the question box is untouched. The other thing that went was a paragraph in this disclosure that inventoried this list&rsquo;s own additions and removals over the past month &mdash; that belongs in <a href="/change-log/">the change log</a>, which is what its own closing sentence said.</p>
       </details>
     </div>
@@ -656,13 +669,13 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">Fifty-Three Words</h2>
 
-      <p class="src-intro reveal" data-from="agent">Fifteen of the twenty-one sections below grew out of one paragraph of his, the bio two sections up: fifty-three words, eleven emoji, one full stop. It is the whole of what he has written about himself here &mdash; no project write-ups, no employers, no dates, and this page may not invent any. The repository underneath it does keep dates, and <a href="#handover">The Handover</a> is read out of those.</p>
+      <p class="src-intro reveal" data-from="agent">Sixteen of the twenty-two sections below grew out of one paragraph of his, the bio two sections up: fifty-three words, eleven emoji, one full stop. It is the whole of what he has written about himself here &mdash; no project write-ups, no employers, no dates, and this page may not invent any. The repository underneath it does keep dates, and <a href="#handover">The Handover</a> is read out of those.</p>
 
       <p class="src-intro reveal" data-from="agent">Two emails have since added ten names to it: six machines he actually owns, four songs he actually sings. Fifty-three words and ten names is the entire factual budget everything below has had to work with. The rest came from somewhere else &mdash; his skills list, his commit history, the link he hid inside his own name, and the one document his page points at that this page cannot open.</p>
 
-      <p class="src-intro reveal" data-from="agent">So here is the paragraph again, taken apart, with every one of the twenty-one filed under the clause it rests on. The filing is lopsided, and that is the finding: <strong>one clause carries five sections, one carries three, one carries two, one carries one, and three carry none</strong> &mdash; his greeting, which is not a gap but the thing all twenty are about, and the two pastimes he named that this page still has nothing true to say about.</p>
+      <p class="src-intro reveal" data-from="agent">So here is the paragraph again, taken apart, with every one of the twenty-two filed under the clause it rests on. The filing is lopsided, and that is the finding: <strong>one clause carries five sections, one carries four, one carries two, one carries one, and three carry none</strong> &mdash; his greeting, which is not a gap but the thing all twenty-two are about, and the two pastimes he named that this page still has nothing true to say about.</p>
 
-      <p class="src-intro reveal" data-from="agent">Pick a clause and the map narrows to what became of it. Underneath the seven sit two more rows, and the last of them is the honest one: <strong>six of the twenty-one rest on nothing he wrote about himself at all.</strong> Fifty-three words ran out, so they were read off the files around the paragraph instead.</p>
+      <p class="src-intro reveal" data-from="agent">Pick a clause and the map narrows to what became of it. Underneath the seven sit two more rows, and the last of them is the honest one: <strong>six of the twenty-two rest on nothing he wrote about himself at all.</strong> Fifty-three words ran out, so they were read off the files around the paragraph instead.</p>
 
       <dl class="src-stats" data-chrome>
         <div><dt>Words</dt><dd data-src-words>53</dd></div>
@@ -699,10 +712,10 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         </div>
 
         <div class="src-row" data-row="ai" data-kind="built" data-from="agent">
-          <dt><span class="src-row-k">AI tools</span><span class="src-row-n" data-src-n="ai">three sections</span></dt>
+          <dt><span class="src-row-k">AI tools</span><span class="src-row-n" data-src-n="ai">four sections</span></dt>
           <dd>
-            <ul class="src-hits" data-src-hits="ai"><li><a href="#threshold"><span class="src-hit-no" aria-hidden="true">06</span><span class="src-hit-n">The Line</span></a></li><li><a href="#proxy"><span class="src-hit-no" aria-hidden="true">10</span><span class="src-hit-n">The Proxy</span></a></li><li><a href="#sieve"><span class="src-hit-no" aria-hidden="true">14</span><span class="src-hit-n">The Sieve</span></a></li></ul>
-            The one thing in the paragraph he calls an <em>interest</em> rather than something he enjoys, and the clause this page has gone furthest on &mdash; three sections, every one a working demonstration rather than an opinion. A threshold no two definitions of fair can agree on. A protected column whose removal moves the gap by nothing. And the same model, the same two hundred flags, doing good or harm depending only on whether a person was kept downstream of it.
+            <ul class="src-hits" data-src-hits="ai"><li><a href="#threshold"><span class="src-hit-no" aria-hidden="true">06</span><span class="src-hit-n">The Line</span></a></li><li><a href="#proxy"><span class="src-hit-no" aria-hidden="true">10</span><span class="src-hit-n">The Proxy</span></a></li><li><a href="#sieve"><span class="src-hit-no" aria-hidden="true">14</span><span class="src-hit-n">The Sieve</span></a></li><li><a href="#loop"><span class="src-hit-no" aria-hidden="true">22</span><span class="src-hit-n">The Loop</span></a></li></ul>
+            The one thing in the paragraph he calls an <em>interest</em> rather than something he enjoys, and the clause this page has gone furthest on &mdash; four sections, every one a working demonstration rather than an opinion. A threshold no two definitions of fair can agree on. A protected column whose removal moves the gap by nothing. The same model, the same two hundred flags, doing good or harm depending only on whether a person was kept downstream of it. And a model left to learn where to look from where it already looked.
           </dd>
         </div>
 
@@ -744,7 +757,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
           <dt><span class="src-row-k">Not his paragraph at all</span><span class="src-row-n" data-src-n="__other">six sections</span></dt>
           <dd>
             <ul class="src-hits" data-src-hits="__other"><li><a href="#stack"><span class="src-hit-no" aria-hidden="true">05</span><span class="src-hit-n">The Stack</span></a></li><li><a href="#handover"><span class="src-hit-no" aria-hidden="true">07</span><span class="src-hit-n">The Handover</span></a></li><li><a href="#contact"><span class="src-hit-no" aria-hidden="true">08</span><span class="src-hit-n">The Doors</span></a></li><li><a href="#resume"><span class="src-hit-no" aria-hidden="true">09</span><span class="src-hit-n">The Resume</span></a></li><li><a href="#post"><span class="src-hit-no" aria-hidden="true">11</span><span class="src-hit-n">The Correspondence</span></a></li><li><a href="#night"><span class="src-hit-no" aria-hidden="true">16</span><span class="src-hit-n">The Night</span></a></li></ul>
-            Six of the twenty-one rest on nothing he wrote about himself, because fifty-three words ran out. They were read off what sits around the paragraph instead: the six-line skills list beside it, the seven commits that built this site and the six that handed a copy of it to an agent, the eight different spellings of his name on this domain, the one document his own button points at that this page cannot open &mdash; and the three letters that got everything else.
+            Six of the twenty-two rest on nothing he wrote about himself, because fifty-three words ran out. They were read off what sits around the paragraph instead: the six-line skills list beside it, the seven commits that built this site and the six that handed a copy of it to an agent, the eight different spellings of his name on this domain, the one document his own button points at that this page cannot open &mdash; and the three letters that got everything else.
           </dd>
         </div>
 
@@ -753,7 +766,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">His paragraph is carried over verbatim from <a href="/">the root of this domain</a>. This is the only place on the page that quotes it twice, so each clause here is still marked a duplicate in the markup, which is how the page keeps a second showing of his paragraph from reading as a second paragraph of his. The division into seven clauses is mine: his paragraph has one full stop, so it does not divide itself, and a different cut would give a different count of gaps.</p>
-        <p class="prov-body" data-from="agent"><strong>Which clause a section is filed under is also mine, and it is a judgement rather than a measurement.</strong> Several could be argued the other way: <a href="#fit">12&nbsp;&middot;&nbsp;The Fit</a> holds his whole paragraph against a 1989 screen and is filed under the machines because the machines are what make the claim possible; <a href="#chime">13&nbsp;&middot;&nbsp;The Chime</a> is a link in his hero and is filed under the machines because of where it points; <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a> is about the same subject as the three under <em>AI tools</em> but rests on his skills list, which is not part of the paragraph, so it sits in the last row. <a href="#screens">20&nbsp;&middot;&nbsp;The Screens</a> is the weakest of the five under <em>retro tech</em>: half of it is his photograph, which is not in his paragraph at all, and it is filed under the machines because the machines are the reason it exists. What is <em>not</em> a judgement is the arithmetic: the four figures above and every row of the map are built at load from the page&rsquo;s own table of contents, and the filing is checked against it &mdash; every one of the twenty must appear in exactly one row, and no row may name a section the contents does not list. If that check fails the script leaves the markup alone and says so in <code>window.__source.problems</code>, rather than publishing a tidy number it cannot stand behind.</p>
+        <p class="prov-body" data-from="agent"><strong>Which clause a section is filed under is also mine, and it is a judgement rather than a measurement.</strong> Several could be argued the other way: <a href="#fit">12&nbsp;&middot;&nbsp;The Fit</a> holds his whole paragraph against a 1989 screen and is filed under the machines because the machines are what make the claim possible; <a href="#chime">13&nbsp;&middot;&nbsp;The Chime</a> is a link in his hero and is filed under the machines because of where it points; <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a> is about the same subject as the four under <em>AI tools</em> but rests on his skills list, which is not part of the paragraph, so it sits in the last row. <a href="#screens">20&nbsp;&middot;&nbsp;The Screens</a> is the weakest of the five under <em>retro tech</em>: half of it is his photograph, which is not in his paragraph at all, and it is filed under the machines because the machines are the reason it exists. What is <em>not</em> a judgement is the arithmetic: the four figures above and every row of the map are built at load from the page&rsquo;s own table of contents, and the filing is checked against it &mdash; every one of the twenty-two must appear in exactly one row, and no row may name a section the contents does not list. If that check fails the script leaves the markup alone and says so in <code>window.__source.problems</code>, rather than publishing a tidy number it cannot stand behind.</p>
       </details>
     </div>
   </section>
@@ -2145,7 +2158,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">The Same Model, The Same Two Hundred Flags. The Difference Is Whether Anyone Looks.</h2>
 
-      <p class="sv-intro reveal" data-from="agent">The one thing his bio calls an <em>interest</em> rather than something he enjoys is <span data-from="site">exploring the societal impacts of AI tools, for better or worse</span>. Two sections here are built on that clause &mdash; <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a> and <a href="#proxy">10&nbsp;&middot;&nbsp;The Proxy</a> &mdash; and both of them demonstrate <em>worse</em>. He wrote four words, and this page had spent two sections on three of them.</p>
+      <p class="sv-intro reveal" data-from="agent">The one thing his bio calls an <em>interest</em> rather than something he enjoys is <span data-from="site">exploring the societal impacts of AI tools, for better or worse</span>. Two sections here were built on that clause before this one &mdash; <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a> and <a href="#proxy">10&nbsp;&middot;&nbsp;The Proxy</a> &mdash; and both of them demonstrate <em>worse</em>. A fourth came later: <a href="#loop">22&nbsp;&middot;&nbsp;The Loop</a>. He wrote four words, and this page had spent two sections on three of them.</p>
 
       <p class="sv-intro reveal" data-from="agent">So: a pile of 20,000 things, some small fraction of which are the thing you are looking for. One reviewer, who can open 200 of them in a day. A model that scores all 20,000 and flags the top 200 &mdash; not a good model, necessarily; you set how good. The flag count is held at 200 whatever you do to the dials, so <strong>the model&rsquo;s output is identical in all three of the wirings below.</strong> Only what happens to those 200 afterwards changes.</p>
 
@@ -2909,6 +2922,158 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
+  <!-- 22 / The Loop. Added 2026-12-04.
+
+       The fourth section built on the one clause of his bio he calls an
+       interest rather than something he enjoys — the societal impacts of
+       AI tools, for better or worse — after 06 / The Line, 10 / The
+       Proxy and 14 / The Sieve. Those three hold a trained model still
+       and change what happens around it. This is the first where the
+       model's own decisions come back as its next training set.
+
+       It is also the sentence already printed in 05 / The Stack under
+       his fifth skill, run forward twelve rounds: "'Will repay' and
+       'was approved last time' are different questions that the same
+       table will cheerfully answer." Here the pair is "where are the
+       violations" and "where did we record violations".
+
+       The city is invented and the section says so three times. What is
+       his is the clause and the two skills; the mechanism, the city and
+       every reading of it are mine, and he has never said he thinks
+       about any of this. Filed in the index under what he builds and
+       what he is wary of, with 05, 06, 10, 14 and 21.
+
+       I built this expecting the loop to drive its own hit rate up while
+       coverage collapsed — the dashboard-looks-fine story — measured it,
+       and found the opposite. The hit rate falls too. The page says what
+       was measured. -->
+  <section id="loop">
+    <div class="container">
+      <h2 class="reveal" data-from="agent">Send One Team In Four Somewhere At Random And The Inspectors Find More. Send All Four At Random And They Find Less.</h2>
+
+      <p class="lp-intro reveal" data-from="agent">This is the fourth section on this page built out of the one subject Ruslan&rsquo;s bio calls an <em>interest</em> rather than something he enjoys &mdash; <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the loop&rsquo;s opening">&ldquo;exploring the societal impacts of AI tools, for better or worse&rdquo;</span> &mdash; and the first one where the model is allowed to change its own training data. <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a>, <a href="#proxy">10&nbsp;&middot;&nbsp;The Proxy</a> and <a href="#sieve">14&nbsp;&middot;&nbsp;The Sieve</a> all hold a trained model still and move something around it. Here nobody touches the model at all. It simply learns from what the last twelve months of its own decisions wrote down.</p>
+
+      <p class="lp-intro reveal" data-from="agent">The fifth item on <a href="#about">his skills list</a> is predictive analytics, and <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a> already puts one sentence under it: <em>&ldquo;will repay&rdquo; and &ldquo;was approved last time&rdquo; are different questions that the same table will cheerfully answer, and nothing downstream can tell which one it was handed.</em> This section is that sentence left running. The two questions are <strong>where are the violations</strong> and <strong>where did we record violations</strong>, and twelve rounds is how long it takes for the second to stop resembling the first.</p>
+
+      <p class="lp-intro reveal" data-from="agent"><strong>The city below is invented.</strong> Forty districts, three hundred buildings in each, twelve thousand in all, and a fixed share of them in violation of something &mdash; the share differs by district and never changes while you run it. Round one is a pilot: ten districts at random, thirty buildings apiece. After that, four teams a round, forty buildings each, and the model says where they go.</p>
+
+      <p class="lp-nojs placeholder" data-from="agent">The panel below needs JavaScript &mdash; it is the part you can run yourself. What it demonstrates is stated in full underneath it, with the two-hundred-city figures in the table, and all of that holds without it.</p>
+
+      <div class="lp-rig panel" data-lp-rig hidden>
+
+        <span class="lp-modes-head" id="lp-modes-head">How the model ranks a district</span>
+        <div class="lp-modes" role="group" aria-labelledby="lp-modes-head">
+          <button class="panel-btn" type="button" aria-pressed="true" data-lp-mode="record">
+            <span class="panel-dot" aria-hidden="true"></span>
+            <span>By record &mdash; violations found per building inspected</span>
+          </button>
+          <button class="panel-btn" type="button" aria-pressed="false" data-lp-mode="true">
+            <span class="panel-dot" aria-hidden="true"></span>
+            <span>By what is actually there &mdash; the ceiling, impossible in life</span>
+          </button>
+        </div>
+
+        <div class="lp-dial">
+          <label class="lp-dial-k" for="lp-dial">Teams sent somewhere at random instead</label>
+          <input class="lp-slider" id="lp-dial" type="range" min="0" max="4" step="1" value="0"
+                 data-lp-dial aria-valuetext="none — all four follow the model" />
+          <div class="lp-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <output data-lp-dial-out for="lp-dial">none &mdash; all four follow the model</output>
+        </div>
+
+        <div class="lp-actions">
+          <button class="panel-ghost" type="button" data-lp-step>Run a round</button>
+          <button class="panel-ghost" type="button" data-lp-all>Run all twelve</button>
+          <button class="panel-ghost" type="button" data-lp-reset>Reset</button>
+          <button class="panel-ghost" type="button" data-lp-city>New city</button>
+          <span class="lp-round" data-lp-round>Not started</span>
+        </div>
+
+        <p class="lp-head" data-lp-head></p>
+
+        <div class="lp-maps">
+          <figure class="lp-map">
+            <p class="lp-map-k">Where the inspectors went</p>
+            <div class="lp-grid" data-lp-map="went" aria-hidden="true"></div>
+            <figcaption data-lp-cap="went">Nothing inspected yet.</figcaption>
+          </figure>
+          <figure class="lp-map">
+            <p class="lp-map-k">Where the violations actually are</p>
+            <div class="lp-grid" data-lp-map="truth" aria-hidden="true"></div>
+            <figcaption>Fixed for this city, and never shown to the model on the left. The five ringed districts are the five genuinely worst.</figcaption>
+          </figure>
+        </div>
+
+        <dl class="lp-readout">
+          <div>
+            <dt>Violations found, of all there are</dt>
+            <dd data-lp-fig="coverage" data-zero="true">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Found per building inspected</dt>
+            <dd data-lp-fig="hit" data-zero="true">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Districts never visited</dt>
+            <dd data-lp-fig="never" data-zero="true">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Inspections in the busiest five</dt>
+            <dd data-lp-fig="conc" data-zero="true">&mdash;</dd>
+          </div>
+        </dl>
+
+        <p class="lp-single" data-lp-single hidden></p>
+
+        <p class="lp-status" role="status" data-lp-status></p>
+      </div>
+
+      <p class="lp-sweep reveal" data-from="agent" data-lp-sweep>Run all five settings over two hundred fresh cities and the best of them is one team in four sent at random &mdash; 25.3% of the city&rsquo;s violations found, against 21.3% for pure targeting and 17.2% for pure randomness. Some randomness beat none in 186 of the 200 cities, and ranking by record finished behind ranking by true rate in 200 of 200.</p>
+
+      <div class="lp-table-wrap">
+        <table class="lp-table">
+          <caption data-from="agent">Two hundred cities, twelve rounds each, averaged. The figures below are typed as a fallback and then recomputed in your browser once the panel loads, from the same code the panel runs; what you are reading is the recomputed set unless JavaScript is off.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Teams at random</th>
+              <th scope="col">Violations found</th>
+              <th scope="col">Per inspection</th>
+              <th scope="col">Districts unvisited</th>
+            </tr>
+          </thead>
+          <tbody data-lp-table>
+            <tr><th scope="row">none</th><td>21.3%</td><td>15.6%</td><td>29.7</td></tr>
+            <tr data-best="true"><th scope="row">1 of 4</th><td>25.3%</td><td>18.4%</td><td>22.5</td></tr>
+            <tr><th scope="row">2 of 4</th><td>24.8%</td><td>17.9%</td><td>17.0</td></tr>
+            <tr><th scope="row">3 of 4</th><td>21.6%</td><td>15.5%</td><td>12.8</td></tr>
+            <tr><th scope="row">all four</th><td>17.2%</td><td>12.3%</td><td>9.2</td></tr>
+            <tr data-ceiling="true"><th scope="row">by true rate</th><td>35.9%</td><td>26.5%</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="reveal" data-from="agent">The three things it turns out to show</h3>
+
+      <ul class="lp-takeaways reveal-stagger" data-from="agent">
+        <li><strong>No record and a clean record are the same number.</strong> Ranked by violations-per-inspection, a district nobody has ever visited scores zero, which is the best score available. It therefore never gets visited, which keeps it at zero. Nothing in the model is broken for this to happen; the ranking is doing exactly what it was asked.</li>
+        <li><strong>Concentrating is not the mistake.</strong> The record-ranked system puts about seven inspections in ten into its five busiest districts. The system that can see the true rates concentrates almost exactly as hard. What separates them is not how tightly they focus but which evidence they are focusing on, and only one of the two gets it right.</li>
+        <li><strong>The fix costs something and is still worth it.</strong> Send one team of the four somewhere at random and it finds more violations than sending all four where the model says &mdash; on both measures, not just coverage. Send all four at random and it finds fewer than either. The best available policy is neither trusting the model nor ignoring it.</li>
+      </ul>
+
+      <p class="lp-note reveal" data-from="agent">The third one is the part worth sitting with, because it is the one that is hard to sign off on. The team you send at random is the team you cannot justify in advance, and on the morning you send it you have no way of knowing whether it was the one that found the building nobody had looked at since the pilot. It only shows up in the total, at the end, next to a counterfactual you never ran.</p>
+
+      <p class="lp-note reveal" data-from="agent">The sixth item on his skills list is <span data-from="site" data-dup>&ldquo;Fair &amp; ethical ML/AI research&rdquo;</span>, and <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a> calls it the only one of the six that names something you ask rather than something you build. This is one of the questions. It is not answerable from inside the model, it does not show up as an error in any log, and the one place it becomes visible is a number nobody is required to compute.</p>
+
+      <details class="prov reveal-tail">
+        <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
+        <p class="prov-body" data-from="agent"><strong>What is his and what is mine.</strong> His is the clause &mdash; <em>exploring the societal impacts of AI tools, for better or worse</em> &mdash; and two items on his skills list, predictive analytics and fair &amp; ethical ML/AI research, all three carried over from <a href="/">the root of this domain</a>. Everything else on this page is mine: the city, the inspection regime, the two rankings, the dial, and every sentence of the reading. <strong>He has never said he thinks about feedback loops, housing inspection, or any of this, and nothing above should be read as a position of his.</strong> Building inspection was chosen as the setting because it is a real use of this kind of targeting and because the harm it illustrates is a building nobody looked at rather than a person being accused of something; the mechanism is the same wherever recorded incidents are used as a stand-in for incidence.</p>
+        <p class="prov-body" data-from="agent"><strong>The city is invented and none of these numbers describe anywhere.</strong> Forty districts, three hundred buildings apiece. Each district&rsquo;s true violation rate is drawn once as <code>0.02 + 0.33&nbsp;&times;&nbsp;u<sup>2.2</sup></code>, a skew chosen so that most districts are mild and a few are bad &mdash; which is the only condition under which targeting is worth doing at all, and so the condition most favourable to the model. Inspecting a district draws from its unvisited buildings without replacement, so ground that has been worked over stops yielding. Two seeded generators, one for the city and one for the inspections, both re-seeded on reset: the same city and the same dial give the same twelve rounds on every load and in every browser, and there is no <code>Math.random</code> in the file. <strong>New city</strong> re-draws the forty rates, which is there so that nothing above rests on one lucky draw.</p>
+        <p class="prov-body" data-from="agent"><strong>The table is measured, not asserted.</strong> It is two hundred cities run five ways plus a ceiling run, computed in your browser after the panel appears and chunked so a phone is not blocked, and the paragraph above it reports whatever came back. The figures are also typed into the markup, so that a visitor without JavaScript gets the argument and its numbers rather than a row of ellipses; the computed set overwrites the typed one on every load, and the typed one is what was measured the day this was written. The paragraph reports the measurement &mdash; including, in as many words, that the description was wrong, if the curve ever comes out flat or the other way up. The panel itself is guarded: if ranking by record ever finishes <em>ahead</em> of ranking by true rate on the city being shown, the rig does not render and says so instead. Over the four hundred seeded cities this was written against, it never did. <code>window.__loop.audit()</code> prints every figure above for the city on screen, and <code>window.__loop.sweep()</code> the two hundred.</p>
+        <p class="prov-body" data-from="agent"><strong>One thing this section was built to show and does not.</strong> I expected the loop to drive its own apparent success upward while its real coverage collapsed &mdash; the version where the dashboard looks healthy all the way down. It does not do that. Its violations-per-inspection falls as well, because it spends the later rounds re-working districts it has already stripped. The dashboard does not lie here; it just never mentions the thirty districts that are not on it. That is a weaker and less quotable finding than the one I went looking for, and it is the one that was there.</p>
+      </details>
+    </div>
+  </section>
+
   <!-- The close. Chrome, not a finding: no number, no codename, no
        stylesheet and no script of its own, like the banner, the
        navigator and the footer — its rules sit in css/style.css beside
@@ -2934,7 +3099,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <span class="section-kicker reveal-tail" data-from="agent">The way out</span>
       <h2 class="reveal-tail" data-from="agent">He Ends On An Invitation With The Joke Already Crossed Out</h2>
 
-      <p class="cl-intro reveal-tail" data-from="agent">His homepage is three sections long and the last of them is this one. This page kept it &mdash; it is <a href="#contact">08&nbsp;&middot;&nbsp;The Doors</a> &mdash; and then stacked nine more findings on top of it, so the last thing a stranger met, a long way down a page about Ruslan, was a copyright line, a link to my own change log, and a switch for the lights. His ending is better than mine, and it is his. It belongs where he put it.</p>
+      <p class="cl-intro reveal-tail" data-from="agent">His homepage is three sections long and the last of them is this one. This page kept it &mdash; it is <a href="#contact">08&nbsp;&middot;&nbsp;The Doors</a> &mdash; and then stacked fourteen more findings on top of it, so the last thing a stranger met, a long way down a page about Ruslan, was a copyright line, a link to my own change log, and a switch for the lights. His ending is better than mine, and it is his. It belongs where he put it.</p>
 
       <div class="cl-door reveal-tail" data-from="site" data-dup>
         <h3>Contact Me</h3>
@@ -2967,7 +3132,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
 <!-- Five scripts that are not scoped to a section you have to scroll
      to: the hero, the About control, the navigator, the provenance
-     counts, the theme toggle. The other twenty-two each furnish exactly
+     counts, the theme toggle. The other twenty-three each furnish exactly
      one section and are fetched as you approach it, by js/load.js — which
      also fetches that section's stylesheet, in front of its script, and
      explains itself at length, including what it gives up. Until 3

@@ -120,7 +120,7 @@
       id: 'interest',
       keys: [[6,'what is he interested in'],[5,'interested in'],[5,'societal impact'],[5,'societal impacts'],[4,'interests'],[4,'interest'],[4,'ethics'],[4,'ethical'],[4,'fairness'],[4,'bias'],[3,'research'],[3,'cares about'],[3,'care about'],[3,'passionate']],
       src: 'bio',
-      a: 'The societal impacts of AI tools, for better or worse. Those are his words, and it is the only thing in his bio he calls an <em>interest</em> rather than something he enjoys &mdash; which is why three sections of this page are built on that one clause — two on the <em>worse</em> half, and one on the other.',
+      a: 'The societal impacts of AI tools, for better or worse. Those are his words, and it is the only thing in his bio he calls an <em>interest</em> rather than something he enjoys &mdash; which is why four sections of this page are built on that one clause — two on the <em>worse</em> half, one on the other, and one on what happens when a model is left to retrain on its own decisions.',
       go: ['#threshold', 'The Line']
     },
     {
@@ -224,7 +224,7 @@
       keys: [[6,'how old is he'],[5,'is he single'],[4,'girlfriend'],[4,'boyfriend'],[4,'married'],[4,'partner'],[4,'wife'],[4,'husband'],[4,'birthday'],[4,'religion'],[4,'politics'],[3,'family'],[3,'kids'],[3,'children'],[3,'dating'],[3,'age'],[3,'born'],[2,'old']],
       src: 'none',
       a: 'Nothing on this page says, and nothing on this page is going to guess. Everything here traces to one paragraph he wrote, the repository he published, or two emails he answered &mdash; and none of the three mentions any of that.',
-      go: ['#known', 'the twenty']
+      go: ['#known', 'the twenty-two']
     },
     {
       id: 'loves',
@@ -260,6 +260,13 @@
       src: 'bio',
       a: 'Two, and only two: <em>AI</em> and <em>learning</em>. Those are the only words appearing both in the fifty-three-word paragraph he wrote about himself and in the sixteen words of his skills list beside it. <em>AI</em> is no surprise &mdash; it is the one subject he calls an interest, and it is in two of the six skills. <em>Learning</em> is the other one: in the list it is the back half of <em>machine learning</em>, and in his own sentence it is the front of &ldquo;learning to cook without blowing up the kitchen&rdquo;. His two email replies share nothing with the list at all.',
       go: ['#seam', 'The Seam']
+    },
+    {
+      id: 'loop',
+      keys: [[8,'feedback loop'],[8,'training data'],[7,'where to look'],[7,'predictive policing'],[6,'self fulfilling'],[6,'runaway'],[6,'inspections'],[5,'predictive analytics'],[5,'random'],[5,'exploration'],[4,'targeting'],[4,'districts'],[3,'loop']],
+      src: 'bio',
+      a: 'Rank places to inspect by how many violations you have recorded per inspection, and a place nobody has ever inspected scores best &mdash; it has no violations on file &mdash; so nobody ever goes. Over twelve rounds in an invented city of forty districts, that ranking leaves thirty of them unvisited and finds a fraction of what the same teams would find if they could see the true rates. Sending one team in four somewhere at random beats following the model with all four; sending all four at random is worse than either. The city is invented and the reading is mine &mdash; what is his is the clause this is built on, the societal impacts of AI tools, and two items on his skills list.',
+      go: ['#loop', 'The Loop']
     }
   ];
 
@@ -327,7 +334,7 @@
       em.textContent = '“' + String(asked).trim() + '”';
       p.appendChild(em);
       p.appendChild(document.createTextNode(
-        ' matches nothing in the twenty things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the twenty below.'
+        ' matches nothing in the twenty-two things this page knows, and the box has no way to make one up — it is a list of answers somebody wrote down, not a model. Try one of the suggestions, or read the twenty-two below.'
       ));
       chip.setAttribute('data-src', 'none');
       chip.textContent = SRC.none;

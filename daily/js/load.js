@@ -259,7 +259,8 @@
     label: { css: 'label.css', js: 'label.js' },
     palette: { css: 'palette.css', js: 'palette.js' },
     screens: { css: 'screens.css', js: 'screens.js' },
-    seam: { css: 'seam.css', js: 'seam.js' }
+    seam: { css: 'seam.css', js: 'seam.js' },
+    loop: { css: 'loop.css', js: 'loop.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so

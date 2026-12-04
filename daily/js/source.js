@@ -96,7 +96,8 @@
     label: 'retro',
     palette: 'pnw',
     screens: 'retro',
-    seam: '__whole'
+    seam: '__whole',
+    loop: 'ai'
   };
 
   /* The page's own table of contents, which is the navigator at the top:
