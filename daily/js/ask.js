@@ -1,6 +1,7 @@
 /* Ask about Ruslan — a question box that is deliberately not a model
    ----------------------------------------------------------------------
-   Added 2026-11-13. Scoped entirely to #known.
+   Added 2026-11-13 at the head of #known. Moved under his bio, into
+   #about, on 2026-12-05 — see below.
 
    The page below this box is forty-eight phone screens long and every
    section on it is titled "The Source", "The Shelf", "The Line" —
@@ -10,6 +11,31 @@
 
    So: type a question, get the answer, with the source it came from and
    a way down to the section that shows the working.
+
+   Two things changed on 5 December 2026.
+
+   It moved. For three weeks the one control on this page that answers a
+   plain question about Ruslan in one line sat in the third section of
+   twenty-six, under the heading "Everything This Page Actually Knows" —
+   which does not carry his name, and which a stranger has to scroll to.
+   It is now the first thing under his own paragraph, and the eight-line
+   list of what is known about him reads underneath it as the same
+   material with every question already asked. So this file no longer
+   looks its section up by id: it finds the rig, wherever the rig is, and
+   the one thing it still reaches into #known for — the two figures that
+   section states about its own length — it reaches for by selector and
+   skips if absent.
+
+   And four of the twenty-two were unreachable. Every entry below names
+   the section that shows its working, and until today those names
+   covered eighteen of the page's twenty-two findings: 10 / The Proxy,
+   12 / The Fit, 14 / The Sieve and 17 / The Edit had no entry pointing
+   at them, so no question anybody typed could arrive at them. Four
+   entries are added, and window.__ask.audit() now checks the whole set
+   against the page's own table of contents the way js/source.js checks
+   its map — every numbered section in the navigator must be the
+   destination of at least one entry. A gap that nothing measures is how
+   the first four happened.
 
    What this is, stated plainly because the distinction is the whole
    point of building it this way: a lookup table. Every answer below is
@@ -35,16 +61,18 @@
 (function () {
   'use strict';
 
-  var root = document.getElementById('known');
-  if (!root) return;
+  /* The rig, wherever it is. It was inside #known until 5 December 2026
+     and is inside #about now; nothing in this file needs to know which,
+     so nothing in it is told. */
+  var rig = document.querySelector('[data-ask-rig]');
+  if (!rig) return;
 
-  var rig = root.querySelector('[data-ask-rig]');
-  var input = root.querySelector('[data-ask-input]');
-  var out = root.querySelector('[data-ask-out]');
-  var chipBox = root.querySelector('[data-ask-chips]');
-  var goBtn = root.querySelector('[data-ask-go]');
-  var nojs = root.querySelector('.ask-nojs');
-  if (!rig || !input || !out || !chipBox) return;
+  var input = rig.querySelector('[data-ask-input]');
+  var out = rig.querySelector('[data-ask-out]');
+  var chipBox = rig.querySelector('[data-ask-chips]');
+  var goBtn = rig.querySelector('[data-ask-go]');
+  var nojs = document.querySelector('.ask-nojs');
+  if (!input || !out || !chipBox) return;
 
   /* ---------- the sources an answer may claim ----------
      The same three the findings index uses, plus the fourth that is the
@@ -180,6 +208,34 @@
       go: ['#palette', 'The Palette']
     },
 
+    {
+      id: 'proxy',
+      keys: [[8,'protected attribute'],[8,'remove the column'],[8,'delete the column'],[7,'leave out race'],[7,'not tell the model'],[6,'colour blind'],[6,'color blind'],[6,'unawareness'],[6,'zip code'],[6,'postcode'],[5,'proxy'],[5,'proxies'],[4,'redlining'],[4,'credit'],[4,'loan'],[4,'applicants'],[3,'gender'],[3,'race']],
+      src: 'bio',
+      a: 'The commonest fix for a biased model is to stop giving it the protected attribute, and on 1,600 invented applicants &mdash; built so both groups repay at exactly the same rate &mdash; switching that column off moves the gap between the groups by almost nothing. The ordinary-looking columns carry it instead. You can switch those off too, one at a time, and watch what it costs. This is a demonstration of a general point, not a claim about him: what is his is the clause his bio calls an interest.',
+      go: ['#proxy', 'The Proxy']
+    },
+    {
+      id: 'sieve',
+      keys: [[8,'for better or worse'],[8,'human in the loop'],[7,'does a person check'],[7,'two hundred flags'],[6,'oversight'],[6,'reviewer'],[6,'review'],[5,'flags'],[5,'flagged'],[5,'false positives'],[5,'false positive'],[4,'appeal'],[4,'appeals'],[4,'triage'],[4,'audit'],[3,'sieve'],[3,'better or worse']],
+      src: 'bio',
+      a: 'His bio says he is interested in what AI tools do <em>for better or worse</em>, and this is the <em>better</em> half, built as one rig: the same model, scoring the same pile of twenty thousand cases, flagging the same two hundred. Only what happens to those two hundred afterwards changes &mdash; whether a person opens them, and what happens to the ones that person clears. Same output, three wirings, and the outcomes are not comparable. The reading is mine; the four words are his.',
+      go: ['#sieve', 'The Sieve']
+    },
+    {
+      id: 'fit',
+      keys: [[8,'eighteen rows'],[8,'his bio on a game boy'],[7,'fit on the screen'],[7,'tile grid'],[6,'8x8'],[6,'character grid'],[6,'how many characters'],[5,'empty tiles'],[5,'missing glyph'],[4,'wraps'],[4,'wrap'],[4,'rows'],[3,'columns'],[3,'fit']],
+      src: 'email',
+      a: 'Hold his fifty-three words against the oldest machine he owns and they come out exactly eighteen rows tall &mdash; which is exactly how many rows the 1989 Game&nbsp;Boy has: 160&times;144 pixels, twenty 8&times;8 tiles across and eighteen down. Five of his six machines drew text on a grid like that, and none of them could have drawn the eleven pictographs doing his punctuating: a wave, a pine tree and a floppy disk were in nobody&rsquo;s tile set. On his own hardware they are eleven blank tiles.',
+      go: ['#fit', 'The Fit']
+    },
+    {
+      id: 'quotes',
+      keys: [[8,'does it quote him correctly'],[8,'is he quoted'],[7,'quoted correctly'],[7,'put words in his mouth'],[6,'misquote'],[6,'misquoted'],[6,'verbatim'],[6,'full stop'],[6,'full stops'],[5,'quotations'],[5,'quotation'],[5,'quotes'],[4,'checked'],[4,'accuracy'],[4,'tampered'],[3,'edited']],
+      src: 'repo',
+      a: 'Checked on every load, because it had got it wrong. Every passage of his quoted anywhere on this page carries a marker, and on load each one is compared character by character against his bio at the top and against the transcripts of his two emails. Until 25&nbsp;November 2026 two of those quotations ended in a full stop he never typed &mdash; in one of them the added stop stood where three of his words had been &mdash; and a third line had given him a childhood he never mentioned. All three were corrected, and the check exists so the next one is caught rather than found.',
+      go: ['#edit', 'The Edit']
+    },
     /* ---------- the ones with no answer ----------
        In the table on purpose. Each says what is known, what was asked,
        and why the gap is still a gap. */
@@ -418,7 +474,7 @@
               'twenty-three', 'twenty-four', 'twenty-five'];
 
   function tally() {
-    var lines = [].slice.call(root.querySelectorAll('.kn-list .kn-fact'));
+    var lines = [].slice.call(document.querySelectorAll('#known .kn-list .kn-fact'));
     var words = 0;
     lines.forEach(function (el) {
       el.textContent.split(/\s+/).forEach(function (run) {
@@ -429,8 +485,8 @@
   }
 
   var counted = tally();
-  var nSlot = root.querySelector('[data-kn-n]');
-  var wSlot = root.querySelector('[data-kn-w]');
+  var nSlot = document.querySelector('#known [data-kn-n]');
+  var wSlot = document.querySelector('#known [data-kn-w]');
   if (nSlot) nSlot.textContent = counted.lines < NUMS.length ? NUMS[counted.lines] : String(counted.lines);
   if (wSlot) wSlot.textContent = String(counted.words);
 
@@ -449,7 +505,33 @@
         });
       });
       CHIPS.forEach(function (q) { if (!best(q)) bad.push('chip: ' + q + ' -> none'); });
-      return bad.length ? bad : 'all ' + ENTRIES.length + ' entries resolve from their own keys';
+
+      /* Reachability, against the page's own table of contents rather
+         than against a list in here — the same source js/source.js
+         checks its map against. Every numbered section in the navigator
+         has to be the destination of at least one entry, or there is a
+         finding on this page that no question can arrive at. Four of
+         them were in exactly that state from 13 November to 5 December
+         2026, which is why this check exists. */
+      var reached = {};
+      ENTRIES.forEach(function (entry) { reached[entry.go[0]] = true; });
+      var contents = [].slice.call(document.querySelectorAll('.rail-list a[data-no]'));
+      contents.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!reached[href]) {
+          bad.push('unreachable: ' + a.getAttribute('data-no') + ' ' + a.getAttribute('data-name') + ' (' + href + ')');
+        }
+      });
+      if (!contents.length) bad.push('no table of contents found: reachability unchecked');
+
+      return bad.length ? bad : 'all ' + ENTRIES.length + ' entries resolve from their own keys, and all ' + contents.length + ' numbered sections are reachable';
+    },
+    unreachable: function () {
+      var reached = {};
+      ENTRIES.forEach(function (entry) { reached[entry.go[0]] = true; });
+      return [].slice.call(document.querySelectorAll('.rail-list a[data-no]'))
+        .filter(function (a) { return !reached[a.getAttribute('href')]; })
+        .map(function (a) { return a.getAttribute('data-no') + ' ' + a.getAttribute('data-name'); });
     },
     tally: function () { return tally(); }
   };

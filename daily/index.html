@@ -8,20 +8,22 @@
 <!-- Eight stylesheets block the first paint, and they are the eight a
      visitor who came for Ruslan actually uses: the page itself, the
      animation of his name, the reveal rule every section shares, the
-     shared panel chrome, the navigator carrying his contact links, the
-     control under his bio and the list beside it, the provenance
-     disclosures, and the theme. 48,434 bytes, recounted 3 December
-     2026. Two of the eight moved today. css/front.css grew by
-     5,570 bytes, because the list of what is known about him was folded
-     into #about and a sheet for anything inside #about cannot be
-     deferred — it would land after the first paint of the one block a
-     visitor came for — so css/card.css was deleted and its rules are
-     now the .kw- block at the foot of this one. And css/style.css is two
-     bytes shorter, because the comment in it that counts the deferred
-     section sheets said twenty-three and there were then twenty-two;
-     with css/loop.css it reads twenty-three again today. The
-     figure is `stat -c %s` summed over the eight files named below, and
-     that is the whole of how to check it. -->
+     shared panel chrome, the navigator carrying his contact links,
+     everything inside #about, the provenance disclosures, and the theme.
+     53,879 bytes, recounted 5 December 2026.
+
+     One of the eight moved today, and it is the same one that moved on
+     the 3rd: css/front.css, up 5,445 bytes, because the question box
+     came up out of #known and under his bio and its rules had to come
+     with it. A sheet for anything inside #about cannot be deferred — it
+     would land after the first paint of the one block a visitor came
+     for — so .ask- now sits at the foot of css/front.css beside .kw-,
+     and css/known.css is 3,005 bytes lighter. The box's script did not
+     move into the <head>; js/load.js still fetches it, and says what
+     that now costs.
+
+     The figure is `stat -c %s` summed over the eight files named below,
+     and that is the whole of how to check it. -->
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/reveal.css" />
@@ -128,12 +130,12 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
             <li><a href="#about" data-name="About">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
               <span class="rail-t">About</span>
-              <span class="rail-d">His photo, his bio, his resume &mdash; and the eight things known about him, at a line each</span>
+              <span class="rail-d">His photo, his bio, his resume, a box you can ask &mdash; and the eight things known about him, at a line each</span>
             </a></li>
             <li><a href="#known" data-name="What&rsquo;s known">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
               <span class="rail-t">What&rsquo;s known</span>
-              <span class="rail-d">All twenty-two findings &mdash; and a box you can ask</span>
+              <span class="rail-d">All twenty-two findings, a line each, in the sections&rsquo; own numbering</span>
             </a></li>
           </ol>
 
@@ -356,6 +358,50 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         </div>
       </div>
 
+      <!-- The question box. Was at the head of #known, the section after
+           this one, from 13 November 2026 until 5 December, when it came
+           up here.
+
+           It is the only thing on this page that answers a plain
+           question about Ruslan in one line, and it was in the third
+           section of twenty-six under a heading that does not carry his
+           name — so a stranger who wanted one fact about him had to
+           scroll past the thing built to give it to them. It belongs
+           under his own paragraph, and the list below it is the same
+           material with every question already asked.
+
+           Its rules moved with it, from css/known.css into the blocking
+           css/front.css, because a deferred sheet for anything inside
+           #about arrives after the first paint of the block a visitor
+           came for. Its script did not move into the <head>: js/ask.js
+           is 36,886 bytes and is still fetched by js/load.js, which now
+           hangs it off this section instead of the next one — the first
+           use of that file's js-without-a-stylesheet path. The cost is
+           stated plainly in its comment: every arrival now fetches it,
+           where before only an arrival that read this far did. -->
+      <h3 class="ask-head reveal" data-from="agent">Or just ask</h3>
+
+      <p class="ask-note reveal" data-from="agent">Twenty-two sections follow, each arguing one thing about him under a codename &mdash; <em>The Shelf</em>, <em>The Line</em>, <em>The Seam</em> &mdash; that tells an arriving stranger nothing. This box is the way in that does not require you to guess which codename hides the fact you came for.</p>
+
+      <p class="ask-nojs placeholder" data-from="agent">The question box needs JavaScript. Its answers are the twenty-two findings below, each of which works without it.</p>
+
+      <div class="ask-rig panel" data-ask-rig hidden>
+        <label class="ask-label" for="ask-q" data-chrome>Ask about Ruslan</label>
+
+        <div class="ask-bar">
+          <input class="ask-input" id="ask-q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="where does he live?" data-ask-input />
+          <button class="panel-btn ask-go" type="button" data-ask-go><span class="panel-dot" aria-hidden="true"></span>Ask</button>
+        </div>
+
+        <p class="ask-chips-head" id="ask-chips-head" data-chrome>Or pick one</p>
+        <div class="ask-chips" role="group" aria-labelledby="ask-chips-head" data-ask-chips></div>
+
+        <div class="ask-out" role="status" data-chrome data-ask-out></div>
+      </div>
+
+      <p class="ask-note reveal" data-from="agent"><strong>It is not a model, and that is the point.</strong> It is a table of answers written by hand off the twenty-two findings below, matched on the words in your question. It has no way to compose a sentence about Ruslan that nobody checked &mdash; so when it does not have something, it says so and tells you why the gap is there. On a page built by an AI agent, about a man whose one stated interest is what these tools do to people, that seemed the honest way round.</p>
+
       <!-- The list. Was its own section, #card, until 3 December 2026;
            the id is kept so the links to it keep working. Every line is
            a finding from further down with the working taken out and a
@@ -365,7 +411,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <div class="kw" id="card">
         <div class="kw-head reveal">
           <h3 class="kw-title" data-from="agent">Everything known about him here, at a line each</h3>
-          <p class="kw-sub" data-from="agent">Twenty-two sections follow this one, each arguing a single thing about Ruslan and showing its working under a codename that tells an arriving stranger nothing. Collapse all twenty-two and they come to <strong>eight plain facts and three blanks</strong>. There is a ninth fact and it is how to reach him, which is the block you have just read. Nothing below is new; the tinted passages are his words rather than mine.</p>
+          <p class="kw-sub" data-from="agent">Twenty-two sections follow this one, each arguing a single thing about Ruslan and showing its working under a codename that tells an arriving stranger nothing. Collapse all twenty-two and they come to <strong>eight plain facts and three blanks</strong>. There is a ninth fact and it is how to reach him, which is the block above the question box. Nothing below is new; the tinted passages are his words rather than mine.</p>
         </div>
 
         <dl class="kw-grid reveal-stagger">
@@ -499,26 +545,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">Everything This Page Actually Knows</h2>
 
-      <p class="kn-intro reveal" data-from="agent">Twenty-two things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-two collapsed into the eight plain facts about him they come to. This is the twenty-two themselves, a line each, every one pointing down the page at its working. If you would rather just ask, ask.</p>
-
-      <p class="ask-nojs placeholder" data-from="agent">The question box needs JavaScript. Its answers are the same twenty-two findings listed underneath it, which work without.</p>
-
-      <div class="ask-rig panel" data-ask-rig hidden>
-        <label class="ask-label" for="ask-q" data-chrome>Ask about Ruslan</label>
-
-        <div class="ask-bar">
-          <input class="ask-input" id="ask-q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-                 placeholder="where does he live?" data-ask-input />
-          <button class="panel-btn ask-go" type="button" data-ask-go><span class="panel-dot" aria-hidden="true"></span>Ask</button>
-        </div>
-
-        <p class="ask-chips-head" id="ask-chips-head" data-chrome>Or pick one</p>
-        <div class="ask-chips" role="group" aria-labelledby="ask-chips-head" data-ask-chips></div>
-
-        <div class="ask-out" role="status" data-chrome data-ask-out></div>
-      </div>
-
-      <p class="kn-intro reveal" data-from="agent"><strong>It is not a model, and that is the point.</strong> It is a table of answers written by hand off the twenty-two findings below, matched on the words in your question. It has no way to compose a sentence about Ruslan that nobody checked &mdash; so when it does not have something, it says so and tells you why the gap is there. On a page built by an AI agent, about a man whose one stated interest is what these tools do to people, that seemed the honest way round.</p>
+      <p class="kn-intro reveal" data-from="agent">Twenty-two things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-two collapsed into the eight plain facts about him they come to. This is the twenty-two themselves, a line each, every one pointing down the page at its working. If you would rather ask a question than scan a list, <a href="#about">the box is under his bio</a>; it was at the head of this section until 5 December 2026, which put the one control on this page that answers a plain question about him three sections deep under a heading that does not carry his name.</p>
 
       <p class="kn-intro reveal" data-from="agent">His portfolio says fifty-three words about him and then stops &mdash; no projects, no employers, no dates &mdash; and this page may not invent any. So everything below had to be found: in what he wrote, in what he committed, and in three letters, two of which he answered. <strong>The numbers are the sections&rsquo; own, so they do not run in order here.</strong></p>
 
@@ -681,7 +708,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <div><dt>Words</dt><dd data-src-words>53</dd></div>
         <div><dt>Emoji</dt><dd data-src-emoji>11</dd></div>
         <div><dt>Clauses carrying a section</dt><dd data-src-hit>4 of 7</dd></div>
-        <div><dt>Sections from his paragraph</dt><dd data-src-his>15 of 21</dd></div>
+        <div><dt>Sections from his paragraph</dt><dd data-src-his>16 of 22</dd></div>
       </dl>
 
       <p class="src-text" data-src-text>
@@ -746,7 +773,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         </div>
 
         <div class="src-row" data-row="__whole" data-kind="extra" data-from="agent">
-          <dt><span class="src-row-k">The paragraph entire</span><span class="src-row-n" data-src-n="__whole">three sections</span></dt>
+          <dt><span class="src-row-k">The paragraph entire</span><span class="src-row-n" data-src-n="__whole">four sections</span></dt>
           <dd>
             <ul class="src-hits" data-src-hits="__whole"><li><a href="#source"><span class="src-hit-no" aria-hidden="true">01</span><span class="src-hit-n">The Source</span></a></li><li><a href="#heart"><span class="src-hit-no" aria-hidden="true">15</span><span class="src-hit-n">The Heart</span></a></li><li><a href="#edit"><span class="src-hit-no" aria-hidden="true">17</span><span class="src-hit-n">The Edit</span></a></li><li><a href="#seam"><span class="src-hit-no" aria-hidden="true">21</span><span class="src-hit-n">The Seam</span></a></li></ul>
             Four sections rest on the paragraph rather than on any clause of it, and this row said <em>two</em> for the week there were three. The first is this one &mdash; how long the paragraph is, what it does its punctuating with, and the fact that it stops where it stops &mdash; which is why this row points back at where you are standing. The second reads those same fifty-three words for manner rather than content, alongside the fifty-four he has since sent by email: six places he softens something about himself, and the two where he does not. The third checks every quotation of him on this page against the paragraph itself, character by character. The fourth holds all fifty-three of its words against the sixteen in his skills list and finds two of them in both.
@@ -3132,15 +3159,17 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
 <!-- Five scripts that are not scoped to a section you have to scroll
      to: the hero, the About control, the navigator, the provenance
-     counts, the theme toggle. The other twenty-three each furnish exactly
-     one section and are fetched as you approach it, by js/load.js — which
-     also fetches that section's stylesheet, in front of its script, and
-     explains itself at length, including what it gives up. Until 3
-     December 2026 it fetched a twenty-third sheet as well, #card's,
-     which had no script at all; that section is now part of #about and
-     its sheet is deleted. Each of
-     those sections renders its designed static fallback, dressed by
-     css/style.css, until its own two files land. -->
+     counts, the theme toggle. Twenty-three more are fetched by
+     js/load.js — which also fetches twenty-three stylesheets, each in
+     front of its own script, and explains itself at length, including
+     what it gives up. Twenty-two of the twenty-three furnish a section
+     you have to scroll to, and render a designed static fallback dressed
+     by css/style.css until their two files land. The twenty-third is
+     js/ask.js, the question box, which as of 5 December 2026 hangs off
+     #about: it is the first entry in that file with a script and no
+     stylesheet, because its stylesheet is css/front.css up in the
+     <head>, and #about is the first thing below the hero, so it is
+     fetched on every visit rather than on the visits that reach it. -->
 <script src="js/intro.js"></script>
 <script src="js/front.js"></script>
 <script src="js/rail.js"></script>

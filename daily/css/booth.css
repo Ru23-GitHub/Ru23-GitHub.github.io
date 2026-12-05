@@ -262,3 +262,13 @@
 .bt-chart.is-compact .bt-tick{ font-size:13px; }
 .bt-chart.is-compact .bt-band{ font-size:14px; }
 .bt-chart.is-compact .bt-note{ font-size:12px; }
+
+/* With JavaScript off this rig keeps its `hidden` attribute and the
+   browser's own [hidden] rule is outranked by the class selector that
+   gives it a grid, so it rendered anyway: a dead panel underneath a
+   paragraph explaining that the panel needs JavaScript. Found on
+   5 December 2026 by walking every [hidden] element on the page with
+   scripting disabled and asking the browser what it was computing; this
+   and the question box were the only two, and css/fit.css and
+   css/threshold.css had already guarded theirs. */
+.booth-rig[hidden]{ display:none; }

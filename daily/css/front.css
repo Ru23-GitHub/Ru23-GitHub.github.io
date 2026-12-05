@@ -22,10 +22,14 @@
    markup and js/front.js unhides the controls only once it has run, so
    with the file removed #about is exactly what it was, plus the links.
 
-   Second job as of 2026-12-03: the .kw- block at the foot of this file,
-   which dresses the list of what is known about him. That list was its
-   own deferred section until that day. Its own header explains the
-   move. */
+   Second job as of 2026-12-03: the .kw- block, which dresses the list of
+   what is known about him. That list was its own deferred section until
+   that day. Its own header explains the move.
+
+   Third job as of 2026-12-05: the .ask- block at the foot of this file,
+   which dresses the question box. That box was at the head of #known
+   from 13 November and is now the first thing under his bio. Same
+   reason, same header, and css/known.css is 3,005 bytes lighter. */
 
 .fd-head{
   display:flex;
@@ -382,4 +386,206 @@
   .kw-row{ grid-template-columns:1fr; row-gap:6px; padding:13px 14px; }
   .kw-meta{ grid-column:1; margin-top:2px; }
   .kw-go:first-of-type{ margin-inline-start:0; }
+}
+
+/* ---------- the question box ----------
+   Added here 2026-12-05, having been at the head of #known since
+   2026-11-13 and dressed by css/known.css until today.
+
+   It moved because of where it belongs rather than because of how it
+   looks. It is the only control on this page that answers a plain
+   question about Ruslan in one line — "where does he live", "what does
+   he collect", "where does he work" — and it was in the third section
+   of twenty-six, under a heading that does not carry his name. A
+   stranger had to scroll past it to find it.
+
+   So it sits directly under his bio now, between his own paragraph and
+   the list of what is known about him, and the list underneath reads as
+   what the box would say if you asked it everything. The rules had to
+   come with it: a deferred sheet for anything inside #about lands after
+   the first paint of the one block a visitor came for, which is the
+   same reason the .kw- block above is in this file and not in a sheet
+   of its own.
+
+   It is still a panel, like every other rig here, so the one piece of
+   chrome a visitor can type into reads as machinery rather than as the
+   page speaking. Everything is scoped under .ask-, and nothing in this
+   block changed in the move except this comment and the two rules
+   below it, which are new: the box needs a heading of its own now that
+   it is not standing under #known's. */
+
+.ask-head{
+  margin:var(--space-l) 0 0;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--text);
+}
+
+.ask-note{
+  max-width:68ch;
+  margin:10px 0 0;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* Outranks the browser's own [hidden] rule, which a class selector with
+   a display on it would otherwise beat — so with JavaScript off the box
+   stayed on screen, dead, under a paragraph saying it needed
+   JavaScript. It had done that since 13 November; moving it to the top
+   of the page is what made it worth finding. */
+.ask-rig[hidden]{ display:none; }
+
+.ask-rig{
+  --panel-accent:#8ad7a0;
+  --panel-accent-soft:rgba(138,215,160,.6);
+  --panel-btn-on-top:#1e4a30;
+  --panel-btn-on-bottom:#163a26;
+  margin:var(--space-m) 0 0;
+  display:grid;
+  gap:12px;
+}
+
+.ask-label{
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.ask-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.ask-input{
+  font:inherit;
+  font-size:clamp(15px, 1.9vw, 17px);
+  flex:1 1 240px;
+  min-width:0;
+  padding:11px 14px;
+  border-radius:var(--radius-sm);
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);
+  color:var(--panel-ink);
+}
+
+.ask-input::placeholder{ color:#6c748a; }
+.ask-input:hover{ border-color:rgba(255,255,255,.34); }
+
+.ask-go{ flex:0 0 auto; min-width:0; }
+
+.ask-chips-head{
+  margin:0;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.ask-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.ask-chip{
+  font:inherit;
+  font-size:var(--fs-base);
+  padding:7px 13px;
+  border-radius:var(--radius-pill);
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  color:var(--panel-ink);
+  cursor:pointer;
+}
+
+.ask-chip:hover{ border-color:var(--panel-accent); }
+
+/* ---------- the answer ---------- */
+
+.ask-out{
+  border-top:1px solid var(--panel-line);
+  padding-top:14px;
+  display:grid;
+  gap:8px;
+}
+
+.ask-out.is-in .ask-a,
+.ask-out.is-in .ask-meta{ animation:ask-in .16s ease-out both; }
+
+@keyframes ask-in{
+  from{ opacity:0; transform:translateY(3px); }
+  to{ opacity:1; transform:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ask-out.is-in .ask-a,
+  .ask-out.is-in .ask-meta{ animation:none; }
+}
+
+.ask-a{
+  margin:0;
+  font-size:clamp(15px, 1.9vw, 17px);
+  line-height:1.5;
+  color:var(--panel-ink);
+  text-wrap:pretty;
+}
+
+.ask-a a{ color:var(--panel-accent); }
+.ask-a code{ font-family:var(--mono); font-size:.92em; }
+.ask-idle{ color:var(--panel-dim); }
+.ask-q{ color:var(--panel-dim); }
+
+.ask-meta{
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+}
+
+/* The same three-flavour chip the findings list uses, in the panel's
+   colours: his bio, he told me, his repo — and the fourth, which is the
+   honest answer to a good half of what anyone would ask. */
+
+.ask-src{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--panel-dim);
+  background:rgba(255,255,255,.04);
+  white-space:nowrap;
+}
+
+.ask-src[data-src="email"]{
+  color:var(--panel-accent);
+  border-color:color-mix(in srgb, var(--panel-accent) 45%, rgba(255,255,255,.16));
+}
+
+.ask-src[data-src="none"]{
+  color:#f0b46a;
+  border-color:rgba(240,180,106,.4);
+}
+
+.ask-link{
+  margin-inline-start:auto;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  color:var(--panel-accent);
+  white-space:nowrap;
+}
+
+.ask-link::after{ content:" \2193"; }
+
+@media (max-width: 560px){
+  .ask-link{ margin-inline-start:0; }
+  .ask-go{ flex:1 1 auto; }
 }
