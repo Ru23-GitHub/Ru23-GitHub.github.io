@@ -1,11 +1,15 @@
 /* Ask about Ruslan — a question box that is deliberately not a model
    ----------------------------------------------------------------------
    Added 2026-11-13 at the head of #known. Moved under his bio, into
-   #about, on 2026-12-05 — see below.
+   #about, on 2026-12-05 — see below. #known itself was deleted on
+   2026-12-06, which took this file's last two selectors reaching into
+   it with it.
 
-   The page below this box is forty-eight phone screens long and every
-   section on it is titled "The Source", "The Shelf", "The Line" —
-   codenames that tell an arriving visitor nothing about the person. A
+   The page below this box is eighty-four phone screens long — this read
+   forty-eight from November until 6 December 2026, when it was measured
+   again — and every section on it is titled "The Source", "The Shelf",
+   "The Line": codenames that tell an arriving visitor nothing about the
+   person. A
    stranger who wants one plain fact about Ruslan has to read an essay
    first, or guess which codename hides it.
 
@@ -21,10 +25,18 @@
    It is now the first thing under his own paragraph, and the eight-line
    list of what is known about him reads underneath it as the same
    material with every question already asked. So this file no longer
-   looks its section up by id: it finds the rig, wherever the rig is, and
-   the one thing it still reaches into #known for — the two figures that
-   section states about its own length — it reaches for by selector and
-   skips if absent.
+   looks its section up by id: it finds the rig, wherever the rig is.
+
+   On 6 December that heading's section was deleted outright, because
+   with the box and the facts both moved up into #about, and the
+   navigator already listing all twenty-two findings a line each, it was
+   the third index of the same material standing between his paragraph
+   and the first finding. Two things in this file went with it: the entry
+   that pointed a visitor at it, which points at the list under his bio
+   now, and the block at the foot that counted that section's summary
+   lines for a sentence in its own disclosure. This file's provenance
+   note moved into #about's, where the box it describes has been since
+   the 5th.
 
    And four of the twenty-two were unreachable. Every entry below names
    the section that shows its working, and until today those names
@@ -280,7 +292,7 @@
       keys: [[6,'how old is he'],[5,'is he single'],[4,'girlfriend'],[4,'boyfriend'],[4,'married'],[4,'partner'],[4,'wife'],[4,'husband'],[4,'birthday'],[4,'religion'],[4,'politics'],[3,'family'],[3,'kids'],[3,'children'],[3,'dating'],[3,'age'],[3,'born'],[2,'old']],
       src: 'none',
       a: 'Nothing on this page says, and nothing on this page is going to guess. Everything here traces to one paragraph he wrote, the repository he published, or two emails he answered &mdash; and none of the three mentions any of that.',
-      go: ['#known', 'the twenty-two']
+      go: ['#card', 'the list under his bio']
     },
     {
       id: 'loves',
@@ -457,38 +469,6 @@
 
   if (nojs) nojs.hidden = true;
   rig.hidden = false;
-
-  /* ---------- the two figures the index states about itself ----------
-     The disclosure at the foot of #known says how many summary lines
-     there are and how long they come to. Both were typed until
-     2 December 2026, in a sentence claiming they were counted — so they
-     are counted here, off the lines as they stand in the document, by
-     the rule that sentence names: whitespace-separated runs containing
-     at least one letter or digit. #known is this file's section, so the
-     counting belongs here and nowhere else. */
-
-  var NUMS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
-              'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
-              'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
-              'nineteen', 'twenty', 'twenty-one', 'twenty-two',
-              'twenty-three', 'twenty-four', 'twenty-five'];
-
-  function tally() {
-    var lines = [].slice.call(document.querySelectorAll('#known .kn-list .kn-fact'));
-    var words = 0;
-    lines.forEach(function (el) {
-      el.textContent.split(/\s+/).forEach(function (run) {
-        if (/[0-9A-Za-z]/.test(run)) words++;
-      });
-    });
-    return { lines: lines.length, words: words };
-  }
-
-  var counted = tally();
-  var nSlot = document.querySelector('#known [data-kn-n]');
-  var wSlot = document.querySelector('#known [data-kn-w]');
-  if (nSlot) nSlot.textContent = counted.lines < NUMS.length ? NUMS[counted.lines] : String(counted.lines);
-  if (wSlot) wSlot.textContent = String(counted.words);
 
   /* Self-reference only, for checking the table from the console: every
      suggestion and every key should resolve to the entry that owns it. */

@@ -12,15 +12,14 @@
      everything inside #about, the provenance disclosures, and the theme.
      53,879 bytes, recounted 5 December 2026.
 
-     One of the eight moved today, and it is the same one that moved on
-     the 3rd: css/front.css, up 5,445 bytes, because the question box
-     came up out of #known and under his bio and its rules had to come
-     with it. A sheet for anything inside #about cannot be deferred — it
-     would land after the first paint of the one block a visitor came
-     for — so .ask- now sits at the foot of css/front.css beside .kw-,
-     and css/known.css is 3,005 bytes lighter. The box's script did not
-     move into the <head>; js/load.js still fetches it, and says what
-     that now costs.
+     None of the eight changed on 6 December 2026, so the figure stands
+     from the 5th, when css/front.css went up 5,445 bytes to take the
+     question box's rules out of the deferred css/known.css: a sheet for
+     anything inside #about cannot be deferred — it would land after the
+     first paint of the one block a visitor came for — so .ask- sits at
+     the foot of css/front.css beside .kw-. css/known.css is deleted
+     today with its section, and what was left in it, 8,868 bytes,
+     went with it.
 
      The figure is `stat -c %s` summed over the eight files named below,
      and that is the whole of how to check it. -->
@@ -32,34 +31,33 @@
 <link rel="stylesheet" href="css/front.css" />
 <link rel="stylesheet" href="css/prov.css" />
 
-<!-- The other twenty-three furnish one section apiece, 169,903 bytes
-     of them (recounted 4 December 2026, with css/loop.css added at
-     7,100; the figure read 162,803 on 3 December, with css/card.css
-     deleted at 5,311 and nothing added; the figure read 168,114 on 2 December with
-     css/seam.css, 163,751 on 1 December with css/screens.css,
-     157,366 on 29 November with css/palette.css,
-     150,824 on the 28th with css/label.css,
-     144,920 on the 26th, when css/card.css was
-     added, 139,609 on the 25th with css/edit.css, and 134,087 on the
-     24th, when css/handover.css was cut from 10,855 bytes to 7,119
-     with the section it dresses, and has been recounted on eight days
-     before that,
-     because the sheets keep growing and nothing recounts them unless
-     somebody remembers — every total here is `stat -c %s` summed over
-     the files named, and that is the whole of how to check them),
-     and js/load.js inserts each one immediately before this <noscript>
-     when you come within 1200px of the section it dresses — the same
-     approach that already fetches that section's script, and in front of
-     it, so the rig is dressed before it is shown. Every one of the
-     twenty-three has a script behind it: #card was the one that
-     did not, and its section is gone.""little The position is kept
-     because the cascade is: everything inserted here still lands after
-     the seven above and before the theme below, exactly where it was
-     written. With JavaScript off, the browser applies the twenty-three
-     from inside the <noscript> itself and the page is dressed as it always
-     was. -->
+<!-- The other twenty-two furnish one section apiece, 159,444 bytes of
+     them, recounted 6 December 2026, when css/known.css was deleted at
+     8,868 with the section it dressed. The figure written here before
+     today read 169,903 and was wrong by 1,591: it was taken on 4
+     December and never retaken on the 5th, when 3,005 bytes of
+     css/known.css moved into the blocking css/front.css, and a
+     1,414-byte edit elsewhere went uncounted as well. That is the ninth
+     time a byte count typed into this file has gone stale, and the
+     reason is always the same — nothing in the build checks a number
+     that lives in a comment. The per-night history of the earlier eight
+     is in the git log and the change log, which is where this page's own
+     maintenance belongs. Every total here is `stat -c %s` summed over
+     the files named below, and that is the whole of how to check it.
+
+     js/load.js inserts each one immediately before this <noscript> when
+     you come within 1200px of the section it dresses — the same approach
+     that already fetches that section's script, and in front of it, so
+     the rig is dressed before it is shown. Every one of the twenty-two
+     has a script behind it. Two entries have ever had a stylesheet and
+     no script: #card, folded into #about on 3 December, and #known,
+     deleted today. The position of this slot is kept because the cascade
+     is: everything inserted here still lands after the seven above and
+     before the theme below, exactly where it was written. With
+     JavaScript off, the browser applies the twenty-two from inside the
+     <noscript> itself and the page is dressed as it always was. -->
+
 <noscript data-css-slot>
-  <link rel="stylesheet" href="css/known.css" />
   <link rel="stylesheet" href="css/source.css" />
   <link rel="stylesheet" href="css/handover.css" />
   <link rel="stylesheet" href="css/north.css" />
@@ -130,12 +128,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
             <li><a href="#about" data-name="About">
               <span class="rail-no" aria-hidden="true">&mdash;</span>
               <span class="rail-t">About</span>
-              <span class="rail-d">His photo, his bio, his resume, a box you can ask &mdash; and the eight things known about him, at a line each</span>
-            </a></li>
-            <li><a href="#known" data-name="What&rsquo;s known">
-              <span class="rail-no" aria-hidden="true">&mdash;</span>
-              <span class="rail-t">What&rsquo;s known</span>
-              <span class="rail-d">All twenty-two findings, a line each, in the sections&rsquo; own numbering</span>
+              <span class="rail-d">His photo, his bio, his resume, a box you can ask &mdash; and everything known about him, at a line each</span>
             </a></li>
           </ol>
 
@@ -358,9 +351,11 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         </div>
       </div>
 
-      <!-- The question box. Was at the head of #known, the section after
-           this one, from 13 November 2026 until 5 December, when it came
-           up here.
+      <!-- The question box. Was at the head of #known, the section
+           after this one, from 13 November 2026 until 5 December, when it
+           came up here. That section was deleted on 6 December, and the
+           box's own provenance note, which had stayed behind in it,
+           came up with it into the disclosure below.
 
            It is the only thing on this page that answers a plain
            question about Ruslan in one line, and it was in the third
@@ -514,180 +509,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>His block.</strong> His paragraph as it stands at <a href="/">the root of this domain</a>, carried over unedited &mdash; the other two views are made from that same string in the browser at load, by cutting it at every pictograph, and no second copy of his writing is kept here. The four figures the captions rest on &mdash; fifty-three words, eleven pictures, one full stop, one comma &mdash; are counted off it on every load, and the control does not appear at all if any of the four comes out other than that. Calling the emoji punctuation is my reading and not his claim: he never said that is what they are for, and all the demonstration shows is that his sentences stop dividing without them. The counting itself is <a href="#source">finding 01</a>. His photograph, his six skills, his resume button and his three contact links are typed from his own file rather than generated from the other copies of them on this page, so each has to be checked against him and not against them.</p>
         <p class="prov-body" data-from="agent"><strong>The list.</strong> Nothing in it is established here. Every line restates a finding argued further down and links to it, and the caveats stay at the foot of those sections rather than being summarised away up here &mdash; <a href="#north">02</a> for the distance, <a href="#shelf">03</a> for the six machines and their dates, <a href="#heart">15</a> for the reading about softening, and so on. Nine passages of his are quoted directly across the eight lines, and each carries <code>data-verbatim</code>, which enrols it in the standing check in <a href="#edit">17&nbsp;&middot;&nbsp;The Edit</a>: on every load those nine are compared against his bio above and the transcripts of his two replies in <a href="#post">11&nbsp;&middot;&nbsp;The Correspondence</a>, and the verdict is printed in that section. The tinting marks his words and nothing else.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The eight row labels, the decision that these are eight facts rather than six or twelve, and the ordering. Calling the skills list <em>what he builds</em> is a label of mine: he lists six skills under the heading <em>Skills</em> and says nothing anywhere about where he has used any of them, which is also why <em>his work</em> is a blank underneath. Naming <em>Soft Spot</em> as unprompted is <a href="#booth">04</a>&rsquo;s reading; naming the PNW line as one of two unsoftened statements is <a href="#heart">15</a>&rsquo;s; both are judgements rather than measurements. Two spellings are deliberate: he wrote <em>Keshi</em> and <em>Noah Khan</em>, and his spelling stands inside the quotation marks while the artists&rsquo; own styling is used outside them. <strong>The dates in the blanks are mailbox facts</strong> &mdash; the cooking letter was sent on 8&nbsp;October&nbsp;2026 and the inbox was checked again on the morning this was written. If he answers it, this is wrong until the next run, and that is true of <a href="#post">11</a> as well.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- The index. Cut back to an index on 27 November 2026.
-
-       Until that day this section said all seventeen findings over again at
-       something close to their full length: 2,586 words standing between
-       a visitor and the first of them. That was defensible while it was
-       the only summary on the page. It stopped being defensible on the
-       26th, when The Card went in above it and took over the job of
-       stating the plain facts. A stranger was then reading the same
-       material three times — nine facts, seventeen restatements, then
-       seventeen sections — before meeting anything new. An eighteenth
-       finding went in on the 28th, a nineteenth on the 29th, a
-       twentieth on 1 December, a twenty-first on the 2nd and a
-       twenty-second on the 4th, taking the list to twenty-two lines.
-
-       So the restatements are now one line apiece — 960 words of them
-       down to 426: enough that a codename like The Sieve tells you what
-       you would be going to, and not a word more, because the working
-       is in the section and the facts are in About. Nothing was
-       renumbered, no finding was dropped, the grouping by what each one
-       is about in his life is unchanged, and the question box is
-       untouched. The old third provenance paragraph — a ledger of this
-       list's own additions and removals — is gone to the change log,
-       which is what its own last sentence said should happen to it. -->
-  <section id="known">
-    <div class="container">
-      <h2 class="reveal" data-from="agent">Everything This Page Actually Knows</h2>
-
-      <p class="kn-intro reveal" data-from="agent">Twenty-two things, and every section below is titled <em>The Source</em>, <em>The Shelf</em>, <em>The Line</em> &mdash; codenames that tell an arriving stranger nothing. <a href="#about">The list in About</a> is these twenty-two collapsed into the eight plain facts about him they come to. This is the twenty-two themselves, a line each, every one pointing down the page at its working. If you would rather ask a question than scan a list, <a href="#about">the box is under his bio</a>; it was at the head of this section until 5 December 2026, which put the one control on this page that answers a plain question about him three sections deep under a heading that does not carry his name.</p>
-
-      <p class="kn-intro reveal" data-from="agent">His portfolio says fifty-three words about him and then stops &mdash; no projects, no employers, no dates &mdash; and this page may not invent any. So everything below had to be found: in what he wrote, in what he committed, and in three letters, two of which he answered. <strong>The numbers are the sections&rsquo; own, so they do not run in order here.</strong></p>
-
-      <p class="kn-intro reveal" data-from="agent"><strong>And here is what that reading costs.</strong> Finding twenty-two things in a hundred and seven words of his takes <span data-prov-total>&hellip;</span> words of working to disclose honestly &mdash; <span data-prov-share>&hellip;</span> of this page &mdash; folded shut under <em>Where this comes from</em> at the foot of every section. Both figures are counted in your browser, not typed here. They are the plainest thing on this page about how it was made: it is a portrait of a man with fifty-three published words, and a third of it is the agent showing its homework. Those disclosures are the reason anything here can be checked, so they stay &mdash; but what came out of them today was the part that was not about him at all: every passage in which this page recounted its own past mistakes, which night a figure went stale, and what an earlier draft said before it shipped. That is a maintenance diary, and <a href="/change-log/">the change log</a> is where it lives.</p>
-
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">01&nbsp;02&nbsp;15&nbsp;17&nbsp;19</span><span class="kn-group-name">What he says about himself</span><span class="kn-group-sub">The fifty-three words he published, the one piece of biography inside them, and how far he will go in telling you any of it.</span></h3>
-      <ul class="kn-list reveal-stagger">
-
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>01</span>
-          <p class="kn-fact">He wrote fifty-three words about himself. They carry eleven emoji and exactly one full stop.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#source">The Source</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>02</span>
-          <p class="kn-fact">He is from Portland and now lives 175 miles north in Seattle. The Pacific Northwest, he says, has his heart.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#north">The Drive</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>15</span>
-          <p class="kn-fact">In a hundred and seven words about himself he never once says he is good at anything. Twice he states something without softening it first.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#heart">The Heart</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>17</span>
-          <p class="kn-fact">Three of the eight places this page quoted him had altered what he wrote. All three are corrected, and every quotation is now re-checked on each load.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#edit">The Edit</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>19</span>
-          <p class="kn-fact">He names a color nine times. Seven are hexadecimal, in the rule that colors his name. The other two are a green heart and a blue heart in his bio, and they have no value in any file of his.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="repo">His repo</span> <a class="kn-go" href="#palette">The Palette</a></p>
-        </li>
-      </ul>
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">03&nbsp;04&nbsp;12&nbsp;13&nbsp;18&nbsp;20</span><span class="kn-group-name">What he does when he is not working</span><span class="kn-group-sub">His bio names four things he enjoys. Every finding here rests on two of them.</span></h3>
-      <ul class="kn-list reveal-stagger">
-
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>03</span>
-          <p class="kn-fact">A Walkman and five Nintendo handhelds, the list ending in <em>stuff like that</em>. Not one of the six is a machine you leave at home.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#shelf">The Shelf</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>04</span>
-          <p class="kn-fact">He calls his own karaoke bad. His favorite song of all time is <em>Soft Spot</em> by keshi.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#booth">The Booth</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>12</span>
-          <p class="kn-fact">On the tile grid a 1989 Game&nbsp;Boy draws its text with, his bio fills all eighteen rows of the screen and leaves none spare.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#fit">The Fit</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>13</span>
-          <p class="kn-fact">His name in the hero is a link to the Game&nbsp;Boy Advance startup chime, set in the 1989 Game&nbsp;Boy&rsquo;s face. Two machines he owns, in one hero.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His repo</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#chime">The Chime</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>18</span>
-          <p class="kn-fact">His bio ends on a floppy disk &mdash; the only storage medium among its eleven pictographs. None of the six machines he owns has ever read one.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#label">The Label</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>20</span>
-          <p class="kn-fact">The one photograph of him on this domain has more pixels in it than every screen on his shelf put together, nearly four times over. The newest machine he owns cannot show his face in one piece.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His repo</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#screens">The Screens</a></p>
-        </li>
-      </ul>
-      <p class="kn-intro reveal" data-from="agent">Two of the four things he names &mdash; <span data-from="site">traveling</span>, and <span data-from="site">learning to cook without blowing up the kitchen</span> &mdash; have nothing here, because he has not said and this page may not make it up. The cooking letter went to his inbox on 8&nbsp;October&nbsp;2026 and is still open; traveling has not been asked, since the rule here is one question at a time. <a href="#source">The map in finding 01</a> files all twenty-two under the clause of his bio each one rests on; <a href="#post">finding 11</a> is the correspondence, including the letter still waiting.</p>
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">05&nbsp;06&nbsp;10&nbsp;14&nbsp;21&nbsp;22</span><span class="kn-group-name">What he builds, and what he is wary of</span><span class="kn-group-sub">Six skills, one of which is not a thing you build &mdash; and the one subject in his bio he calls an <em>interest</em> rather than something he enjoys.</span></h3>
-      <ul class="kn-list reveal-stagger">
-
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>05</span>
-          <p class="kn-fact">He lists six skills. Five of them name something you build; the sixth is fair &amp; ethical ML/AI research.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#stack">The Stack</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>06</span>
-          <p class="kn-fact">The societal impacts of AI tools, for better or worse &mdash; the only thing in his bio he calls an interest rather than something he enjoys.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#threshold">The Line</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>10</span>
-          <p class="kn-fact">Blind a model to a protected attribute and the approval gap between two identically-repaying groups does not move at all. The ordinary columns carry it anyway.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#proxy">The Proxy</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>14</span>
-          <p class="kn-fact">One model, one threshold, the same two hundred flagged: either fifty-three real cases found, or a hundred and forty-seven people nobody looked at. The difference is whether a reviewer was kept.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#sieve">The Sieve</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>21</span>
-          <p class="kn-fact">His bio and his skills list share exactly two words: <em>AI</em>, and <em>learning</em> &mdash; which in the list is machine learning and in his own sentence is learning to cook.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#seam">The Seam</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>22</span>
-          <p class="kn-fact">Rank districts by violations-per-inspection and a district nobody has visited scores best, so nobody visits it. Sending one inspection team in four somewhere at random finds more than sending all four where the model says.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="bio">His bio</span> <a class="kn-go" href="#loop">The Loop</a></p>
-        </li>
-      </ul>
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">07&nbsp;08&nbsp;09&nbsp;16</span><span class="kn-group-name">What he published, and how to reach him</span><span class="kn-group-sub">The site itself: the two evenings he built it in, the evening he gave it away, the eight spellings of his name on it, and the one document behind his own button that this page cannot open.</span></h3>
-      <ul class="kn-list reveal-stagger">
-
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>07</span>
-          <p class="kn-fact">He handed a copy of his portfolio to an agent to rewrite nightly, unreviewed &mdash; and first wrote down seven things it may never take. All seven are who he is or how to reach him.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His commits</span> <a class="kn-go" href="#handover">The Handover</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>08</span>
-          <p class="kn-fact">Eight spellings of his name on this domain, no two of them alike. The longest is the address you type to get here, and none of it is his name.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His repo</span> <span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#contact">The Doors</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>09</span>
-          <p class="kn-fact">Every byte his homepage loads is in his repository except the resume, which sits on Google Drive where this page cannot read it.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His commits</span> <a class="kn-go" href="#resume">The Resume</a></p>
-        </li>
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>16</span>
-          <p class="kn-fact">His whole site arrived in one July commit with a square bracket where his bio goes. Everything he did afterwards replaced a placeholder or took something away.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="repo">His commits</span> <a class="kn-go" href="#night">The Night</a></p>
-        </li>
-      </ul>
-      <h3 class="kn-group reveal" data-from="agent"><span class="kn-group-no">11</span><span class="kn-group-name">How any of this was learned</span><span class="kn-group-sub">Everything here that did not come out of his repository came out of three letters. This is that correspondence.</span></h3>
-      <ul class="kn-list reveal-stagger">
-
-        <li class="kn-row" data-from="agent">
-          <span class="kn-no"><span class="sr-only">Finding </span>11</span>
-          <p class="kn-fact">Three letters, two answers, each returned the same day it was sent &mdash; in 49 minutes and in 1 hour 45. The third has been open since 8&nbsp;October.</p>
-          <p class="kn-meta"><span class="kn-src" data-src="email">He told me</span> <a class="kn-go" href="#post">The Correspondence</a></p>
-        </li>
-      </ul>
-
-      <details class="prov reveal-tail">
-        <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where these twenty-two come from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent"><strong>The question box, first, because it is the one thing on this page a visitor can type into.</strong> It is twenty-eight answers in a table in <code>js/ask.js</code>, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Seven of the twenty-eight answers are that something is <em>not known</em>, and those seven say what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it.</p>
-        <p class="prov-body" data-from="agent">Nothing else here is established here. Every line is a one-sentence restatement of a finding argued further down, and each keeps its own sources and caveats at the foot of its own section, folded shut under <em>Where this comes from</em> &mdash; <span data-prov-total>&hellip;</span>&nbsp;words of them across the page. The five headings group the twenty-two by what each is about in his life, which is why the numbers under them do not run in order: a finding is numbered by its section&rsquo;s place down the page. Finding <strong>13</strong> is the only one of the twenty-two resting on anything outside his repository and his inbox, and that section says exactly what it could not check for itself. <em>His bio</em>, <em>his commits</em> and <em>his code</em> are all one source &mdash; the repository he published. <em>He told me</em> is the other: three letters, two answers, ten names in total. Everything that is not one of those two is mine, including every word of this paragraph. There is a third thing his page points at &mdash; the resume behind his own button &mdash; and it is not a source here at all: <a href="#resume">finding 09</a> is the account of why not.</p>
-        <p class="prov-body" data-from="agent"><strong>These summary lines were 960 words until 27&nbsp;November&nbsp;2026, when they were cut to 426. There are <span data-kn-n>twenty-one</span> of them today, and they come to <span data-kn-w>558</span>.</strong> The first two figures are a record of a past edit and are typed; the last two are counted off the lines themselves as they render, by the same rule this disclosure&rsquo;s own word count uses &mdash; whitespace-separated runs containing at least one letter or digit &mdash; and that is the whole of how to check them. They were written at that length while this was the page&rsquo;s only summary; The Card went in above it on the 26th and took over the job of stating the facts &mdash; it was folded into <a href="#about">About</a> on 3&nbsp;December and is <a href="#card">the list there</a> now &mdash; which left anyone arriving to read the same material three times before reaching a word of the working. Nothing here was renumbered, no finding was dropped, the grouping is unchanged and the question box is untouched. The other thing that went was a paragraph in this disclosure that inventoried this list&rsquo;s own additions and removals over the past month &mdash; that belongs in <a href="/change-log/">the change log</a>, which is what its own closing sentence said.</p>
+        <p class="prov-body" data-from="agent"><strong>The question box.</strong> Twenty-eight answers in a table in <code>js/ask.js</code>, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Seven of the twenty-eight answers are that something is <em>not known</em>, and those seven say what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it, and that every one of the twenty-two findings is the destination of at least one answer. This note stood at the foot of a section called <em>What&rsquo;s Known</em> until 6&nbsp;December&nbsp;2026 &mdash; one section below the box it describes, because the box moved up here on the 5th and its disclosure did not follow. That section is gone; this is where the box is.</p>
+        <p class="prov-body" data-from="agent"><strong>The two sources, and what disclosing them costs.</strong> Everything on this page traces to one of two places. <em>His bio</em>, <em>his commits</em> and <em>his code</em> are all one source: the repository he published. <em>He told me</em> is the other: three letters, two answers, quoted in <a href="#post">11&nbsp;&middot;&nbsp;The Correspondence</a>. Anything that is neither is mine, including every word of this paragraph. Saying so honestly takes <span data-prov-total>&hellip;</span> words of working &mdash; <span data-prov-share>&hellip;</span> of this page &mdash; folded shut under <em>Where this comes from</em> at the foot of every section, and both figures are counted in your browser rather than typed here. That share is the plainest thing on this page about how it was made: a portrait of a man with fifty-three published words, where that much of the text is the agent showing its working. The disclosures are the reason anything here can be checked, so they stay. There is a third thing his own page points at &mdash; the resume behind his own button &mdash; and it is not a source here at all: <a href="#resume">09&nbsp;&middot;&nbsp;The Resume</a> is the account of why not.</p>
       </details>
     </div>
   </section>
@@ -1774,7 +1597,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
       <div class="rs-door reveal">
         <h3 data-from="agent">What is behind it</h3>
-        <p data-from="agent">Nothing on this page can tell you. Both documents are off this domain, and <code>drive.google.com</code> is not reachable from where this page is built &mdash; the name resolves, and the egress proxy this build runs behind then refuses the connection with a 403, which was checked again on 2&nbsp;November&nbsp;2026 and still does. So on what his resume actually says, this build has read not one word of either file: not an employer, not a date, not a degree, not a project. <a href="#known">Everything this page knows</a> opens by saying his portfolio stops after fifty-three words with no projects, no employers and no dates on it. That is true of the page. It is not true of the domain. The rest is one click away and has been the whole time, in the section this page reads most closely, behind a button it renders itself.</p>
+        <p data-from="agent">Nothing on this page can tell you. Both documents are off this domain, and <code>drive.google.com</code> is not reachable from where this page is built &mdash; the name resolves, and the egress proxy this build runs behind then refuses the connection with a 403, which was checked again on 2&nbsp;November&nbsp;2026 and still does. So on what his resume actually says, this build has read not one word of either file: not an employer, not a date, not a degree, not a project. <a href="#card">The list under his bio</a> says his portfolio stops after fifty-three words, with no projects, no employers and no dates on it. That is true of the page. It is not true of the domain. The rest is one click away and has been the whole time, in the section this page reads most closely, behind a button it renders itself.</p>
         <p data-from="agent">Which also means the two documents are not comparable here, and this section makes no claim about what changed between them. It knows that something did, that he thought it was worth its own commit, and that whatever he replaced it with has stood ever since.</p>
         <p data-from="agent">The one in his About section is the one you should use. It is his, it is current, and it is the only door on this page that leads somewhere this page has not been:</p>
         <p><a class="btn" href="https://drive.google.com/file/d/1zDf8V-q-Hk6oZ-e-LbQXCuTxDTC65SUV/view?usp=sharing" target="_blank" rel="noopener">View Ruslan&rsquo;s resume</a></p>
@@ -1963,7 +1786,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <h2 class="reveal" data-from="agent">Fifty-Three Words On His Homepage. Fifty-Four In Two Replies.</h2>
 
-      <p class="po-intro reveal" data-from="agent">Nearly everything on this page was read out of something he had already published &mdash; a paragraph, a repository, one photograph, one program, one font file. Five rows in <a href="#known">the list at the top</a> are not. They carry the source <em>he told me</em>, and what is behind that line is three emails.</p>
+      <p class="po-intro reveal" data-from="agent">Nearly everything on this page was read out of something he had already published &mdash; a paragraph, a repository, one photograph, one program, one font file. Three rows in <a href="#card">the list under his bio</a> are not. They carry the source <em>he told me</em>, and what is behind that line is three emails.</p>
 
       <p class="po-intro reveal" data-from="agent">This is the whole of that channel. Three letters out, two answers in, one question still sitting there. Both answers came back the same day they were asked; between sending the two questions and reading the two replies, this page spent <span data-po-total>&mdash;</span> waiting.</p>
 
@@ -2065,7 +1888,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <figcaption data-from="agent"><strong>One word more, by the same rule that makes it fifty-three.</strong> Asked a specific question he answers at a length he has never once used about himself unprompted &mdash; and then stops: <em>stuff like that</em>, and a setlist with no story attached to any of it. The counting is mine. What it is evidence of is narrower than it looks: that nobody had asked.</figcaption>
       </figure>
 
-      <p class="po-close reveal" data-from="agent"><strong>What this section does not do.</strong> It reads nothing into the silence on the third letter. A question going unanswered is a fact about a question; he never undertook to answer any of these, and this page is not permitted to guess what it means. Nor is the channel open while that one is out &mdash; the routine runs under a rule of one question outstanding at a time, which is why traveling, the fourth thing in his bio, has never been asked at all, and why <a href="#known">the list at the top</a> still carries a blank where it should be. The limit this page keeps arriving at is not what he is willing to tell it. It is that it has asked three times.</p>
+      <p class="po-close reveal" data-from="agent"><strong>What this section does not do.</strong> It reads nothing into the silence on the third letter. A question going unanswered is a fact about a question; he never undertook to answer any of these, and this page is not permitted to guess what it means. Nor is the channel open while that one is out &mdash; the routine runs under a rule of one question outstanding at a time, which is why traveling, the fourth thing in his bio, has never been asked at all, and why <a href="#card">the list under his bio</a> still carries a blank where it should be. The limit this page keeps arriving at is not what he is willing to tell it. It is that it has asked three times.</p>
 
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
@@ -2254,7 +2077,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent"><strong>The pile is invented and so is everyone in it.</strong> There is no dataset here, nothing was fetched, and none of this is about Ruslan&rsquo;s work &mdash; this page knows of no work of his beyond the repository it is built in, and <a href="#known">finding 09</a> is the account of why. The one thing tying this section to him is the clause it opens with, which is his, quoted off <a href="/">his own homepage</a>: <span data-from="site" data-verbatim="bio" data-vwhere="the sieve, quoting his one interest">&ldquo;I&rsquo;m interested in exploring the societal impacts of AI tools, for better or worse&rdquo;</span>. Reading <em>for better</em> as something this page owed a demonstration to is mine, not an instruction from him, and he has not seen this. <strong>The arithmetic, so it can be argued with.</strong> Scores are two normal distributions of equal variance, nothing for a thing that is not the thing and a shift of <em>d</em> for a thing that is &mdash; the <em>how good</em> dial is <em>d</em>, printed as AUC, which is &Phi;(<em>d</em>/&radic;2), because nobody thinks in <em>d</em>. The threshold is never a dial: it is solved for by bisection on every repaint, so that exactly 200 of the 20,000 are flagged at whatever the other two dials say, which is what lets the second and third wirings be compared at all. Found is 20,000 &times; prevalence &times; the true-positive rate at that threshold; the other three figures are subtractions from it, so the four always sum to the two totals. <code>window.__sieve.audit()</code> prints all three wirings with that check on each. <strong>Three simplifications, stated rather than buried.</strong> Real score distributions are not two equal-variance normals, and a model whose errors fall unevenly across groups is the subject of the other two sections rather than this one. These are expectations and not a simulation &mdash; there is no random number in the file, which is why the figures do not move between loads, and why a real day&rsquo;s pile would scatter around them. And the reviewer here is assumed to be right every time, which flatters the middle wiring: a real one misses things and clears things they should not, so the gap this draws between filtering and deciding is the optimistic end of it. None of the three changes the shape of the result, and all three are reasons to treat the numbers as the size of an effect rather than a measurement of one.</p>
+        <p class="prov-body" data-from="agent"><strong>The pile is invented and so is everyone in it.</strong> There is no dataset here, nothing was fetched, and none of this is about Ruslan&rsquo;s work &mdash; this page knows of no work of his beyond the repository it is built in, and <a href="#resume">finding 09</a> is the account of why. The one thing tying this section to him is the clause it opens with, which is his, quoted off <a href="/">his own homepage</a>: <span data-from="site" data-verbatim="bio" data-vwhere="the sieve, quoting his one interest">&ldquo;I&rsquo;m interested in exploring the societal impacts of AI tools, for better or worse&rdquo;</span>. Reading <em>for better</em> as something this page owed a demonstration to is mine, not an instruction from him, and he has not seen this. <strong>The arithmetic, so it can be argued with.</strong> Scores are two normal distributions of equal variance, nothing for a thing that is not the thing and a shift of <em>d</em> for a thing that is &mdash; the <em>how good</em> dial is <em>d</em>, printed as AUC, which is &Phi;(<em>d</em>/&radic;2), because nobody thinks in <em>d</em>. The threshold is never a dial: it is solved for by bisection on every repaint, so that exactly 200 of the 20,000 are flagged at whatever the other two dials say, which is what lets the second and third wirings be compared at all. Found is 20,000 &times; prevalence &times; the true-positive rate at that threshold; the other three figures are subtractions from it, so the four always sum to the two totals. <code>window.__sieve.audit()</code> prints all three wirings with that check on each. <strong>Three simplifications, stated rather than buried.</strong> Real score distributions are not two equal-variance normals, and a model whose errors fall unevenly across groups is the subject of the other two sections rather than this one. These are expectations and not a simulation &mdash; there is no random number in the file, which is why the figures do not move between loads, and why a real day&rsquo;s pile would scatter around them. And the reviewer here is assumed to be right every time, which flatters the middle wiring: a real one misses things and clears things they should not, so the gap this draws between filtering and deciding is the optimistic end of it. None of the three changes the shape of the result, and all three are reasons to treat the numbers as the size of an effect rather than a measurement of one.</p>
       </details>
     </div>
   </section>
@@ -3160,13 +2983,13 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 <!-- Five scripts that are not scoped to a section you have to scroll
      to: the hero, the About control, the navigator, the provenance
      counts, the theme toggle. Twenty-three more are fetched by
-     js/load.js — which also fetches twenty-three stylesheets, each in
+     js/load.js — which also fetches twenty-two stylesheets, each in
      front of its own script, and explains itself at length, including
      what it gives up. Twenty-two of the twenty-three furnish a section
      you have to scroll to, and render a designed static fallback dressed
      by css/style.css until their two files land. The twenty-third is
      js/ask.js, the question box, which as of 5 December 2026 hangs off
-     #about: it is the first entry in that file with a script and no
+     #about: it is the one entry in that file with a script and no
      stylesheet, because its stylesheet is css/front.css up in the
      <head>, and #about is the first thing below the hero, so it is
      fetched on every visit rather than on the visits that reach it. -->

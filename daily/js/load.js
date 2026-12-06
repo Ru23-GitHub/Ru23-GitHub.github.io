@@ -1,4 +1,4 @@
-/* The loader — twenty-three sections' stylesheets and twenty-three
+/* The loader — twenty-two sections' stylesheets and twenty-three
    sections' scripts, fetched when you get near them
    ----------------------------------------------------------------------
    Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
@@ -29,16 +29,20 @@
 
    5 December 2026 is the first day an entry here is not a section you
    scroll to. js/ask.js moved out of #known and under his bio, so it is
-   registered against #about, and #known is left with a stylesheet and
-   no script. That is the css-only path in use again after two days, and
-   the js-without-a-stylesheet path — which this file has always carried
-   and never once exercised — in use for the first time. The counts are
-   unchanged at twenty-three of each. What changed is that one of the
-   twenty-three now hangs off the block a visitor lands on, so it is
-   fetched on every visit rather than on the visits that get that far.
-   That is the whole of what today cost, it is 36,886 bytes — js/ask.js
-   is 6,784 longer than it was yesterday, for the four entries added to
-   it today — and it is in the arrival figure below.
+   registered against #about, and #known was left with a stylesheet and
+   no script. That put the js-without-a-stylesheet path — which this file
+   has always carried and never once exercised — in use for the first
+   time, and the css-only path in use again after two days. It cost
+   36,886 bytes on every arrival rather than only on the arrivals that
+   scrolled that far, and that is in the arrival figure below.
+
+   6 December 2026: #known is deleted, and with it the css-only path's
+   only remaining user. Stylesheets go from twenty-three to twenty-two;
+   scripts stay at twenty-three, because the section that went had none.
+   Every deferred stylesheet again has a script behind it, and the one
+   entry of the other kind is #about's. Nothing about the fetching
+   changed today — one row came out of the table below and one file off
+   the disk.
    The deleted #type stayed registered in this file for a night after its
    two files were gone — harmless, because the block below drops any
    entry whose section is not in the document, but it was dead config and
@@ -92,18 +96,16 @@
    to say, everything a visitor sees before scrolling, plus the three
    small shared files a deferred section would otherwise have to wait
    for twice. (panel.css is 3,651 bytes and is used by eighteen of the
-   twenty-three — the five that want none of it are #known, #source,
-   #post, #heart and #edit; four of the five are a passage of prose
-   rather than an instrument, and the fifth is #known, which is on this
-   list for the first time today because the one panel in it was the
-   question box, and the question box is in #about now. It is still
-   cheaper to hold the file than to work out who needs it. Recounted in
-   the browser on 26 November 2026: this read "eleven" and named #heart
-   as the only one, and both halves of that had been wrong. Recounted on
-   3 December: it said seventeen of twenty-two and named five prose
-   sections, which did not add up. Recounted today by counting the
-   sections of index.html that contain the class, which is the only way
-   either of those two would have been caught.)
+   twenty-two — the four that want none of it are #source, #post, #heart
+   and #edit, and every one of the four is a passage of prose rather
+   than an instrument. It is still cheaper to hold the file than to work
+   out who needs it. Recounted in the browser on 26 November 2026: this
+   read "eleven" and named #heart as the only one, and both halves of
+   that had been wrong. Recounted on 3 December: it said seventeen of
+   twenty-two and named five prose sections, which did not add up.
+   Recounted on the 5th and again today by counting the sections of
+   index.html that contain the class, which is the only way either of
+   those two would have been caught.)
 
    Why this is safe, rather than clever:
 
@@ -113,16 +115,16 @@
        None of them reads
        another's globals — every window.__x in js/ is a self-reference —
        so they can arrive in any order, late, or never.
-     - Every one of the twenty-three stylesheets is scoped to its own
+     - Every one of the twenty-two stylesheets is scoped to its own
        section: an id selector, or a class prefix no other file uses.
        The only rules any of them puts on :root are three private custom
        properties read nowhere outside the section that declares them.
-       So none of the twenty-three can change the look of anything
+       So none of the twenty-two can change the look of anything
        that is already on screen, which is the property that makes deferring
        them safe at all. If that ever stops being true of a new file,
        this is the paragraph it breaks.
      - Each link is inserted immediately before the <noscript> in the
-       <head> that lists all twenty-three, not appended to the body. The
+       <head> that lists all twenty-two, not appended to the body. The
        cascade therefore holds exactly: after the seven that block, and
        before theme.css, which is where they were written.
      - A section's stylesheet is requested first and its script follows
@@ -138,7 +140,7 @@
        no-JavaScript version, and that version was designed rather than
        left over. Its prose is dressed by style.css either way.
      - With JavaScript off, nothing here runs and the browser applies
-       all twenty-three out of the <noscript> itself. The page is then
+       all twenty-two out of the <noscript> itself. The page is then
        exactly what it was before 2026-11-06: every byte, up front.
 
    What it does NOT do is make the page smaller. Read to the bottom and
@@ -214,8 +216,23 @@
    rules, css/known.css 3,005 smaller for losing them, js/ask.js 6,784
    longer for the four entries added to it. The rest is this file, which
    is shorter today for the first time: the ten recounts that used to be
-   here came out, and every word of this went in. Every figure above is
-   the settled one, and will not stay that way.)
+   here came out, and every word of this went in.
+
+   Recounted again on 6 December, when #known was deleted. Every figure
+   in the paragraph above held overnight; what had not held was the
+   deferred-stylesheet total in the <head> of index.html, which still
+   read 169,903 from the 4th and was 1,591 adrift of the 168,312 the
+   files actually summed to — 3,005 of that is the box's rules leaving
+   css/known.css on the 5th, and the balance was never counted at all.
+   After today: 591,834 in all; 53,879 blocking, unchanged because
+   nothing in the head set was touched; 50,738 of head script; 159,444
+   of deferred stylesheet across twenty-two files; and an arrival of
+   140,659. css/known.css, 8,868 bytes, is deleted. js/ask.js is 844
+   shorter for the tally block that counted the section that went. And
+   this file is 914 bytes longer, nearly all of it this paragraph —
+   which is why the recount is written last, and why writing it is
+   itself the thing that makes it wrong. Every figure above is the
+   settled one, and will not stay that way.)
 
    Three limitations, stated rather than hidden. Text a section's script
    draws — the charts, the readouts, the generated captions — is not in
@@ -227,8 +244,8 @@
    beforeprint, which for a script is merely late but for a stylesheet
    is a race the dialog can win — a first print from a cold load may set
    some sections in the browser's own default. A second print gets
-   everything. That is the honest cost of the twenty-three, and it is worth
-   it. */
+   everything. That is the honest cost of deferring them, and it is
+   worth it. */
 (function () {
   'use strict';
 
@@ -242,7 +259,6 @@
      and off the first paint, and that is all it buys. */
   var SECTIONS = {
     about: { js: 'ask.js' },
-    known: { css: 'known.css' },
     source: { css: 'source.css', js: 'source.js' },
     north: { css: 'north.css', js: 'north.js' },
     shelf: { css: 'shelf.css', js: 'shelf.js' },
@@ -275,7 +291,7 @@
   var cssBase = jsBase.replace(/js\/$/, 'css/');
 
   /* Where a stylesheet goes: immediately before the <noscript> that
-     lists all twenty-three, which is the position they were written in. If
+     lists all twenty-two, which is the position they were written in. If
      that element is ever removed, fall back to the end of <head>, which
      puts them after theme.css — a cascade this page does not currently
      depend on either way, and the <noscript> is there to keep it that
