@@ -470,6 +470,16 @@
   if (nojs) nojs.hidden = true;
   rig.hidden = false;
 
+  /* The two counts this page prints about this box in prose, written in
+     by the file that owns the table rather than typed into the markup.
+     The first had been wrong by four since 6 December 2026. __figs is
+     js/load.js, which always runs before this file because it is what
+     fetches it. */
+  if (window.__figs) {
+    window.__figs.publish('answers', ENTRIES.length);
+    window.__figs.publish('gaps', ENTRIES.filter(function (e) { return e.src === 'none'; }).length);
+  }
+
   /* Self-reference only, for checking the table from the console: every
      suggestion and every key should resolve to the entry that owns it. */
   window.__ask = {

@@ -348,6 +348,79 @@
     if (!document.getElementById(id)) delete SECTIONS[id];
   });
 
+  /* ---------- the figures this page types about itself ----------
+     Added 7 December 2026. Every number about Ruslan here is already
+     measured in the browser; the numbers about the page were still being
+     typed, and four of them had gone stale. A span carrying
+     data-fig="name" has its text replaced with the measurement on load.
+     What is typed inside it stays the no-script fallback, so it still
+     has to be right when written — but it is no longer the only copy,
+     and __figs.stale() names any that have drifted since. The spelling
+     is in words because every one of these sits in prose, and the
+     capital is taken from whatever was typed. Why, and what it cost, is
+     in the change log rather than here. */
+
+  var WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six',
+    'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+    'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
+    'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three',
+    'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven',
+    'twenty-eight', 'twenty-nine', 'thirty', 'thirty-one', 'thirty-two',
+    'thirty-three', 'thirty-four', 'thirty-five', 'thirty-six',
+    'thirty-seven', 'thirty-eight', 'thirty-nine', 'forty'];
+
+  var FIGS = {};
+
+  function publish(name, value) {
+    var word = (typeof value === 'number' && WORDS[value]) ? WORDS[value] : String(value);
+    var rec = FIGS[name] = { value: value, word: word, typed: [], places: 0 };
+    var spans = [].slice.call(document.querySelectorAll('[data-fig="' + name + '"]'));
+    spans.forEach(function (el) {
+      var typed = (el.textContent || '').trim();
+      var want = /^[A-Z]/.test(typed) ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+      rec.places++;
+      if (typed && typed !== want && rec.typed.indexOf(typed) < 0) rec.typed.push(typed);
+      if (typed !== want) el.textContent = want;
+    });
+    return rec;
+  }
+
+  window.__figs = {
+    publish: publish,
+    all: function () { return FIGS; },
+    /* The whole point of the thing: what did the file claim, and what is
+       actually true? An empty array is the page agreeing with itself. */
+    stale: function () {
+      var out = [];
+      Object.keys(FIGS).forEach(function (name) {
+        var r = FIGS[name];
+        if (r.typed.length) {
+          out.push(name + ': typed ' + r.typed.join(' / ') + ', measured ' + r.word +
+            ' (' + r.value + ') in ' + r.places + ' place(s) — the markup wants retyping.');
+        }
+      });
+      return out.length ? out : 'every figure this page types about itself agrees with the measurement';
+    },
+    /* Unclaimed spans are the other way this can rot: a data-fig nobody
+       publishes keeps whatever was typed into it, silently. */
+    orphans: function () {
+      return [].slice.call(document.querySelectorAll('[data-fig]'))
+        .map(function (el) { return el.getAttribute('data-fig'); })
+        .filter(function (n, i, a) { return a.indexOf(n) === i && !FIGS[n]; });
+    }
+  };
+
+  /* What this file is in a position to measure. The findings are counted
+     off the page's own table of contents, which is the same list
+     js/ask.js checks its reachability against — not off section[id],
+     which would also count the hero, About and the close. It is the one
+     figure from this file that the prose uses; the stylesheet and script
+     counts appear only in the comments at the top of index.html and of
+     this file, where no span can reach them, so they are not published
+     here. A publish nothing consumes is dead config, and this page has
+     carried that before. */
+  publish('findings', document.querySelectorAll('.rail-list a[data-no]').length);
+
   /* Published before the early return below, so it answers on every
      path this file can take. */
   window.__load = {

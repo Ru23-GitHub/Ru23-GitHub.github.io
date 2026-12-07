@@ -163,10 +163,23 @@
        face rather than in the note at the foot. */
     var how = section.querySelector('[data-ho-how]');
     if (how) {
+      var drifted = source === 'measured' &&
+        (total !== typedTotal || nums.join(' ') !== typedNums.join(' '));
       how.textContent = source === 'measured'
         ? 'Sixteen line numbers, measured from this file as your browser loaded it.'
         : 'Typed by hand, and not verified this load' + (trouble ? ' — ' + trouble : '.');
-      how.setAttribute('data-ho-how', source);
+      /* The rig has always shown the measured figures and has always
+         been right on screen. What goes stale is the fallback typed into
+         the markup, which is what a visitor with no script is given, and
+         until 7 December 2026 the only thing that said so was
+         window.__handover.audit() — that is, only somebody who already
+         suspected it. */
+      if (drifted) {
+        how.textContent += ' The figures typed into this page as its no-script fallback say ' +
+          typedTotal.toLocaleString('en-US') + ' lines, and they are out of date — ' +
+          'what you are reading is the measurement.';
+      }
+      how.setAttribute('data-ho-how', drifted ? 'measured-drifted' : source);
     }
 
     if (nojs) nojs.hidden = true;
