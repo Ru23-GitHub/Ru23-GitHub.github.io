@@ -218,6 +218,29 @@
    is shorter today for the first time: the ten recounts that used to be
    here came out, and every word of this went in.
 
+   Recounted on 8 December 2026, the day the twenty-two findings folded
+   shut. Two new files: css/fold.css, which blocks, and js/fold.js,
+   which is the sixth script in the <head>. This file is longer for the
+   two blocks it gained. The arrival is worse and the page is better,
+   and both halves of that should be said plainly. Blocking stylesheet
+   goes from 53,879 to 59,033 across nine files; head script from
+   50,738 to 64,023 across seven; and an arrival that reads his name,
+   his face, his paragraph and his three doors and then leaves now takes
+   159,588, up from 140,659. Deferred stylesheet is unchanged at
+   159,444 across twenty-two files; not one of the twenty-two was
+   touched. Everything in daily/css and daily/js together comes to
+   611,562.
+
+   What the arrival buys for those bytes is the thing this file has been
+   about since 6 November. Before today, reading to the bottom of the
+   page fetched all twenty-two stylesheets and all twenty-two scripts,
+   because reading to the bottom meant scrolling past all twenty-two
+   sections. Measured in a headless browser this morning: a full scroll
+   of the folded page fetches none of them. Not one. They arrive when a
+   fold is reached for, and a visitor who opens three has fetched three.
+   The six hundred-odd kilobytes this page can ask for are now asked for
+   only by somebody who asks for all twenty-two.
+
    Recounted again on 6 December, when #known was deleted. Every figure
    in the paragraph above held overnight; what had not held was the
    deferred-stylesheet total in the <head> of index.html, which still
@@ -453,8 +476,43 @@
     });
   }, { rootMargin: '1200px 0px' });
 
+  /* 8 December 2026: proximity stopped being the right signal for
+     twenty-two of the twenty-three. Every finding is now a shut
+     <details>, so a shut section is about 70px tall and all twenty-two
+     of them come inside 1200px of the viewport within a flick or two of
+     his bio — which would have fetched the lot on every arrival and
+     quietly undone 10 November. A shut fold needs neither of its files:
+     nothing of it is on screen but the one row in the index, and that
+     row is dressed by css/fold.css, which blocks.
+
+     So a fold's two files are fetched when somebody reaches for it: on
+     the pointer arriving over its summary, on that summary taking
+     keyboard focus, on the pointer going down, and on the fold actually
+     opening. The first three are the lead that the 1200px used to buy —
+     a hover or a Tab is worth a round trip or two before the click —
+     and the fourth is the floor under them, for a fold opened by
+     js/fold.js on an inbound link, by the open-all control, or by a
+     visitor who clicks without a pointer ever hovering.
+
+     Anything registered here that is not behind a fold keeps the
+     observer. Today that is #about alone, whose entry is js/ask.js, the
+     question box under his bio; it is the first thing below the hero,
+     so it was never deferred in practice anyway. */
   Object.keys(SECTIONS).forEach(function (id) {
-    io.observe(document.getElementById(id));
+    var sec = document.getElementById(id);
+    var fold = sec.querySelector('details[data-fold]');
+
+    if (!fold) { io.observe(sec); return; }
+    if (fold.open) { load(id); return; }
+
+    var warm = function () { load(id); };
+    var sum = fold.querySelector('summary');
+    if (sum) {
+      sum.addEventListener('pointerenter', warm);
+      sum.addEventListener('pointerdown', warm);
+      sum.addEventListener('focus', warm);
+    }
+    fold.addEventListener('toggle', function () { if (fold.open) load(id); });
   });
 
   /* ---------- jumping, which needs more care than scrolling ----------
@@ -507,7 +565,14 @@
   function anchor(id) {
     var el = id && document.getElementById(id);
     if (!el) return;
-    loadAll();
+    /* Until 8 December this was loadAll(): a jump could grow any section
+       between here and there, so laziness was given up on the spot.
+       Shut folds cannot grow — the only section a jump changes the
+       height of is the one js/fold.js opens, which is this one. So the
+       jump now costs the destination's two files and nothing else, and
+       the correction below still watches, because that one section
+       growing is exactly the case it was written for. */
+    load(id);
     mark = el;
     until = Date.now() + 3000;
     watch();

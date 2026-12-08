@@ -1,0 +1,171 @@
+/* The folds — the twenty-two arguments, shut
+   ----------------------------------------------------------------------
+   Added 8 December 2026. Measured the morning it went in: this page was
+   73,200px tall on a 390px phone, which is eighty-seven screens. Ruslan's
+   own block — his name, his face, his paragraph, his skills, his resume,
+   his three doors, the box you can ask and the eight facts — was 5,051px
+   of that. Seven per cent. The other ninety-three were the agent arguing.
+
+   Nothing was deleted to fix that. Each of the twenty-two sections now
+   opens with a <summary> carrying its number, its codename and the one
+   line the navigator already used to describe it, and the argument itself
+   sits behind it. The page a stranger lands on is his block and then a
+   list of twenty-two things they may open; every word that was here
+   yesterday is one click away, and the browser does the disclosure and
+   the keyboard handling with no script at all.
+
+   This file blocks the first paint, which the twenty-two section sheets
+   deliberately do not. It has to: it is the shape of the document below
+   his bio, not the dressing of one exhibit, and a page that painted
+   twenty-two open sections and then shut them would be worse than one
+   that never folded. It is the ninth sheet in the <head> and the
+   smallest of them.
+
+   #contact is one of the twenty-two and css/style.css gives it
+   --bg-alt and a rule above it, which read as a section break when it
+   was a section and reads as one odd tinted row in a list of twenty-two.
+   It is set back to the page background here and keeps the rule every
+   fold has. Nothing else about it changes. */
+
+section.folded{
+  border-top:1px solid var(--border);
+}
+
+/* The container's own 40-96px of block padding is the rhythm between
+   sections. Shut, twenty-two of those would be most of the index, so the
+   summary carries its own padding instead and the body carries the
+   bottom. */
+section.folded > .container{
+  padding-block:0;
+}
+
+section.folded#contact{
+  background:var(--bg);
+}
+
+.fold-sum{
+  display:flex;
+  align-items:flex-start;
+  gap:clamp(10px, 2.5vw, 18px);
+  padding:clamp(15px, 2.6vw, 21px) 0;
+  cursor:pointer;
+  list-style:none;
+}
+
+/* Safari still wants the pseudo-element killed by name. */
+.fold-sum::-webkit-details-marker{ display:none; }
+.fold-sum::marker{ content:""; }
+
+.fold-sum:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  border-radius:var(--radius-sm);
+}
+
+.fold-no{
+  flex:0 0 auto;
+  min-width:2.4em;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  letter-spacing:.06em;
+  color:var(--muted);
+  padding-top:.35em;
+}
+
+.fold-txt{ flex:1 1 auto; min-width:0; }
+
+.fold-name{
+  display:block;
+  font-family:var(--display);
+  font-size:clamp(18px, 2.6vw, 24px);
+  letter-spacing:.02em;
+  line-height:1.2;
+  color:var(--text);
+}
+
+.fold-d{
+  display:block;
+  margin-top:4px;
+  font-size:var(--fs-md);
+  line-height:1.45;
+  color:var(--muted);
+}
+
+.fold-sum:hover .fold-name,
+.fold[open] > .fold-sum .fold-name{ color:var(--accent); }
+
+/* Open, the line under the codename is saying what the <h2> three lines
+   below is about to say better. The codename stays, because it is what
+   the navigator, the eight-fact list and every cross-reference on this
+   page call this section. */
+.fold[open] > .fold-sum .fold-d{ display:none; }
+
+.fold-mark{
+  flex:0 0 auto;
+  width:10px;
+  height:10px;
+  margin-top:.75em;
+  border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .fold-mark{ transition:transform .18s ease; }
+}
+
+.fold[open] > .fold-sum .fold-mark{ transform:rotate(-135deg); }
+
+.fold-body{
+  padding-bottom:var(--space-l);
+}
+
+/* The one line in front of the twenty-two, and the control that opens
+   them all. The button is hidden in the markup and shown by js/fold.js:
+   without that file every fold still opens on its own, but nothing can
+   open all of them at once, so offering the button would be a lie. */
+.fold-all > .container{
+  padding-block:var(--space-m);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:var(--space-s);
+  justify-content:space-between;
+}
+
+.fold-all-line{
+  margin:0;
+  flex:1 1 320px;
+  font-size:var(--fs-md);
+  color:var(--muted);
+}
+
+.fold-all-btn{
+  flex:0 0 auto;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--text);
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  border-radius:var(--radius-pill);
+  padding:8px 16px;
+  cursor:pointer;
+}
+
+.fold-all-btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+.fold-all-btn:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* Printing. A shut <details> prints shut, and a page whose twenty-two
+   arguments are all shut prints as a table of contents. js/fold.js opens
+   them on beforeprint and puts them back afterwards; this is the floor
+   under that, for the case where the script never arrived. */
+@media print{
+  .fold-all-btn{ display:none; }
+  .fold-mark{ display:none; }
+}

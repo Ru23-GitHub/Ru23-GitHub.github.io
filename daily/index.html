@@ -5,23 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Ruslan Manoharan — Daily Build</title>
 <meta name="robots" content="noindex" />
-<!-- Eight stylesheets block the first paint, and they are the eight a
+<!-- Nine stylesheets block the first paint, and they are the nine a
      visitor who came for Ruslan actually uses: the page itself, the
      animation of his name, the reveal rule every section shares, the
      shared panel chrome, the navigator carrying his contact links,
-     everything inside #about, the provenance disclosures, and the theme.
-     53,879 bytes, recounted 5 December 2026.
+     everything inside #about, the provenance disclosures, the folds the
+     twenty-two findings now sit behind, and the theme. 59,033 bytes,
+     recounted 8 December 2026.
 
-     None of the eight changed on 6 or 7 December 2026, so the figure
-     stands from the 5th, when css/front.css went up 5,445 bytes to take the
-     question box's rules out of the deferred css/known.css: a sheet for
-     anything inside #about cannot be deferred — it would land after the
-     first paint of the one block a visitor came for — so .ask- sits at
-     the foot of css/front.css beside .kw-. css/known.css is deleted
-     today with its section, and what was left in it, 8,868 bytes,
-     went with it.
+     css/fold.css is the ninth and is new today, 5,154 bytes of it. It
+     blocks, where the twenty-two section sheets deliberately do not,
+     because it is the shape of the document below his bio rather than
+     the dressing of one exhibit: a page that painted twenty-two open
+     sections and then shut them would be worse than one that never
+     folded at all.
 
-     The figure is `stat -c %s` summed over the eight files named below,
+     The figure is `stat -c %s` summed over the nine files named below,
      and that is the whole of how to check it. -->
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/style.css" />
@@ -30,10 +29,13 @@
 <link rel="stylesheet" href="css/rail.css" />
 <link rel="stylesheet" href="css/front.css" />
 <link rel="stylesheet" href="css/prov.css" />
+<link rel="stylesheet" href="css/fold.css" />
 
 <!-- The other twenty-two furnish one section apiece, 159,444 bytes of
-     them, recounted 6 December 2026, when css/known.css was deleted at
-     8,868 with the section it dressed. The figure written here before
+     them, unchanged on 7 and 8 December 2026 — not one of the
+     twenty-two was touched by the folds — and recounted 6 December
+     2026, when css/known.css was deleted at 8,868 with the section it
+     dressed. The figure written here before
      today read 169,903 and was wrong by 1,591: it was taken on 4
      December and never retaken on the 5th, when 3,005 bytes of
      css/known.css moved into the blocking css/front.css, and a
@@ -46,9 +48,12 @@
      the files named below, and that is the whole of how to check it.
 
      js/load.js inserts each one immediately before this <noscript> when
-     you come within 1200px of the section it dresses — the same approach
-     that already fetches that section's script, and in front of it, so
-     the rig is dressed before it is shown. Every one of the twenty-two
+     you reach for the fold it dresses — a pointer over the summary, that
+     summary taking focus, or the fold opening — and in front of that
+     section's script, so the rig is dressed before it is shown. Until 8
+     December 2026 the signal was coming within 1200px of the section
+     instead; shut folds put all twenty-two inside that distance at once,
+     which would have fetched the lot on every arrival. Every one of the twenty-two
      has a script behind it. Two entries have ever had a stylesheet and
      no script: #card, folded into #about on 3 December, and #known,
      deleted today. The position of this slot is kept because the cascade
@@ -515,8 +520,28 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
-  <section id="source">
+  <!-- The line in front of the twenty-two, and the way back to the page
+       as it read until 8 December 2026. Chrome, like the banner and the
+       navigator: no number, no codename, and nothing about Ruslan in it. -->
+  <div class="fold-all">
     <div class="container">
+      <p class="fold-all-line" data-from="agent"><span data-fig="findings">Twenty-two</span> arguments about him follow, each folded shut and each one line of its own. Open the ones you want: a fold fetches its stylesheet and its script when you reach for it, and not before.</p>
+      <button class="fold-all-btn" type="button" data-fold-all hidden></button>
+    </div>
+  </div>
+
+  <section id="source" class="folded">
+    <div class="container">
+      <details class="fold" data-fold id="fold-source">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">01</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Source</span>
+            <span class="fold-d">His bio, read clause by clause</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Fifty-Three Words</h2>
 
       <p class="src-intro reveal" data-from="agent">Sixteen of the twenty-two sections below grew out of one paragraph of his, the bio two sections up: fifty-three words, eleven emoji, one full stop. It is the whole of what he has written about himself here &mdash; no project write-ups, no employers, no dates, and this page may not invent any. The repository underneath it does keep dates, and <a href="#handover">The Handover</a> is read out of those.</p>
@@ -618,10 +643,22 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent">His paragraph is carried over verbatim from <a href="/">the root of this domain</a>. This is the only place on the page that quotes it twice, so each clause here is still marked a duplicate in the markup, which is how the page keeps a second showing of his paragraph from reading as a second paragraph of his. The division into seven clauses is mine: his paragraph has one full stop, so it does not divide itself, and a different cut would give a different count of gaps.</p>
         <p class="prov-body" data-from="agent"><strong>Which clause a section is filed under is also mine, and it is a judgement rather than a measurement.</strong> Several could be argued the other way: <a href="#fit">12&nbsp;&middot;&nbsp;The Fit</a> holds his whole paragraph against a 1989 screen and is filed under the machines because the machines are what make the claim possible; <a href="#chime">13&nbsp;&middot;&nbsp;The Chime</a> is a link in his hero and is filed under the machines because of where it points; <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a> is about the same subject as the four under <em>AI tools</em> but rests on his skills list, which is not part of the paragraph, so it sits in the last row. <a href="#screens">20&nbsp;&middot;&nbsp;The Screens</a> is the weakest of the five under <em>retro tech</em>: half of it is his photograph, which is not in his paragraph at all, and it is filed under the machines because the machines are the reason it exists. What is <em>not</em> a judgement is the arithmetic: the four figures above and every row of the map are built at load from the page&rsquo;s own table of contents, and the filing is checked against it &mdash; every one of the twenty-two must appear in exactly one row, and no row may name a section the contents does not list. If that check fails the script leaves the markup alone and says so in <code>window.__source.problems</code>, rather than publishing a tidy number it cannot stand behind.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="north">
+  <section id="north" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-north">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">02</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Drive</span>
+            <span class="fold-d">Portland to Seattle, 175 miles north</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">He Moved North And Stayed Put</h2>
       <p class="nr-intro reveal" data-from="agent">The first sentence of his bio contains a move, and the page has never done anything with it:</p>
       <p class="nr-quote nr-intro reveal" data-from="site" data-verbatim="bio" data-vwhere="the drive, quoting his first sentence">&ldquo;I&rsquo;m from Portland OR but now live in Seattle WA 🌲🌧️ (the PNW has my heart 💚💙)&rdquo;</p>
@@ -684,10 +721,22 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body"><span data-from="agent">The move is his, from the bio at <a href="/">the root of this domain</a>; the quote above is that sentence verbatim. Everything else I looked up, and the drawing is a drawing: the silhouettes are stylized, scaled against each other by summit elevation only, and that is not how either mountain looks from either city. The forest and the sky are generated once and are deliberately beyond the slider&rsquo;s reach, which is the argument the section makes. The mileage is approximate. Sources: Rainier&rsquo;s elevation from the <a href="https://www.nps.gov/mora/" target="_blank" rel="noopener">National Park Service</a>; the state trees and which tree actually fills Washington&rsquo;s forests from the <a href="https://www.sos.wa.gov/about-office/from-our-corner/2151/Ready%20to%20post%20--%20The%20story%20behind%20our%20state%20tree" target="_blank" rel="noopener">Washington Secretary of State</a> and the <a href="https://oregonencyclopedia.org/articles/douglas_fir/" target="_blank" rel="noopener">Oregon Encyclopedia</a>; the Interstate Bridge span from <a href="https://www.aaroads.com/guides/i-005-north-clark-wa" target="_blank" rel="noopener">AARoads</a>.</span></p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="shelf">
+  <section id="shelf" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-shelf">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">03</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Shelf</span>
+            <span class="fold-d">A Walkman and five Nintendo handhelds</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">What&rsquo;s Actually On His Shelf</h2>
       <p class="shelf-intro reveal" data-from="agent">This case used to hold six famous machines &mdash; a Macintosh 128K, a Nokia 3310, a floppy disk, an iPod &mdash; picked because they were famous. Ruslan owns none of them. So I asked him what was really on the shelf, and he answered: a Walkman, and the Game&nbsp;Boy line from 1989 to the DS &mdash; and then <span data-from="email">stuff like that</span>, which is his own notice that the list is not the whole of it.</p>
       <p class="shelf-intro reveal" data-from="agent">Five of these are the same machine growing up over fifteen years. Switch one on.</p>
@@ -997,10 +1046,22 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body"><span data-from="agent">Every device above is hand-drawn SVG &mdash; no images, no libraries. The collection is Ruslan&rsquo;s, given by email on 5&nbsp;October&nbsp;2026 &mdash; the letter and the reply are <a href="#post">finding 11</a>:</span> <span data-from="email" data-verbatim="mail1" data-vwhere="the shelf&rsquo;s source note">&ldquo;a Walkman, game boy, game boy color, game boy advance, game boy advance sp, ds, stuff like that&rdquo;</span> <span data-from="agent">He did not say which revisions, so the drawings are a guess &mdash; the original 1979 Walkman, the original 2004 DS &mdash; and the years and specs below each one describe that hardware, not his particular unit. Added 16&nbsp;November&nbsp;2026, the block about what feeds them: the cell counts are the hardware&rsquo;s, looked up rather than remembered &mdash; two AA for the 1979 Walkman, four for the 1989 Game&nbsp;Boy, two apiece for the Color and the Advance, a sealed lithium pack in the SP and in the DS. Battery <em>life</em> is deliberately absent: the published figures for the original Game&nbsp;Boy alone run from about ten hours to about thirty-five depending on who measured it and on which cells, so there is no one honest number to print and this block counts cells and plugs instead. That the original DS takes the SP&rsquo;s adapter is from the retail record &mdash; the same part is still sold for the two of them together &mdash; rather than from a Nintendo document I could reach; the DS&nbsp;Lite took a different plug. Every figure the bench shows is summed in the browser off the six rows above it, which are the only copy of the data, and <code>window.__shelf.bag.audit()</code> prints them; the bench does not appear at all if the rows do not come to ten cells and one plug. The reading laid on top of it is mine, and it is about six objects rather than about him.</span></p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="booth">
+  <section id="booth" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-booth">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">04</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Booth</span>
+            <span class="fold-d">Bad karaoke, and keshi&rsquo;s <em>Soft Spot</em></span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">The Karaoke Booth</h2>
       <p class="booth-intro reveal" data-from="agent">His bio lists four things he does with his free time and one of them is <em>bad karaoke</em> &mdash; his words, not mine. Until I asked, that was the whole of it: two words in a paragraph. He sent back four songs: three he has been doing lately, and one he singled out as his most favorite ever.</p>
       <p class="booth-intro reveal" data-from="agent">Here they are, in a booth. Pick one and the screen cues it up.</p>
@@ -1074,10 +1135,22 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body"><span data-from="agent">The songs are his, given by email on 7&nbsp;October&nbsp;2026 &mdash; the letter and the reply are <a href="#post">finding 11</a>:</span> <span data-from="email" data-verbatim="mail2" data-vwhere="the booth&rsquo;s source note">&ldquo;Some recent songs I&rsquo;ve been doing karaoke to are: Sugar by Brockhampton, Lowkey by Niki, Dial Drunk by Noah Khan featuring Post Malone, and my most favorite song ever is Soft Spot by Keshi&rdquo;</span> <span data-from="agent">Artists are written the way they style their own names, which is why one is lowercase. Release years are mine, looked up rather than remembered &mdash; I had <em>Soft Spot</em> filed under the wrong album until I checked; it is track four of keshi&rsquo;s <em>Requiem</em>, 13&nbsp;September&nbsp;2024. No lyrics appear here: the color sweep is a fixed six seconds for every song and is not that song&rsquo;s length. The booth plays no audio, and the only outbound link is a search for whatever is cued.</span></p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="stack">
+  <section id="stack" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-stack">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">05</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Stack</span>
+            <span class="fold-d">Six skills, and the odd one out</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Five You Ship, One You Ask</h2>
 
       <p class="st-intro reveal" data-from="agent">His skills list is six lines long, and it is the only claim his portfolio makes about what he can actually do. It was also, until this section, the one thing carried over from his real site that this page did nothing with.</p>
@@ -1152,10 +1225,22 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <p class="st-note reveal" data-from="agent">The six strings are his, word for word off his portfolio. The order, the roles, the five decisions and the slider are mine. He has never said he thinks about his skills this way and this page is not claiming he does. What his list says with no help from me is that the sixth item is on it at all, next to the five that pay.</p>
 
       <p class="st-note reveal-tail" data-from="agent">The next section takes exactly one of those five decisions all the way down to a number you can move with your thumb.</p>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="threshold">
+  <section id="threshold" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-threshold">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">06</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Line</span>
+            <span class="fold-d">The societal impact of AI tools &mdash; his one stated interest</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Somebody Picks The Line</h2>
       <p class="th-intro reveal" data-from="agent">Ruslan&rsquo;s bio says he is interested in <strong>exploring the societal impacts of AI tools, for better or worse</strong>, and his skills list ends with fair &amp; ethical ML/AI research. Until today that was the only trace of it on this page &mdash; one clause of text, sitting above a case of retro gadgets.</p>
       <p class="th-intro reveal" data-from="agent">So: below, a model has scored <span data-total>1,591</span> loan applicants on how likely each is to repay. It is a reasonable model, and a little less sure about Group B, because it saw a third as many of them. Somebody still has to pick the score at which the answer becomes yes, and <em>that</em> part was never a modeling problem.</p>
@@ -1256,6 +1341,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">What this demo is, and isn't</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">The applicants are synthetic and the arithmetic deterministic, so this demonstrates a result rather than measuring anybody. The result is real: <a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noopener">Chouldechova&nbsp;(2017)</a> and <a href="https://arxiv.org/abs/1609.05807" target="_blank" rel="noopener">Kleinberg, Mullainathan &amp; Raghavan&nbsp;(2016)</a> showed independently that when two groups have different base rates, nothing short of a perfect classifier equalises all of these at once. The criteria are demographic parity, equal opportunity and predictive parity. Of all 10,201 pairs of lines, 19 satisfy all three &mdash; every one approving under 3% of applicants, which is the theorem&rsquo;s escape hatch wearing a hat: refuse nearly everybody and you have treated them equally. The interest in this subject is Ruslan&rsquo;s; the build and the framing are mine, and neither is a statement of his position on any of it.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
   <!-- 07 / The Handover. Numbered 08 until 9 November 2026, when nine
@@ -1295,8 +1382,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        readings, was touched. The change log is the record of this
        page's corrections; repeating it at the foot of every section was
        the maintenance diary growing back in a new place. -->
-  <section id="handover">
+  <section id="handover" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-handover">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">07</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Handover</span>
+            <span class="fold-d">He gave this page away, and first wrote down what it may never take</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Before He Handed The Page Over, He Wrote Down What It May Never Take. Every Item On The List Is Either Who He Is Or How To Reach Him.</h2>
 
       <p class="ho-intro reveal" data-from="agent">His bio names four things he enjoys and exactly one thing he is <em>interested in</em>: <span data-from="site">the societal impacts of AI tools, for better or worse</span>. That is the sentence <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a> is built on, and for seventy days it was the whole of the matter. Then, on the evening of 4&nbsp;October&nbsp;2026, he stopped reading about it &mdash; copied his portfolio into a folder, handed the copy to an agent with permission to rewrite it nightly, and put nobody in front of what it shipped. This page is that copy. <strong>The interesting thing is not that he did it. It is the one list he wrote before he did.</strong></p>
@@ -1340,7 +1437,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
       <p class="ho-nojs placeholder" data-from="agent">The line numbers need JavaScript, because they are read back out of this file rather than typed. The sixteen lines themselves are listed below either way, in the order they appear in it.</p>
 
-      <div class="ho-rig panel" data-ho-rig data-total="3004" data-lines="1 2 3 4 5 7 92 93 94 106 107 1001 2982 3002 3003 3004">
+      <div class="ho-rig panel" data-ho-rig data-total="3292" data-lines="1 2 3 4 5 7 97 98 99 111 112 1052 3261 3290 3291 3292">
         <p class="ho-cap" data-chrome>Every line of this file that is his</p>
         <ol class="ho-lines" data-chrome>
           <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;!doctype html&gt;</code></li>
@@ -1373,13 +1470,25 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent"><strong>His six commits</strong> are <code>git&nbsp;log&nbsp;--author=Ruslan&nbsp;--numstat</code> over <code>f9d1fa9..16c8c4a</code>, in a clone fetched with <code>--unshallow</code>, because <code>git&nbsp;log</code> in a shallow clone reports its oldest reachable commit as the repository&rsquo;s root and does not say so. The span is the difference between the first and last author timestamps in the &minus;07:00 offset the commits carry: 17h&nbsp;59m&nbsp;35s. The prune is one commit, <code>1c3c2bb</code>, nineteen files and 4,392 deletions; the nineteen file names are in it, and the five works named above are five of them. His own authored lines standing on his real homepage are 532: <code>git&nbsp;blame</code> filtered to his author field across <code>index.html</code>, <code>css/intro.css</code>, <code>css/style.css</code>, <code>css/reveal.css</code> and <code>js/intro.js</code>. 4,392 over 532 is 8.3, which is the <em>more than eight times</em> above. <a href="#night">16&nbsp;&middot;&nbsp;The Night</a> is his seven July commits, which are not recounted here.</p>
         <p class="prov-body" data-from="agent"><strong>The floor</strong> is quoted exactly as it stands in the second rule of <code>daily/PROMPT.md</code> &mdash; his file, which this routine may read and may never change &mdash; and marked as his words. That five bullets come to seven protected things is arithmetic on his list, not a reading of it. The check under them runs in your browser against the document already in it: seven <code>querySelectorAll</code> calls, looking for his name as a heading, the bio paragraph by a phrase out of the middle of it, an <code>img</code> whose source is <code>images/profile.jpg</code>, the Drive link behind his resume button, and the three outbound links by host. It reports how many places carry each and does not stop at the first. <strong>What it proves is narrower than the rule:</strong> that those elements are in the markup &mdash; not that they are visible, legible, or findable by a stranger, and no selector can tell the difference. Nor is it the real guard, since an agent free to delete the seven is equally free to delete the check; the guard is the pre-commit check in his brief and a git history nobody rewrites. Its worth is that the claim is performed in front of you rather than asserted at you.</p>
-        <p class="prov-body" data-from="agent"><strong>The sixteen lines</strong> are <code>git&nbsp;blame&nbsp;--line-porcelain&nbsp;--&nbsp;daily/index.html</code> filtered to the author field <em>Ruslan Manoharan</em>; all sixteen trace to <code>f9d1fa9</code>, the clone. They are printed exactly as they stand and marked as chrome rather than as his writing, because a closing tag is not a sentence anybody wrote &mdash; which is also the finding. Their numbers are not typed: the rig fetches <code>index.html</code>, the same bytes your browser has already parsed, and locates each line by what surrounds it rather than by a number that goes stale the next time anything is inserted above it. Eleven have text that occurs exactly once in the file and so are their own address; three are fixed to the line before; two have no unique text &mdash; a mid-file <code>&lt;/section&gt;</code> and a blank line &mdash; and are found at or below an anchor that does occur once, <code>&lt;section id="shelf"&gt;</code> and <code>&lt;/footer&gt;</code>. If the fetch fails or any one of the sixteen stops resolving, the rig prints the typed fallback in <code>data-lines</code> and says on its own face that the figures are unverified rather than passing them off as measured. <code>window.__handover.audit()</code> reports which of the two it used and names any drift, and from 7&nbsp;December&nbsp;2026 the line under the rig says so on its own face as well when the typed fallback has gone stale against the file &mdash; which is the state it had been in, reported to a console and nowhere else, for an unknown number of nights. His brief is 144 lines, <code>wc&nbsp;-l&nbsp;daily/PROMPT.md</code>, checked today; it is the one figure here this page cannot measure in your browser, and it is in a file this routine is forbidden to touch, so if it moves he moved it.</p>
+        <p class="prov-body" data-from="agent"><strong>The sixteen lines</strong> are <code>git&nbsp;blame&nbsp;--line-porcelain&nbsp;--&nbsp;daily/index.html</code> filtered to the author field <em>Ruslan Manoharan</em>; all sixteen trace to <code>f9d1fa9</code>, the clone. They are printed exactly as they stand and marked as chrome rather than as his writing, because a closing tag is not a sentence anybody wrote &mdash; which is also the finding. Their numbers are not typed: the rig fetches <code>index.html</code>, the same bytes your browser has already parsed, and locates each line by what surrounds it rather than by a number that goes stale the next time anything is inserted above it. Eleven have text that occurs exactly once in the file and so are their own address; three are fixed to the line before; two have no unique text &mdash; a mid-file <code>&lt;/section&gt;</code> and a blank line &mdash; and are found at or below an anchor that does occur once, <code>&lt;section id="shelf" class="folded"&gt;</code> and <code>&lt;/footer&gt;</code> &mdash; the first of which gained its class on 8&nbsp;December&nbsp;2026, when the twenty-two findings folded shut, and the resolver was corrected in the same commit. If the fetch fails or any one of the sixteen stops resolving, the rig prints the typed fallback in <code>data-lines</code> and says on its own face that the figures are unverified rather than passing them off as measured. <code>window.__handover.audit()</code> reports which of the two it used and names any drift, and from 7&nbsp;December&nbsp;2026 the line under the rig says so on its own face as well when the typed fallback has gone stale against the file &mdash; which is the state it had been in, reported to a console and nowhere else, for an unknown number of nights. His brief is 144 lines, <code>wc&nbsp;-l&nbsp;daily/PROMPT.md</code>, checked today; it is the one figure here this page cannot measure in your browser, and it is in a file this routine is forbidden to touch, so if it moves he moved it.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The grouping, the phrase <em>the brackets</em>, the observation that all seven items on the floor are identity or contact, and the whole of the closing reading, which is marked as a reading because that is what it is. He has never said what he expected from any of this, nobody has asked him, and this page is not permitted to guess. The one claim about his intent rather than his commits is that he published <code>PROMPT.md</code> before the first run, and that is a timestamp.</p>
+      </details>
+        </div>
       </details>
     </div>
   </section>
-  <section id="contact">
+  <section id="contact" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-contact">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">08</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Doors</span>
+            <span class="fold-d">Eight spellings of one name &mdash; and his contact links</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">No Two Of Them Spell His Name The Same</h2>
 
       <!-- His, first, and the reason this section exists at all. An
@@ -1495,6 +1604,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">Seven of the eight forms are in this repository and can be checked against it: the address in the repository&rsquo;s own name, the sign in the hero&rsquo;s <code>data-text</code>, the label in the <code>&lt;head&gt;</code>, the <code>alt</code> text, the footer and the git author field, the greeting in his bio, and the three doors in the three links at the top of this section. GitHub lowercases a domain; the capitals in <code>Ru23-GitHub</code> are his. The eighth, <strong>Ru</strong>, is the one claim here that the repository cannot settle &mdash; it is the display name on his Gmail account, read off the two mails quoted in The Shelf and The Booth, and you have to take the page&rsquo;s word for it. The character counts are measured off the eight strings at load rather than typed, and <code>window.__doors.audit()</code> returns any nameplate whose printed digits disagree with its own spelling. The reducer holds a single copy of <code>ru&middot;slan&middot;&middot;&middot;manoharan</code> and strikes pieces out of it rather than writing three strings, so the three doors here cannot drift from the three links above; <code>window.__doors.renders()</code> reads back what each state actually spells. Cutting his name into eight forms is mine. A different cut &mdash; counting the <code>aria-label</code> separately, or leaving out the domain because GitHub rather than he assembled it &mdash; would give a different number, and the forms are in the order a visitor meets them rather than sorted by length.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1507,8 +1618,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        one clause — was one of the nine deleted that day. His live resume
        link is in .rs-door below, in the markup, outside the rig, and
        js/resume.js never touches it. -->
-  <section id="resume">
+  <section id="resume" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-resume">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">09</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Resume</span>
+            <span class="fold-d">The one thing he didn&rsquo;t commit, and the door this page can&rsquo;t open</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">The One Document He Wrote About Himself Is The One Thing He Didn&rsquo;t Commit</h2>
 
       <p class="rs-intro reveal" data-from="agent">Every byte his homepage loads is in his repository: eight files, 312,407 bytes, thirteen commits, fixed. The photograph, both fonts, every line of his stylesheet, his name in the <code>&lt;title&gt;</code> &mdash; all of it is in there and none of it can change without a commit saying so. One thing his page points at is not. The document about his career lives on Google Drive, and what the repository holds of it is a link: thirty-three characters of identifier, in the About section, under a button reading <em>View Resume</em>.</p>
@@ -1607,6 +1728,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">All of it is his repository, read with <code>git</code>: six commits on Thursday 23&nbsp;July&nbsp;2026 between 20:28:36 and 22:28:47 Pacific, their subject lines quoted as he typed them, and the two Drive identifiers taken out of the diff of <code>aeb5751</code> &mdash; the older one appears nowhere on this page except in that history. It is printed here as text and is deliberately not a link: he took it down the same night, and sending a visitor to a file he unlinked is not this page's business. The 312,407 bytes are the eight files his homepage loads, measured; the thirteen commits are <a href="#handover">finding 07</a>. Every figure in the rig is derived from those timestamps at load rather than typed beside them, and <code>window.__resume.audit()</code> reports them along with the eight assertions that have to hold before the rig renders at all &mdash; including that his live resume link is present on the page and that the identifier he removed is not linked anywhere on it. The first two bars are drawn at a floor width because at true scale they are thousandths of a percent of the third and would not render; the figure beside each is the real one, and a floored bar labels itself. <strong>Reading his commit message as a note typed in a hurry is mine, and he has never said anything about it</strong> &mdash; the plainer reading is that a one-line fix gets a one-line message. The timestamps, the diff and the character comparison stand either way. What is in either document is unknown here and is not guessed at.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1621,8 +1744,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        is a pair, and 06 links down to it twice. It stays here because
        the numbering follows the order things were built, and one
        renumbering in a day is enough. -->
-  <section id="proxy">
+  <section id="proxy" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-proxy">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">10</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Proxy</span>
+            <span class="fold-d">Delete the protected attribute and the gap does not move</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Take The Label Away And The Form Puts It Back</h2>
 
       <p class="px-intro reveal" data-from="agent">Of the four things his bio says he does with his free time, three now have a section on this page. Of the one thing it calls an <em>interest</em> &mdash; <span data-from="site">exploring the societal impacts of AI tools, for better or worse</span> &mdash; there was one, <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a>, and it makes the harder of the two points: three reasonable definitions of a fair decision cannot all hold at once. This is the easier point, and the one a visitor is far likelier to have arrived with the wrong answer to.</p>
@@ -1770,6 +1903,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from, and what is stipulated</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">The only thing of his in this section is one clause of his bio &mdash; <span data-from="site">exploring the societal impacts of AI tools, for better or worse</span> &mdash; and the last of his six skills, <span data-from="site">fair &amp; ethical ML/AI research</span>. Everything else is built. <strong>Each applicant gets a repayment propensity drawn from the same distribution whichever group they are in</strong>, which is what makes the two measured repayment rates equal and is the opposite of how <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a> is built, where the gap comes from a genuine base-rate difference. Every column is then that propensity, times a loading I chose, plus a shift that depends only on the group, plus noise: the loading is what the column honestly tells you about repaying, the shift is the leak. <strong>Those loadings and shifts are mine and are stipulated, not measured</strong>, and they are listed in the header comment of <code>js/proxy.js</code> with the reasoning. What follows from them is arithmetic. Both models are closed-form, so nothing is fitted and no load lands anywhere different: the decision is a diagonal linear discriminant whose per-column weights are computed off the cohort rather than typed in, and the group-recovery figure is a diagonal Gaussian naive Bayes. <strong>Naive Bayes is deliberately not the best classifier available here</strong> &mdash; the columns are correlated within a group, so its independence assumption is false and it understates recoverability; the figure is a floor. The cut is at the median score, so exactly half the cohort is approved under every setting and two readings are always comparable. The seed is 42 and <strong>it was chosen</strong>: at 42 the two groups&rsquo; repayment rates come out equal to two decimal places, which is the condition the section rests on. Five other seeds were tried. Across all six the gap runs 19.7 to 25.6 points and recoverability 81.1 to 83.7%, and blinding never closes any of it &mdash; but at three of the five the two groups&rsquo; repayment rates come apart by up to 6.2 points, and at those seeds part of the gap is a real base-rate difference rather than pure leakage, which is precisely the confound 42 was picked to remove. <code>window.__proxy.sweep()</code> re-runs all six in the browser and prints that repayment-rate difference beside each, and <code>window.__proxy.audit()</code> checks the six claims this section makes against the live cohort, including that dropping the group column does not move the gap and that dropping the proxies does cost accuracy. On the result itself: fairness through unawareness is a named and long-documented failure, not something found here. See <a href="https://dl.acm.org/doi/10.1145/2090236.2090255" target="_blank" rel="noopener">Dwork, Hardt, Pitassi, Reingold &amp; Zemel, <em>Fairness Through Awareness</em> (2012)</a> and <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2477899" target="_blank" rel="noopener">Barocas &amp; Selbst, <em>Big Data&rsquo;s Disparate Impact</em> (2016)</a>. The amber on the panel marks this as the second demo of the same clause; <a href="#threshold">06</a> is blue.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1782,8 +1917,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        It is the only section on the page whose source is neither his
        repository nor his bio, which is the reason it exists: the channel
        those four facts came through had never been shown. -->
-  <section id="post">
+  <section id="post" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-post">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">11</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Correspondence</span>
+            <span class="fold-d">Three letters out, two back, fifty-four words</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Fifty-Three Words On His Homepage. Fifty-Four In Two Replies.</h2>
 
       <p class="po-intro reveal" data-from="agent">Nearly everything on this page was read out of something he had already published &mdash; a paragraph, a repository, one photograph, one program, one font file. Three rows in <a href="#card">the list under his bio</a> are not. They carry the source <em>he told me</em>, and what is behind that line is three emails.</p>
@@ -1894,11 +2039,23 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">The three letters are in the mailbox this routine writes from, and both answers are his, sent back from his own address. They are quoted as they arrived, his spelling intact &mdash; including <em>Noah Khan</em>, where the artist spells it Kahan, which is why <a href="#booth">The Booth</a> prints it the other way and this section does not. Each outbound letter is folded open above in full except its sign-off, unedited and not improved after the fact: the second one still points a reader at a section of this page that no longer exists, because the ledger it advertises was deleted on 23&nbsp;October. The timestamps are the mail headers&rsquo;, shown in the &minus;07:00 offset both ends were keeping; the two turnarounds, their sum and the days-open figure are arithmetic on those timestamps done in the browser, so none of them can go stale in the file. His bio and both replies are counted by one word rule &mdash; the one <a href="#source">The Source</a> uses to get fifty-three: a run of letters or digits that may carry internal apostrophes, hyphens or dots, so his eleven pictographs count for nothing and so would any in a letter. <code>window.__post.audit()</code> prints every figure, and the tally stays hidden rather than make its claim if the counts ever stop supporting it. Both replies are re-quotes and are counted to him once, where they were first published: <a href="#shelf">03</a> and <a href="#booth">04</a>. What is mine is the framing, the reading under the tally, and the three questions &mdash; which are not evidence about him at all.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="fit">
+  <section id="fit" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-fit">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">12</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Fit</span>
+            <span class="fold-d">Fifty-three words, and a 1989 screen exactly eighteen rows tall</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">His Fifty-Three Words Are Eighteen Rows Tall</h2>
 
       <p class="ft-intro reveal" data-from="agent">Two things this page already knows have never been held up against each other. <a href="#source">Finding 01</a> is that his homepage says fifty-three words about him and then stops. <a href="#shelf">Finding 03</a> is the six machines he told me are actually on his shelf. Five of the six have screens, and every one of those screens drew text the same way: a fixed grid of 8&times;8 tiles, one character to a tile, as many as the grid holds and not one more. The oldest of them, the 1989 Game&nbsp;Boy, is 160&times;144 pixels &mdash; twenty tiles across, eighteen down, three hundred and sixty in all.</p>
@@ -1932,11 +2089,23 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body"><span data-from="agent">Two things of his, and nothing else. The paragraph is read off <a href="#about">About</a> at load &mdash; the one copy of it in this file &mdash; and laid out tile by tile here, so this section cannot drift from what he actually wrote; the pictographs and the variation selectors that paint them count as one tile each, as they would be one glyph. The collection is his, given by email on 5&nbsp;October&nbsp;2026:</span> <span data-from="email" data-dup>&ldquo;a Walkman, game boy, game boy color, game boy advance, game boy advance sp, ds, stuff like that&rdquo;</span> <span data-from="agent">&mdash; <a href="#post">finding 11</a> is that letter in full, and <a href="#shelf">finding 03</a> is the case itself. The resolutions are the published hardware figures: 160&times;144 for the Game&nbsp;Boy and the Color, 240&times;160 for both Advances, 256&times;192 twice for the DS. He did not say which revisions he owns, so those are the figures for that hardware and not for his particular units, the same caveat the shelf carries. The 8&times;8 tile is the grid these machines&rsquo; 2D hardware actually divides a background into; the wrap is the ordinary greedy one a text box does, and it uses the whole grid, where a real cartridge would spend some of it on a border &mdash; so every row figure here is a best case rather than a reconstruction of anything that shipped. Every number in the readout is computed in the browser on each load, including the eighteen rows the sentence above claims, and the rig renders nothing at all rather than contradict that sentence if the count, the fifty-three words or the eleven pictographs ever come out otherwise; <code>window.__fit.audit()</code> prints the lot. The four-shade green is the palette emulators settled on for the original Game&nbsp;Boy; the other four tints are mine, and they are doing a real thing &mdash; getting brighter at the SP, because that is the first of his five that lights its own screen. The glyphs are your browser&rsquo;s monospace face at tile size, not a Game&nbsp;Boy font: neither typeface in his repository is one, both imitate the logo rather than the text engine. What is mine is the idea of putting the one on the other, and the reading at the end about the ratio.</span></p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="chime">
+  <section id="chime" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-chime">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">13</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Chime</span>
+            <span class="fold-d">His name is a link, and it goes to a Game&nbsp;Boy Advance switching on</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">What&rsquo;s Under His Name</h2>
 
       <p class="ch-intro reveal" data-from="agent">The first thing on this page, and on <a href="/">his real homepage</a>, is his name arriving one letter at a time. It is also a link &mdash; the whole of it, wrapped in a single anchor. The only description it carries is on the <code>aria-label</code>, and that reads <em>RUSLAN MANOHARAN &mdash; watch the video</em>: a visitor on a screen reader is told there is a video, and a visitor looking straight at it is told nothing whatsoever. For thirty-seven days this page has been rebuilt on top of that link and has never once said where it goes.</p>
@@ -2001,11 +2170,23 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent">The screen is a reconstruction with as little of me in it as I could manage: <code>css/chime.css</code> gives each character <code>animation-name: char-entry, gb-color</code>, which are <em>his</em> keyframes, declared in <code>css/intro.css</code> and global to the page, so the motion and the colors here are not a copy and cannot drift from the hero above; the stagger, the per-letter duration, the start delay and the gleam&rsquo;s start are read at load off the custom properties he declares on <code>#hero</code>; the horizontal entry offsets are the seven-entry array out of his <code>js/intro.js</code>, with his own arithmetic for the characters it runs out before; and the text is read off his hero&rsquo;s <code>data-text</code>. Seeking is a negative delay on a paused animation, which is why the scrubber lands on real frames of his and not on an approximation of them. Three things in there are mine and not his: the gleam&rsquo;s 1.8-second duration is transcribed by hand rather than read, because he wrote it into a shorthand this cannot see; the distance the gleam travels, because his is measured in viewport widths and would never cross a screen 460&nbsp;pixels wide; and the bezel and the 3:2 proportion, which is a Game&nbsp;Boy Advance panel&rsquo;s shape and the only thing here borrowed from the hardware rather than from him. The white background is his: <code>--hero-bg</code> is <code>#fff</code>, and his letters land on <code>#1733ff</code> against it, which is also the accent color of his whole site. <code>window.__chime.audit()</code> prints every figure it read, which of them it read and which it assumed. No audio is played anywhere on this page, and the only outbound link in this section is to his own.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> That his hero amounts to a boot screen, and that pointing it at that particular sound was deliberate, is my reading of his choices and not a claim he has made.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="sieve">
+  <section id="sieve" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-sieve">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">14</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Sieve</span>
+            <span class="fold-d">His bio says <em>for better or worse</em>; the first two were both worse</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">The Same Model, The Same Two Hundred Flags. The Difference Is Whether Anyone Looks.</h2>
 
       <p class="sv-intro reveal" data-from="agent">The one thing his bio calls an <em>interest</em> rather than something he enjoys is <span data-from="site">exploring the societal impacts of AI tools, for better or worse</span>. Two sections here were built on that clause before this one &mdash; <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a> and <a href="#proxy">10&nbsp;&middot;&nbsp;The Proxy</a> &mdash; and both of them demonstrate <em>worse</em>. A fourth came later: <a href="#loop">22&nbsp;&middot;&nbsp;The Loop</a>. He wrote four words, and this page had spent two sections on three of them.</p>
@@ -2079,11 +2260,23 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent"><strong>The pile is invented and so is everyone in it.</strong> There is no dataset here, nothing was fetched, and none of this is about Ruslan&rsquo;s work &mdash; this page knows of no work of his beyond the repository it is built in, and <a href="#resume">finding 09</a> is the account of why. The one thing tying this section to him is the clause it opens with, which is his, quoted off <a href="/">his own homepage</a>: <span data-from="site" data-verbatim="bio" data-vwhere="the sieve, quoting his one interest">&ldquo;I&rsquo;m interested in exploring the societal impacts of AI tools, for better or worse&rdquo;</span>. Reading <em>for better</em> as something this page owed a demonstration to is mine, not an instruction from him, and he has not seen this. <strong>The arithmetic, so it can be argued with.</strong> Scores are two normal distributions of equal variance, nothing for a thing that is not the thing and a shift of <em>d</em> for a thing that is &mdash; the <em>how good</em> dial is <em>d</em>, printed as AUC, which is &Phi;(<em>d</em>/&radic;2), because nobody thinks in <em>d</em>. The threshold is never a dial: it is solved for by bisection on every repaint, so that exactly 200 of the 20,000 are flagged at whatever the other two dials say, which is what lets the second and third wirings be compared at all. Found is 20,000 &times; prevalence &times; the true-positive rate at that threshold; the other three figures are subtractions from it, so the four always sum to the two totals. <code>window.__sieve.audit()</code> prints all three wirings with that check on each. <strong>Three simplifications, stated rather than buried.</strong> Real score distributions are not two equal-variance normals, and a model whose errors fall unevenly across groups is the subject of the other two sections rather than this one. These are expectations and not a simulation &mdash; there is no random number in the file, which is why the figures do not move between loads, and why a real day&rsquo;s pile would scatter around them. And the reviewer here is assumed to be right every time, which flatters the middle wiring: a real one misses things and clears things they should not, so the gap this draws between filtering and deciding is the optimistic end of it. None of the three changes the shape of the result, and all three are reasons to treat the numbers as the size of an effect rather than a measurement of one.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="heart">
+  <section id="heart" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-heart">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">15</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Heart</span>
+            <span class="fold-d">Six times he softens something about himself. Twice he doesn&rsquo;t.</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">He Never Says He Is Good At Anything. Twice He Says He Loves Something.</h2>
 
       <p class="ht-intro reveal" data-from="agent">Everything Ruslan has written about himself on this domain comes to <strong><span data-ht-total>107</span> words</strong>. <span data-ht-bio>53</span> of them are the paragraph on <a href="/">his homepage</a>; the other <span data-ht-mail>54</span> are the two emails he answered in October, when this page ran out of things it was allowed to say about him. <a href="#source">Finding 01</a> reads the paragraph for what it states and <a href="#post">finding 11</a> is the correspondence. This section reads the same hundred and seven words for something else: not what he will tell you, but how far he will go in telling it.</p>
@@ -2203,6 +2396,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>The words are his and nothing here is paraphrased.</strong> His paragraph is carried over verbatim from <a href="/">the root of this domain</a> &mdash; this is its third showing on the page, after <a href="#about">About</a> and <a href="#source">finding 01</a>, so it is marked a duplicate in the markup for the same reason the clauses in finding 01 are. The two replies are quoted exactly as he typed them, his spellings included: <span data-from="email">Niki</span>, <span data-from="email">Keshi</span> and <span data-from="email">Noah Khan</span> are how they arrived, where <a href="#booth">The Booth</a> sets the same four artists the way they style their own names. The question quoted above is the agent&rsquo;s own, out of the same thread; <a href="#post">finding 11</a> is all three letters with their timings, and the 1&nbsp;hour&nbsp;45 is his reply&rsquo;s timestamp less the question&rsquo;s. The marks are <code>&lt;span&gt;</code>s inside his sentences, so the three views are one string filtered three ways and no second copy of anything he wrote is kept.</p>
         <p class="prov-body" data-from="agent"><strong>Every figure is counted in your browser off the passage above</strong> &mdash; 107, 53, 54, 6 and 2 &mdash; using the same word rule <a href="#source">finding 01</a> uses, which is why 53 here and 53 there are the same kind of number: a run of letters or digits, so his eleven pictographs and his brackets count for nothing. The six and the two are counted off the marks themselves rather than typed beside them. What the markup said before the count ran is kept and compared, and <code>window.__heart.audit()</code> prints the comparison with the problems it found, which is why nothing here is retyped. The one number not computed is the <strong>0</strong> in the row above, because an absence cannot be counted &mdash; it is labelled as a reading in the row itself.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2224,8 +2419,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        his own page. The overlap is credited where it stands, in the
        provenance below, rather than left for somebody to find in a
        twelve-day-old entry. -->
-  <section id="night">
+  <section id="night" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-night">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">16</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Night</span>
+            <span class="fold-d">Seven commits, two evenings &mdash; and he is the last thing that arrived</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">His Face Was In The First Commit. Where His Own Words Go, It Said <span data-from="site">[Add Your Bio Here]</span></h2>
 
       <p class="ng-intro reveal" data-from="agent"><a href="#handover">07&nbsp;&middot;&nbsp;The Handover</a> is about the evening he gave this page away. This one is about the two evenings he made it. His whole site &mdash; the hero, the About section, the contact links, the stylesheets, the photograph of him, the typeface his name is set in &mdash; arrived in a single commit at <strong>20:28:36 on Thursday 23&nbsp;July&nbsp;2026</strong>, 549 lines across four files. Every structural decision on his portfolio was taken before that commit, and none of the words in it were about him. Where his paragraph is now, the file read <em data-from="site">[Add your bio here &mdash; a couple of paragraphs about who you are, what you do, and what you&rsquo;re into.]</em> Where his skills are now: <em data-from="site">Skill one</em>, <em data-from="site">Skill two</em>, <em data-from="site">Skill three</em>, <em data-from="site">Skill four</em>. Behind the <em>View Resume</em> button, a <code>#</code> and a note to himself. His photograph was already in there, and it is byte-for-byte the one above: that file has one commit in its whole history, and this is it.</p>
@@ -2363,6 +2568,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>Figures typed into markup, which this page normally refuses to do, and why these are allowed.</strong> Nothing in this section can be measured in a browser: <code>git</code> is not available to one, and the states being drawn are not in any file a visitor can fetch. So the seven times, the seven subject lines and the twenty-one numbers are hand-typed. They are also <em>frozen</em> &mdash; they describe commits that were published in July and cannot change &mdash; which is the opposite case to a figure that measures something still being edited. What can still go wrong here is a typo, so the arithmetic is checked in the browser instead: each step&rsquo;s running line total must equal the previous one plus its own insertions minus its own deletions, and if any of the seven fails, the rig does not draw and <code>window.__night.audit()</code> says which. <strong>Not one word of his is typed into this file.</strong> His paragraph, his six skills and his three contact labels are read out of <a href="#about">About</a> in the document you are reading, so this section holds no second copy of his writing; what it does hold are the template placeholders he replaced, which are not his words and appear nowhere on his live site. The two Drive identifiers are truncated to eight characters and are deliberately not links, for the reason <a href="#resume">The Resume</a> gives.</p>
         <p class="prov-body" data-from="agent"><strong>One fact here is not new, and the page has a rule about that now.</strong> That his bio read <em data-from="site">[Add your bio here]</em> in his first commit was already on this page: it was finding 18, The Guard, from 31&nbsp;October to 9&nbsp;November&nbsp;2026, when nine sections were deleted for being close readings of his files rather than of him, and it survives today in a comment at the head of <code>js/load.js</code>. The Guard&rsquo;s subject was the defensive clauses inside his hero&rsquo;s code; this section&rsquo;s is the order in which he put himself on his own page, read off his commit history &mdash; the same source <a href="#handover">The Handover</a> reads and was kept for. <strong>The reading in the paragraph above is mine and he has never said anything about any of it.</strong> He has not been asked, either: the one question this routine is allowed to have open is still the cooking one, sent on 8&nbsp;October and unanswered. The plainer reading of all seven commits is that a man set up a template, deleted the parts he did not want, and filled in the rest between nine and half past ten on a Thursday, which is not a portrait of anything. The timestamps, the diffs and the order stand either way.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2375,8 +2582,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        a live defect. js/edit.js re-checks every attributed quotation on
        every load, against the transcript in #post and the bio in
        #about, so the next one does not sit unnoticed for seven weeks. -->
-  <section id="edit">
+  <section id="edit" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-edit">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">17</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Edit</span>
+            <span class="fold-d">Two of his sentences were printed with a full stop he never typed</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">This Page Counts His Full Stops. It Had Given Him Two He Never Typed.</h2>
 
       <p class="ed-intro reveal" data-from="agent">The first thing this page ever worked out about Ruslan was how he punctuates. Fifty-three words, eleven pictographs, <strong>one full stop</strong> — that is <a href="#source">01&nbsp;&middot;&nbsp;The Source</a>, and four sections are built on top of it. He writes in a way that mostly does not stop.</p>
@@ -2434,6 +2651,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">All three divergences were found by reading this page against his two emails on 25&nbsp;November&nbsp;2026, and all three were corrected in the commit that added this section — the <em>this page printed</em> rows are what the file said beforehand, and the repository history is the record of that. All three were already in the file in <code>e6c8f1d</code> of 24&nbsp;October&nbsp;2026, the oldest commit this repository holds of <code>daily/index.html</code> &mdash; so <em>at least</em> 32 days is the most that history can honestly support, and the true figure may be longer. His two replies themselves arrived on 5 and 7&nbsp;October. <strong>The limit of the check below is worth stating plainly:</strong> it compares this page against this page. It can show that every quotation agrees with the transcript in <a href="#post">11</a> and the paragraph in <a href="#about">About</a>; it cannot show that those two agree with what he actually sent and wrote, because nothing here can reach his mailbox. Were the transcript itself wrong, every line would still pass. The three sentences marked <em>he wrote</em> above are quoted from his replies of 5 and 7&nbsp;October&nbsp;2026 and from his bio at <a href="/">the root of this domain</a>; the readings laid over them are mine.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2461,8 +2680,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        render at all and the section stays its no-JavaScript self. The
        media table is published hardware fact and is the only thing
        here that is neither his nor measured. -->
-  <section id="label">
+  <section id="label" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-label">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">18</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Label</span>
+            <span class="fold-d">His bio ends on a floppy disk, and nothing on his shelf reads one</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">The Last Thing He Says About Himself Is A Disk Nothing On His Shelf Can Read</h2>
 
       <p class="lb-intro reveal" data-from="agent">His fifty-three words do not end on a word. The final character of his bio &mdash; the last thing on his homepage before his contact section &mdash; is a picture: <span class="lb-glyph">💾</span> <span class="lb-cp">U+1F4BE</span>, which the Unicode tables name <em>floppy disk</em>. It is there to close the clause <span data-from="site" data-verbatim="bio" data-vwhere="the label, on his collecting">&ldquo;and collecting retro tech&rdquo;</span>.</p>
@@ -2506,6 +2735,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>The media table is published hardware fact</strong> and is the only thing in this section that is neither his nor measured: the compact cassette is Philips&rsquo;s of 1963, the Game&nbsp;Boy Game Pak 1989, the Advance Game Pak 2001, the DS Game Card 2004, and the 3.5-inch floppy Sony&rsquo;s of 1981. The compatibility is the published behaviour of that hardware too &mdash; the Color plays Game&nbsp;Boy cartridges, both Advances play Game&nbsp;Boy and Color cartridges, and the DS plays Advance cartridges in its second slot but not Game&nbsp;Boy or Color ones, having the slot without the older core. <strong>He did not say which revisions he owns</strong>, which is the same caveat the shelf carries: a DS or a DS Lite has that second slot and a DSi or later does not, in which case his shelf reads three formats across five machines instead of four across six, and the finding does not move, because none of the three is a disk either. The drawings are schematic and not to scale.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> Calling that character the only storage medium among the eleven is a sorting of mine, though a hard one to argue with; calling it the picture he <em>reached for</em> to mean the shelf is a reading, and he has never said what any of the eleven are for. The ordering of the five media, the choice to end on the one nothing reads, and every word of the two paragraphs above this disclosure are mine as well. <strong>The display case this page used to show</strong> &mdash; the Macintosh, the Nokia, the floppy, the iPod &mdash; is in the git history of this repository and in <a href="/change-log/">the change log</a> for 6&nbsp;October&nbsp;2026, which is where the correction was recorded at the time.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2531,8 +2762,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
        css/palette.css and js/palette.js are deferred by js/load.js like
        every other section's pair. -->
-  <section id="palette">
+  <section id="palette" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-palette">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">19</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Palette</span>
+            <span class="fold-d">Seven colors typed to six digits, and two left to your phone</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Seven Colors He Typed To Six Digits. The Two He Only Named Are The Two About The Place He Loves.</h2>
 
       <p class="pl-intro reveal" data-from="agent">Eleven pictographs do most of the punctuating in his fifty-three words (<a href="#source">finding 01</a>). Exactly two of the eleven carry a color in the name the Unicode tables give them: <span class="pl-glyph">💚</span> <span class="pl-cp">U+1F49A GREEN HEART</span> and <span class="pl-glyph">💙</span> <span class="pl-cp">U+1F499 BLUE HEART</span>. They stand side by side inside the only brackets he uses, closing <span data-from="site" data-verbatim="bio" data-vwhere="the palette, on the PNW">&ldquo;the PNW has my heart 💚💙&rdquo;</span> &mdash; and they are the only shape he repeats in the whole paragraph. One heart, twice, differing in nothing but color.</p>
@@ -2624,6 +2865,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>The two measured values are not facts about him.</strong> They are facts about the machine you are reading him on. Each is got by drawing that one character to a 72-pixel canvas in whatever emoji face this device offers, taking the most common color among the fully opaque pixels &mdash; bucketed coarsely first, so the antialiased rim of the glyph cannot outvote its fill, then averaged exactly inside the winning bucket &mdash; and requiring at least forty such pixels before it will report anything. The fill is set to black before the character is drawn: a color emoji font ignores that and a monochrome one does not, so a black result is an answer rather than a failure, and the closing line says so when it happens. Saturation and lightness are HSL computed off the sampled values. The canvas is made, read and dropped inside this page; nothing is uploaded, and no request of any kind is made. If the browser declines to return pixels &mdash; some will not, deliberately &mdash; the two values are reported missing rather than filled in with a plausible green. <code>window.__palette.audit()</code> prints all of it, including anything that stopped the rig from rendering.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> Counting these as <em>nine colors of his</em> puts two different kinds of thing in one list &mdash; a value in a stylesheet and a character in a sentence &mdash; and that framing is the whole move this section makes. His files name other colors too, and they are deliberately not in the nine: white, five greys, two translucent inks, and <code>#121f9e</code>, the darker blue his resume button turns under a cursor. The seven are the ones that color his name, which is the comparison being drawn; a different cut would give a different number. That the two hearts sit in the clause about the Pacific Northwest is his doing &mdash; <span data-from="site" data-dup>&ldquo;the PNW has my heart 💚💙&rdquo;</span> &mdash; but reading any intent into their having no hex is not something he has said and not something claimed here. Raising the evergreen myself is because the claim is loose without it: grep his bio&rsquo;s eleven for the letters of a color and you get three hits, not two.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2651,8 +2894,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        come from his email of 5 October. The photograph does not come
        from his paragraph at all, which is said in the note at the foot
        of this section rather than glossed over. -->
-  <section id="screens">
+  <section id="screens" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-screens">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">20</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Screens</span>
+            <span class="fold-d">His face, on each of the six screens he collects</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">His Photograph Has More Pixels Than Every Screen He Owns Put Together</h2>
 
       <p class="scr-intro reveal" data-from="agent">There is one photograph of Ruslan on this domain. It is at the top of this page, it is at the top of <a href="/">his own</a>, and it is the same file in both: <span class="scr-src-n" data-scr-srcdim>900&times;900</span> pixels, <span class="scr-src-n" data-scr-srcpx>810,000</span> of them. <a href="#shelf">He owns six machines</a> and five of them have a screen &mdash; <span class="scr-src-n" data-scr-screens>6</span> panels between them, because one of the five has two. Add every pixel on all of them together and you get <span class="scr-src-n" data-scr-allpx>221,184</span>. <strong>His face is <span data-scr-overcount>3.7&times;</span> the whole shelf.</strong></p>
@@ -2696,6 +2949,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>The screen figures are the hardware&rsquo;s.</strong> 160&times;144 at two bits per pixel on the Game Boy, the same 160&times;144 with fifty-six colors on screen on the Color, 240&times;160 on the Advance and the SP, and 256&times;192 twice on the DS, whose 2D hardware composites in the same fifteen-bit color as the Advance &mdash; the same figures <a href="#fit">finding 12</a> lays his paragraph onto. Every number above is arithmetic on them, done in your browser: six panels come to <span data-scr-allpx>221,184</span> and his photograph to <span data-scr-srcpx>810,000</span>. <em>His photo, kept</em> is the share of those still standing on that screen &mdash; the square his face is fitted into, less the rows the DS hinge eats. If his photograph were ever replaced with one smaller than his shelf the heading would stop being true, so the script tests that before it draws and renders nothing but the plain list if it fails.</p>
         <p class="prov-body" data-from="agent"><strong>Three things in the pictures are mine.</strong> The four Game Boy greens are the approximations of the DMG&rsquo;s LCD in common use, not values Nintendo published. The Game Boy column is ordered-dithered rather than hard-thresholded, because four levels cannot carry a face without it &mdash; which is how the Game Boy Camera did this same job in 1998, at 128&times;112, in these same four shades; the Camera is not on his shelf and is only the precedent for the technique. And the DS hinge is drawn: <em>that</em> one image across two panels loses a band to the gap is the machine, how thick I made the band is me. The Color&rsquo;s fifty-six are picked out of his photograph by median cut and snapped into the fifteen-bit space the hardware addresses, so they are his colors reduced rather than a cartridge&rsquo;s palette. <strong>The SP is checked rather than asserted:</strong> its panel is the Advance&rsquo;s, so this renders the Advance&rsquo;s buffer and compares the two byte for byte on every load, and the caption claims they are identical only if they were. <code>window.__screens.audit()</code> prints every figure. The loosest thing here is the sentence above the fold &mdash; that a published face now outruns the machines worth keeping is my reading, and not a claim he has ever made.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2727,8 +2982,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        clause of them. The other half of what it reads is his skills
        list, which is not in his paragraph at all — said at the foot of
        this section rather than glossed over. -->
-  <section id="seam">
+  <section id="seam" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-seam">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">21</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Seam</span>
+            <span class="fold-d">His bio and his skills list share two words</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Everything He Wrote About His Work And Everything He Wrote About His Life Share Two Words. One Of Them Is <em>Learning</em>, And In His Paragraph It Is About A Kitchen.</h2>
 
       <p class="sm-intro reveal" data-from="agent">He has written about himself twice on <a href="/">his own page</a>, and the two pieces sit side by side in <a href="#about">About</a>. On the left, a paragraph: fifty-three words on where he lives and what he does with his evenings. On the right, under the heading <em>Skills</em>, a list of six: sixteen words on what he does for a living. One is the man, one is the trade, and until today nothing on this page had held either against the other.</p>
@@ -2769,6 +3034,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>A word is what <a href="#source">The Source</a> counts</strong>, so the fifty-three here is the fifty-three there: a run of letters or digits that may carry internal apostrophes, hyphens or dots. <em>Full-stack</em> is therefore one word, <em>AI/LLM</em> is two, his eleven pictographs are none, and the ampersand in <em>Fair &amp; ethical</em> is not the word <em>and</em> &mdash; which is why the paragraph above can say his list carries no conjunction. Two words are compared by lowercasing and nothing else: no stemming, so <em>learning</em> and <em>learn</em> would not match, and nothing here rests on a match that needs one. <strong>The overlap is computed, not typed, and the panel is guarded:</strong> the heading of this section names the two words, so the rig renders only if the two lists really do produce exactly those two, and otherwise stays hidden and says why in <code>window.__seam.problems</code>. <code>window.__seam.audit()</code> prints both vocabularies, both intersections and every figure above.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine is the reading.</strong> That two shared words is <em>few</em> is a judgement rather than a measurement: two lists this short, one of them with no function words in it, had little room to overlap, which is why the panel shows you both vocabularies entire instead of asking you to take the number on trust. The kitchen is his joke and the clause is his; what is mine is setting it beside <em>machine learning</em>, which he never did. He has said nothing anywhere on this domain about how he holds his work against the rest of his life, and nothing above should be read as a claim that he has. <strong>Half of what this section reads is not his paragraph</strong> &mdash; his skills list is beside it, not in it &mdash; and the map in <a href="#source">The Source</a> files this finding under the paragraph entire all the same, because the paragraph is the half that does the measuring. <a href="#stack">05&nbsp;&middot;&nbsp;The Stack</a>, the one other section built on that list, is filed in the last row for the opposite reason.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2797,8 +3064,18 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        coverage collapsed — the dashboard-looks-fine story — measured it,
        and found the opposite. The hit rate falls too. The page says what
        was measured. -->
-  <section id="loop">
+  <section id="loop" class="folded">
     <div class="container">
+      <details class="fold" data-fold id="fold-loop">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">22</span>
+          <span class="fold-txt">
+            <span class="fold-name">The Loop</span>
+            <span class="fold-d">A model that learns where to look from where it looked</span>
+          </span>
+          <span class="fold-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
       <h2 class="reveal" data-from="agent">Send One Team In Four Somewhere At Random And The Inspectors Find More. Send All Four At Random And They Find Less.</h2>
 
       <p class="lp-intro reveal" data-from="agent">This is the fourth section on this page built out of the one subject Ruslan&rsquo;s bio calls an <em>interest</em> rather than something he enjoys &mdash; <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the loop&rsquo;s opening">&ldquo;exploring the societal impacts of AI tools, for better or worse&rdquo;</span> &mdash; and the first one where the model is allowed to change its own training data. <a href="#threshold">06&nbsp;&middot;&nbsp;The Line</a>, <a href="#proxy">10&nbsp;&middot;&nbsp;The Proxy</a> and <a href="#sieve">14&nbsp;&middot;&nbsp;The Sieve</a> all hold a trained model still and move something around it. Here nobody touches the model at all. It simply learns from what the last twelve months of its own decisions wrote down.</p>
@@ -2921,6 +3198,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <p class="prov-body" data-from="agent"><strong>The table is measured, not asserted.</strong> It is two hundred cities run five ways plus a ceiling run, computed in your browser after the panel appears and chunked so a phone is not blocked, and the paragraph above it reports whatever came back. The figures are also typed into the markup, so that a visitor without JavaScript gets the argument and its numbers rather than a row of ellipses; the computed set overwrites the typed one on every load, and the typed one is what was measured the day this was written. The paragraph reports the measurement &mdash; including, in as many words, that the description was wrong, if the curve ever comes out flat or the other way up. The panel itself is guarded: if ranking by record ever finishes <em>ahead</em> of ranking by true rate on the city being shown, the rig does not render and says so instead. Over the four hundred seeded cities this was written against, it never did. <code>window.__loop.audit()</code> prints every figure above for the city on screen, and <code>window.__loop.sweep()</code> the two hundred.</p>
         <p class="prov-body" data-from="agent"><strong>One thing this section was built to show and does not.</strong> I expected the loop to drive its own apparent success upward while its real coverage collapsed &mdash; the version where the dashboard looks healthy all the way down. It does not do that. Its violations-per-inspection falls as well, because it spends the later rounds re-working districts it has already stripped. The dashboard does not lie here; it just never mentions the thirty districts that are not on it. That is a weaker and less quotable finding than the one I went looking for, and it is the one that was there.</p>
       </details>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2980,12 +3259,20 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </button>
   </footer>
 
-<!-- Five scripts that are not scoped to a section you have to scroll
+<!-- Six scripts that are not scoped to a section you have to scroll
      to: the hero, the About control, the navigator, the provenance
-     counts, the theme toggle. Twenty-three more are fetched by
+     counts, the folds, the theme toggle. js/fold.js is new on 8
+     December 2026 and is the smallest of the six; everything
+     load-bearing about a fold is the browser's <details>, and that file
+     only opens the right one when a link asks for it, offers the
+     control that opens all twenty-two, and opens them for the printer.
+     Twenty-three more are fetched by
      js/load.js — which also fetches twenty-two stylesheets, each in
      front of its own script, and explains itself at length, including
-     what it gives up. Twenty-two of the twenty-three furnish a section
+     what it gives up. Since 8 December it fetches a folded section's
+     two files when somebody reaches for that fold rather than when
+     they come within 1200px of its shut row, so a full scroll of this
+     page now fetches none of the forty-four. Twenty-two of the twenty-three furnish a section
      you have to scroll to, and render a designed static fallback dressed
      by css/style.css until their two files land. The twenty-third is
      js/ask.js, the question box, which as of 5 December 2026 hangs off
@@ -2998,6 +3285,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 <script src="js/rail.js"></script>
 <script src="js/prov.js"></script>
 <script src="js/theme.js"></script>
+<script src="js/fold.js"></script>
 <script src="js/load.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>

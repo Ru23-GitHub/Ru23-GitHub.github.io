@@ -17,8 +17,13 @@
      * two have no unique text of their own — a mid-file `  </section>`
        identical to sixteen others, and a blank line identical to two
        hundred and eighty — so each is found at or below an anchor that
-       does occur exactly once: `  <section id="shelf">` and
-       `  </footer>`. No rule here uses a line number.
+       does occur exactly once: `  <section id="shelf" class="folded">`
+       and `  </footer>`. No rule here uses a line number. That first
+       anchor gained its class on 8 December 2026, when the twenty-two
+       findings folded shut, and this file was corrected in the same
+       commit — which is the cost of addressing a line by the text
+       around it, and still cheaper than addressing it by a number that
+       every insertion above it moves.
 
    data-total and data-lines in the markup are a fallback only, for a
    browser that cannot fetch. If the fetch fails, or any one of the
@@ -82,7 +87,7 @@
     { how: 'after',  text: '' },
     { how: 'next',   text: '  </section>' },
     { how: 'after',  text: '' },
-    { how: 'below',  anchor: '  <section id="shelf">', text: '  </section>' },
+    { how: 'below',  anchor: '  <section id="shelf" class="folded">', text: '  </section>' },
     { how: 'below',  anchor: '  </footer>',              text: '' },
     { how: 'unique', text: "<script>document.getElementById('year').textContent = new Date().getFullYear();</script>" },
     { how: 'unique', text: '</body>' },
