@@ -10,15 +10,18 @@
      animation of his name, the reveal rule every section shares, the
      shared panel chrome, the navigator carrying his contact links,
      everything inside #about, the provenance disclosures, the folds the
-     twenty-two findings now sit behind, and the theme. 59,033 bytes,
-     recounted 8 December 2026.
+     twenty-two findings now sit behind, and the theme. 61,356 bytes,
+     recounted 9 December 2026, when css/style.css grew by 2,323 for the
+     grid that gathers his photograph, his resume button and his three
+     contact links into one card. The nine files are the same nine; no
+     sheet was added or removed today.
 
-     css/fold.css is the ninth and is new today, 5,154 bytes of it. It
-     blocks, where the twenty-two section sheets deliberately do not,
-     because it is the shape of the document below his bio rather than
-     the dressing of one exhibit: a page that painted twenty-two open
-     sections and then shut them would be worse than one that never
-     folded at all.
+     css/fold.css is the ninth and arrived on 8 December 2026, 5,154
+     bytes of it. It blocks, where the twenty-two section sheets
+     deliberately do not, because it is the shape of the document below
+     his bio rather than the dressing of one exhibit: a page that
+     painted twenty-two open sections and then shut them would be worse
+     than one that never folded at all.
 
      The figure is `stat -c %s` summed over the nine files named below,
      and that is the whole of how to check it. -->
@@ -306,15 +309,72 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     <div class="container">
       <span class="section-kicker reveal" data-from="site">About</span>
       <h2 class="reveal" data-from="site">Ruslan Manoharan</h2>
+      <!-- His block, relaid 9 December 2026.
+
+           What it was until today: three columns — his photograph alone
+           in the first, his paragraph in the second with his resume
+           button under it and my three-views control under that, and his
+           six skills in the third with his three contact links hanging
+           off the bottom of them. The row was as tall as its tallest
+           column and only one column was tall, so at 1280px his face sat
+           above roughly two hundred pixels of nothing and his skills
+           above as much again. On a phone the order put the one thing a
+           stranger needs — how to reach him — sixth, behind my control.
+
+           What it is now: his photograph, his resume button and his three
+           contact links are one block, because those are the three things
+           a visitor who has just arrived is actually looking for, and
+           they were in three different places. His paragraph and his six
+           skills sit beside it. My control goes under all of it. Nothing
+           was added, nothing was dropped, and nothing of his was
+           reworded; four blocks changed position and one wrapper is
+           new. -->
       <div class="about-grid">
-        <div class="about-photo reveal" data-from="site">
-          <img src="../images/profile.jpg" alt="Photo of Ruslan Manoharan" width="900" height="900" />
+
+        <div class="about-card">
+          <div class="about-photo reveal" data-from="site">
+            <img src="../images/profile.jpg" alt="Photo of Ruslan Manoharan" width="900" height="900" />
+          </div>
+
+          <!-- Two words, and they are the only text in this card that is
+               not his own: his sentence says "now live in Seattle WA" and
+               this is that clause with the preamble taken off. It is here
+               because where somebody is is the first thing after a name
+               that anyone wants, and until today you had to read his
+               paragraph to get it. 02 · The Drive is the long version. -->
+          <p class="about-where reveal" data-from="agent">Seattle, WA <a class="about-where-go" href="#north">the drive &rarr;</a></p>
+
+          <a class="btn reveal" data-from="site" href="https://drive.google.com/file/d/1zDf8V-q-Hk6oZ-e-LbQXCuTxDTC65SUV/view?usp=sharing" target="_blank" rel="noopener">View Resume</a>
+
+          <div class="fd-reach reveal" data-from="agent">
+            <span class="section-kicker">Reach him</span>
+            <ul class="fd-reach-list">
+              <li><a href="mailto:ruslan.manoharan@gmail.com">Email</a></li>
+              <li><a href="https://www.linkedin.com/in/ruslanmanoharan/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.instagram.com/rumanoharan/" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+          </div>
         </div>
+
         <div class="about-bio reveal" data-from="site">
           <p class="fd-bio" data-fd-bio data-view="written">Hi I'm Ruslan! 👋 I'm from Portland OR but now live in Seattle WA 🌲🌧️ (the PNW has my heart 💚💙). I'm interested in exploring the societal impacts of AI tools, for better or worse 🤖🤔 In my free time I enjoy traveling ✈️ learning to cook without blowing up the kitchen 🔥 bad karaoke 🎤 and collecting retro tech 💾</p>
+        </div>
 
-          <a class="btn" href="https://drive.google.com/file/d/1zDf8V-q-Hk6oZ-e-LbQXCuTxDTC65SUV/view?usp=sharing" target="_blank" rel="noopener">View Resume</a>
+        <div class="about-skills">
+          <span class="section-kicker reveal" data-from="site">Skills</span>
+          <ul class="skills-list reveal-stagger" data-from="site">
+            <li>Full-stack development</li>
+            <li>Cloud deployment</li>
+            <li>Machine learning</li>
+            <li>AI/LLM engineering</li>
+            <li>Predictive analytics</li>
+            <li>Fair &amp; ethical ML/AI research</li>
+          </ul>
+        </div>
 
+        <!-- Mine, and now below everything of his rather than between his
+             resume button and his contact links. -->
+        <div class="about-rig">
           <div class="fd-rig" data-fd-rig hidden>
             <p class="fd-views-head" id="fd-views-head" data-chrome>Three views of one paragraph</p>
             <div class="fd-views" role="group" aria-labelledby="fd-views-head" data-chrome>
@@ -332,26 +392,6 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
               </button>
             </div>
             <p class="fd-say" role="status" data-fd-say data-from="agent"></p>
-          </div>
-        </div>
-        <div class="about-skills">
-          <span class="section-kicker reveal" data-from="site">Skills</span>
-          <ul class="skills-list reveal-stagger" data-from="site">
-            <li>Full-stack development</li>
-            <li>Cloud deployment</li>
-            <li>Machine learning</li>
-            <li>AI/LLM engineering</li>
-            <li>Predictive analytics</li>
-            <li>Fair &amp; ethical ML/AI research</li>
-          </ul>
-
-          <div class="fd-reach reveal" data-from="agent">
-            <span class="section-kicker">Reach him</span>
-            <ul class="fd-reach-list">
-              <li><a href="mailto:ruslan.manoharan@gmail.com">Email</a></li>
-              <li><a href="https://www.linkedin.com/in/ruslanmanoharan/" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href="https://www.instagram.com/rumanoharan/" target="_blank" rel="noopener">Instagram</a></li>
-            </ul>
           </div>
         </div>
       </div>
@@ -511,7 +551,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
-        <p class="prov-body" data-from="agent"><strong>His block.</strong> His paragraph as it stands at <a href="/">the root of this domain</a>, carried over unedited &mdash; the other two views are made from that same string in the browser at load, by cutting it at every pictograph, and no second copy of his writing is kept here. The four figures the captions rest on &mdash; fifty-three words, eleven pictures, one full stop, one comma &mdash; are counted off it on every load, and the control does not appear at all if any of the four comes out other than that. Calling the emoji punctuation is my reading and not his claim: he never said that is what they are for, and all the demonstration shows is that his sentences stop dividing without them. The counting itself is <a href="#source">finding 01</a>. His photograph, his six skills, his resume button and his three contact links are typed from his own file rather than generated from the other copies of them on this page, so each has to be checked against him and not against them.</p>
+        <p class="prov-body" data-from="agent"><strong>His block, relaid 9&nbsp;December&nbsp;2026.</strong> Nothing in it was added or dropped and nothing of his was reworded; four blocks changed position, one wrapper is new, and one line of text is new and is mine. His photograph, his resume button and his three contact links are now one card, because those are the three things an arriving stranger is looking for and they had been in three different places, the contact links last of all behind my own control. The new line is <em>Seattle, WA</em>: two words lifted off his own sentence, <span data-from="site" data-dup data-verbatim="bio" data-vwhere="the about card, on where he lives">&ldquo;now live in Seattle WA&rdquo;</span>, with the preamble taken off and the comma added &mdash; so the wording is a condensation of mine and the fact is his. <strong>What this fixed.</strong> The block was three columns and grid rows are as tall as their tallest item, so at 1280&nbsp;pixels his face sat above roughly two hundred pixels of nothing and his skills above as much again; on a phone the order put how to reach him sixth. <strong>His paragraph</strong> is as it stands at <a href="/">the root of this domain</a>, carried over unedited &mdash; the other two views are made from that same string in the browser at load, by cutting it at every pictograph, and no second copy of his writing is kept here. The four figures the captions rest on &mdash; fifty-three words, eleven pictures, one full stop, one comma &mdash; are counted off it on every load, and the control does not appear at all if any of the four comes out other than that. Calling the emoji punctuation is my reading and not his claim: he never said that is what they are for, and all the demonstration shows is that his sentences stop dividing without them. The counting itself is <a href="#source">finding 01</a>. His photograph, his six skills, his resume button and his three contact links are typed from his own file rather than generated from the other copies of them on this page, so each has to be checked against him and not against them.</p>
         <p class="prov-body" data-from="agent"><strong>The list.</strong> Nothing in it is established here. Every line restates a finding argued further down and links to it, and the caveats stay at the foot of those sections rather than being summarised away up here &mdash; <a href="#north">02</a> for the distance, <a href="#shelf">03</a> for the six machines and their dates, <a href="#heart">15</a> for the reading about softening, and so on. Nine passages of his are quoted directly across the eight lines, and each carries <code>data-verbatim</code>, which enrols it in the standing check in <a href="#edit">17&nbsp;&middot;&nbsp;The Edit</a>: on every load those nine are compared against his bio above and the transcripts of his two replies in <a href="#post">11&nbsp;&middot;&nbsp;The Correspondence</a>, and the verdict is printed in that section. The tinting marks his words and nothing else.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The eight row labels, the decision that these are eight facts rather than six or twelve, and the ordering. Calling the skills list <em>what he builds</em> is a label of mine: he lists six skills under the heading <em>Skills</em> and says nothing anywhere about where he has used any of them, which is also why <em>his work</em> is a blank underneath. Naming <em>Soft Spot</em> as unprompted is <a href="#booth">04</a>&rsquo;s reading; naming the PNW line as one of two unsoftened statements is <a href="#heart">15</a>&rsquo;s; both are judgements rather than measurements. Two spellings are deliberate: he wrote <em>Keshi</em> and <em>Noah Khan</em>, and his spelling stands inside the quotation marks while the artists&rsquo; own styling is used outside them. <strong>The dates in the blanks are mailbox facts</strong> &mdash; the cooking letter was sent on 8&nbsp;October&nbsp;2026 and the inbox was checked again on the morning this was written. If he answers it, this is wrong until the next run, and that is true of <a href="#post">11</a> as well.</p>
         <p class="prov-body" data-from="agent"><strong>The question box.</strong> Its table in <code>js/ask.js</code> holds <span data-fig="answers">thirty-two</span> answers, each written by hand off a finding below and each carrying the source that finding is allowed to claim. Matching is keyword scoring over that table and nothing else: no model, no network, no request of any kind leaves your browser, and what you type is never sent anywhere or stored. It cannot compose a sentence, so it cannot compose a wrong one &mdash; the worst it can do is pick the wrong row, and the row it picks is shown with its source and a link to the section that argues it. Of those, <span data-fig="gaps">seven</span> are answers that something is <em>not known</em>, and each of the <span data-fig="gaps">seven</span> says what was asked, when, and why the gap is still open. <code>window.__ask.audit()</code> checks that every phrase in the table still resolves to the answer that owns it, and that every one of the <span data-fig="findings">twenty-two</span> findings is the destination of at least one answer. <strong>The two counts in this paragraph are not typed.</strong> They are written in by <code>js/ask.js</code> on every load, off the table itself; the words standing in the markup are the no-script fallback, and <code>window.__figs.stale()</code> names any figure this page types about its own parts that no longer matches the measurement. Until 7&nbsp;December&nbsp;2026 the first of the two said twenty-eight, and had said so since the day a section was deleted and the table was not recounted. This note stood at the foot of a section called <em>What&rsquo;s Known</em> until 6&nbsp;December&nbsp;2026 &mdash; one section below the box it describes, because the box moved up here on the 5th and its disclosure did not follow. That section is gone; this is where the box is.</p>
@@ -1437,7 +1477,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
       <p class="ho-nojs placeholder" data-from="agent">The line numbers need JavaScript, because they are read back out of this file rather than typed. The sixteen lines themselves are listed below either way, in the order they appear in it.</p>
 
-      <div class="ho-rig panel" data-ho-rig data-total="3292" data-lines="1 2 3 4 5 7 97 98 99 111 112 1052 3261 3290 3291 3292">
+      <div class="ho-rig panel" data-ho-rig data-total="3332" data-lines="1 2 3 4 5 7 100 101 102 114 115 1092 3301 3330 3331 3332">
         <p class="ho-cap" data-chrome>Every line of this file that is his</p>
         <ol class="ho-lines" data-chrome>
           <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;!doctype html&gt;</code></li>

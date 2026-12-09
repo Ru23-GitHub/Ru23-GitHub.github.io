@@ -231,6 +231,18 @@
    touched. Everything in daily/css and daily/js together comes to
    611,562.
 
+   Recounted on 9 December 2026, the day his block was relaid. Two
+   files counted here changed: css/style.css, which gained the grid
+   that puts his photograph, his resume button and his three contact
+   links into one card and the rules for the single line of text in it,
+   and this file, for the paragraph you are reading. Blocking
+   stylesheet goes from 59,033 to 61,356 across the same nine files;
+   head script from 64,023 to 64,750 across the same seven, all of it
+   this comment; and the arrival goes from 159,588 to 162,638.
+   Deferred stylesheet is unchanged at 159,444 across twenty-two files;
+   nothing below his block was touched at all. Everything in daily/css
+   and daily/js together comes to 614,973.
+
    What the arrival buys for those bytes is the thing this file has been
    about since 6 November. Before today, reading to the bottom of the
    page fetched all twenty-two stylesheets and all twenty-two scripts,

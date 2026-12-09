@@ -130,33 +130,94 @@ p{ margin:0 0 var(--space-s); color:var(--text); }
 #about{ background:var(--bg); }
 #contact{ background:var(--bg-alt); border-top:1px solid var(--border); }
 
+/* His block. Four grid items, not three, and the first of them — the
+   card — is his photograph, his resume button and his three contact
+   links stacked together. Relaid 9 December 2026: before that the photo
+   stood alone in a column of its own, and because grid rows are as tall
+   as their tallest item and his photograph is the shortest thing in the
+   block, the column under his face was empty for about two hundred
+   pixels at desktop widths. Giving that column three things to hold
+   fixes the hole and puts the resume and the contact links where a
+   stranger looks first, which is at the face. `align-items:start` is
+   what stops the short items stretching to the row instead. */
 .about-grid{
   display:grid;
   gap:var(--space-m);
+  align-items:start;
   grid-template-columns:1fr;
   grid-template-areas:
-    "photo"
+    "card"
     "bio"
-    "skills";
+    "skills"
+    "rig";
 }
 @media (min-width:640px){
   .about-grid{
     grid-template-columns:auto 1fr;
     grid-template-areas:
-      "photo bio"
-      "skills skills";
+      "card bio"
+      "card skills"
+      "rig  rig";
   }
 }
 @media (min-width:900px){
   .about-grid{
     grid-template-columns:auto 2fr 1fr;
-    grid-template-areas:"photo bio skills";
+    /* The second row takes every spare pixel the card's height adds, so
+       the control lands directly under his paragraph instead of the
+       slack being split evenly between the two rows. */
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "card bio    skills"
+      "card rig    skills";
   }
 }
 
-.about-photo{ grid-area:photo; }
+.about-card{ grid-area:card; }
 .about-bio{ grid-area:bio; }
 .about-skills{ grid-area:skills; }
+.about-rig{ grid-area:rig; }
+
+/* The card stacks; the gaps between its three parts are its own, not the
+   grid's, because they are tighter than the gap between columns. */
+.about-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:var(--space-s);
+}
+.about-card .btn{ margin-top:0; }
+.about-card .fd-reach{ margin-top:0; }
+
+/* The one line of text in the card, and the only thing in it that is
+   not his: two words off his own sentence. Sits tight under the
+   photograph, above the resume button, because on a portfolio the order
+   a stranger reads is face, place, how to reach. */
+.about-where{
+  margin:0;
+  font-size:var(--fs-base);
+  color:var(--text);
+  font-weight:600;
+}
+.about-where-go{
+  display:inline-block;
+  margin-left:6px;
+  font-weight:400;
+  font-size:var(--fs-sm);
+  color:var(--muted);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.about-where-go:hover,
+.about-where-go:focus-visible{ color:var(--accent); text-decoration:underline; }
+
+/* Once the card is a column of its own, its width is his photograph's
+   and the contact pills wrap inside it, rather than three pills in a row
+   setting a column wider than the face above them. */
+@media (min-width:640px){
+  .about-card{ width:clamp(170px, 23vw, 220px); }
+  .about-card .about-photo img{ width:100%; }
+}
 
 .about-photo img{
   width:clamp(140px, 30vw, 220px);
