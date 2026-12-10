@@ -589,3 +589,195 @@
   .ask-link{ margin-inline-start:0; }
   .ask-go{ flex:1 1 auto; }
 }
+
+/* ======================================================================
+   The four — what he does when he isn't doing any of that
+   ----------------------------------------------------------------------
+   Added 10 December 2026. His bio names four things he does with his
+   free time; two of them this page can say something real about and two
+   are blank. They were in five places before this: one list row naming
+   all four, two more carrying the shelf and the setlist, and two entries
+   among the blanks. All five are gone from the list and this is them,
+   once, in his order.
+
+   Here rather than in a sheet of its own because it sits inside #about,
+   and a deferred sheet for anything inside #about arrives after the
+   first paint of the block a visitor came for. No script: it is static
+   markup, and it borrows .kw-src and .kw-go from the list below rather
+   than restating them.
+
+   Two cards are full and two are empty, and the empty ones are meant to
+   read as empty — dashed rather than solid, unfilled rather than
+   greyed-out. A blank here is a fact about what nobody has asked him,
+   not a fault to be hidden. */
+
+.ft{
+  margin-top:var(--space-l, 48px);
+  padding:var(--space-m) 0 0;
+  border-top:1px solid var(--border);
+
+  /* Same tint as the list, same reason: his words carry it and nothing
+     else does. Dark mode needs far more of the accent to show at all. */
+  --ft-tint: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ft{
+    --ft-tint: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+:root[data-theme="dark"] .ft{
+  --ft-tint: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.ft-title{
+  font-size:clamp(19px, 2.8vw, 25px);
+  line-height:1.25;
+  margin:0 0 var(--space-s);
+  max-width:30ch;
+}
+
+.ft-sub{
+  margin:0;
+  max-width:68ch;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---- the cards ------------------------------------------------------ */
+
+.ft-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--space-s);
+  margin:var(--space-m) 0 0;
+  padding:0;
+  list-style:none;
+}
+
+/* Two across rather than four: the two full cards carry a list apiece,
+   and four columns at this container width puts three words on a line.
+   Two-up also lands his order as a 2x2 — the two nobody has asked him
+   about on top, the two he answered underneath. */
+@media (min-width:680px){
+  .ft-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+.ft-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  padding:16px 18px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background:var(--bg);
+}
+
+/* Unfilled, and visibly so. No background of its own, a dashed edge, and
+   the text a step back — the card is the shape of an answer that has not
+   arrived. */
+.ft-card[data-known="no"]{
+  border-style:dashed;
+  background:transparent;
+}
+
+.ft-glyph{
+  font-size:20px;
+  line-height:1;
+}
+
+.ft-what{
+  margin:0;
+  font-size:clamp(15px, 1.6vw, 17px);
+  line-height:1.4;
+  font-weight:600;
+}
+
+/* His own words, tinted, exactly as in the list. */
+.ft-what [data-from="site"],
+.ft-body [data-from="site"],
+.ft-body [data-from="email"]{
+  background:var(--ft-tint);
+  border-radius:4px;
+  padding:0 .18em;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+
+.ft-card[data-known="no"] .ft-what{ color:var(--muted); }
+.ft-card[data-known="no"] .ft-what [data-from="site"]{ color:var(--text); }
+
+.ft-body{
+  margin:0;
+  line-height:1.6;
+  font-size:var(--fs-base);
+  color:var(--muted);
+}
+
+/* ---- the two lists inside the full cards ---------------------------- */
+
+.ft-songs{
+  margin:2px 0 0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  width:100%;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--muted);
+}
+
+.ft-songs li{
+  padding-top:3px;
+  border-top:1px solid var(--border);
+}
+
+.ft-songs li:first-child{ border-top:0; padding-top:0; }
+.ft-songs em{ color:var(--text); font-style:normal; }
+
+/* The one he singled out. A rule, not a word: the card already says in
+   his own sentence which one it is. */
+.ft-songs li[data-fav]{ color:var(--text); }
+.ft-songs li[data-fav]::after{
+  content:"\00a0\2605";
+  color:var(--accent);
+}
+
+/* ---- the foot of each card ------------------------------------------ */
+
+.ft-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:auto 0 0;
+  padding-top:4px;
+}
+
+/* .kw-go pushes itself right when it leads a row in the list. In here
+   every card is its own column and that would strand the link. */
+.ft-meta .kw-go:first-of-type{ margin-inline-start:0; }
+
+/* The stand-in for a source pill on a card that has no source. Same
+   shape as .kw-src, dashed to match the card it sits in. */
+.ft-flag{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  border:1px dashed var(--border);
+  color:var(--muted);
+}
+
+.ft-close{
+  margin:var(--space-s) 0 0;
+  max-width:68ch;
+  line-height:1.6;
+  font-size:var(--fs-md);
+  color:var(--muted);
+}
