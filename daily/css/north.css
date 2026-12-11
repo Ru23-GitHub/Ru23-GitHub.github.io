@@ -223,3 +223,225 @@
 @media (prefers-reduced-motion: no-preference){
   .nr-sky .nr-mtn, .nr-sky .nr-ice{ transition:fill 180ms linear; }
 }
+
+
+/* ---------- daylight: the one thing the drive changes every day -------
+   Added 2026-12-11, scoped to #north like everything above it. Reuses
+   .panel for the console chrome and the section's own fir-green accent,
+   so the two rigs in this section read as one instrument with two dials.
+   The chart is a viewBox SVG with aspect-ratio reserved, so the fold
+   doesn't jump when the sheet lands.
+
+   Nothing here animates on its own: the only transition declared is on
+   the picked point, it is motion a person is making with a slider, and it
+   is dropped under reduced motion anyway. */
+
+.dl{ margin-top:var(--space-m); }
+
+.dl-title{
+  margin:0 0 var(--space-s);
+  font-size:clamp(18px, 3vw, 26px);
+  line-height:1.2;
+}
+
+.dl-intro{ max-width:62ch; }
+
+.dl-rig{
+  --panel-accent:#f0c674;        /* low winter sun, against the fir green above */
+  --panel-accent-soft:rgba(240,198,116,.7);
+  margin-top:var(--space-m);
+}
+
+/* ---------- today, at the top of the rig ---------- */
+
+.dl-today{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:6px 14px;
+  padding-bottom:clamp(14px, 2.5vw, 18px);
+  border-bottom:1px solid var(--panel-line);
+}
+
+.dl-today-k{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.dl-today-v{
+  font-family:var(--mono);
+  font-size:clamp(15px, 2.6vw, 19px);
+  color:var(--panel-ink);
+}
+
+.dl-today-v b{ color:var(--panel-accent); font-weight:600; }
+
+/* ---------- the chart ---------- */
+
+.dl-chart{
+  width:100%;
+  aspect-ratio:800 / 240;
+  display:block;
+  margin:clamp(14px, 2.5vw, 20px) 0 0;
+  overflow:visible;
+}
+
+.dl-band{ fill:var(--panel-accent); }
+.dl-band-up{ opacity:.07; }
+.dl-band-down{ opacity:.03; }
+
+.dl-grid{ stroke:rgba(255,255,255,.07); stroke-width:1; }
+.dl-xtick{ stroke:rgba(255,255,255,.05); stroke-width:1; }
+
+.dl-zero{
+  stroke:var(--panel-dim);
+  stroke-width:1.5;
+  stroke-dasharray:5 4;
+}
+
+.dl-ytick,
+.dl-xlabel{
+  font-family:var(--mono);
+  font-size:11px;
+  fill:var(--panel-dim);
+}
+
+.dl-ytick{ text-anchor:end; }
+.dl-xlabel{ text-anchor:middle; }
+.dl-ytick-zero{ fill:var(--panel-ink); }
+
+.dl-curve{
+  fill:none;
+  stroke:var(--panel-accent);
+  stroke-width:2.5;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+
+.dl-today-line{
+  stroke:var(--panel-ink);
+  stroke-width:1;
+  stroke-dasharray:2 4;
+  opacity:.55;
+}
+
+.dl-today-label{
+  font-family:var(--mono);
+  font-size:11px;
+  fill:var(--panel-ink);
+  opacity:.65;
+}
+
+.dl-pick-line{ stroke:var(--panel-accent); stroke-width:1; opacity:.4; }
+.dl-pick{ fill:var(--panel-accent); stroke:var(--panel-bottom); stroke-width:2; }
+
+.dl-pick-label{
+  font-family:var(--mono);
+  font-size:12px;
+  fill:var(--panel-ink);
+  text-anchor:middle;
+}
+
+/* ---------- the dial ---------- */
+
+.dl-controls{ margin-top:clamp(14px, 2.5vw, 20px); }
+
+.dl-label{
+  display:block;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  margin-bottom:8px;
+}
+
+.dl-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.dl-slider{ flex:1 1 220px; min-width:0; margin:0; }
+
+.dl-now{
+  font:inherit;
+  font-size:var(--fs-base);
+  padding:7px 14px;
+  border-radius:var(--radius-pill);
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  color:var(--panel-ink);
+  cursor:pointer;
+  flex:none;
+}
+
+.dl-now:hover{ border-color:var(--panel-accent); }
+
+/* ---------- the readout ---------- */
+
+.dl-readout{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(132px, 1fr));
+  gap:clamp(10px, 2vw, 18px);
+  margin:clamp(16px, 3vw, 24px) 0 0;
+  padding-top:clamp(14px, 2.5vw, 18px);
+  border-top:1px solid var(--panel-line);
+}
+
+.dl-readout > div{ min-width:0; }
+
+.dl-readout dt{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.dl-readout dd{
+  margin:3px 0 0;
+  font-family:var(--mono);
+  font-size:var(--fs-base);
+  color:var(--panel-ink);
+  overflow-wrap:break-word;
+}
+
+.dl-readout .dl-d{ color:var(--panel-accent); }
+
+.dl-say{
+  margin:12px 0 0;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  min-height:1.4em;
+}
+
+/* ---------- the reading underneath ---------- */
+
+.dl-close{
+  max-width:62ch;
+  margin-top:var(--space-m);
+}
+
+.dl-close strong{ font-weight:600; }
+
+/* The chart scales with the viewBox, so 11px type is about 5px by the
+   time a 390px phone is done with it. Everything drawn in SVG units gets
+   bigger there instead, and the half-way gridline labels go, because
+   four numbers down that edge is more than the width can read. */
+@media (max-width: 640px){
+  .dl-ytick,
+  .dl-xlabel{ font-size:23px; }
+  .dl-today-label{ font-size:23px; }
+  .dl-pick-label{ font-size:25px; }
+  .dl-ytick-minor{ display:none; }
+  .dl-curve{ stroke-width:4; }
+  .dl-pick{ r:9; stroke-width:3; }
+  .dl-zero{ stroke-width:2.5; stroke-dasharray:9 7; }
+  .dl-today-line{ stroke-width:2; stroke-dasharray:4 7; }
+}

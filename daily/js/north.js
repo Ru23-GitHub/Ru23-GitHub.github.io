@@ -324,3 +324,377 @@
   if (nojs) nojs.hidden = true;
   rig.hidden = false;
 })();
+
+
+/* Daylight — the one thing the 175 miles changes every day.
+   ----------------------------------------------------------------------
+   Added 2026-12-11. Scoped entirely to #north, and deliberately bolted on
+   to this section rather than made a twenty-third: it is an elaboration of
+   the two lists above it, which is where the drive's argument already is.
+
+   The argument the section makes is that the move changed the paperwork
+   and left the place alone. That is true of everything you can photograph
+   and false of exactly one measurable thing: latitude. Portland is at
+   about 45.52 degrees north, Seattle at about 47.61, and two degrees of
+   latitude has one consequence a person standing outside can feel — the
+   length of the day. North makes winter shorter and summer longer.
+
+   So this is the one fact on the page about him that is different every
+   morning, and the one that argues both ways at once: in December the
+   drive costs the day a quarter of an hour, in June it hands back rather
+   more, and over a whole year the city he moved to comes out ahead.
+
+   On the facts, and which are whose:
+
+     His       Portland OR -> Seattle WA. That is the whole of his
+               contribution and it is one clause of one sentence.
+     Looked up The two latitudes, to four decimal places, from the
+               cities' own coordinates. Nothing else is looked up: every
+               figure printed by this file is computed below, in the
+               browser, from those two numbers and your clock.
+     Mine      The choice of daylight as the thing worth measuring, the
+               magnification on the chart, and every word of the reading.
+               He has never said anything about daylight, winter, or the
+               dark, and nothing here should be read as saying he has.
+
+   The arithmetic is the standard sunrise equation. Solar declination
+   comes from the Spencer/NOAA fractional-year series, evaluated at local
+   solar noon; the hour angle of sunrise follows from
+
+       cos w0 = (sin h0 - sin lat sin dec) / (cos lat cos dec)
+
+   with h0 = -0.833 degrees, which is the usual allowance for the sun's
+   own radius plus mean atmospheric refraction, and day length is
+   2*w0 expressed in hours. Checked against published sunrise tables for
+   both cities at both solstices: within about a minute, which is better
+   than the precision anything here is printed to. Two simplifications
+   are deliberate and both are disclosed in the section's own note: the
+   year is modelled as 365 days, and declination is not re-evaluated
+   across the few minutes between the two cities' noons.
+
+   Nothing animates on its own. There is no timer, no rAF loop and no
+   scroll listener: the chart is drawn once at build and redrawn on
+   'input' from a range element, so the only motion is motion a person is
+   making. That is why prefers-reduced-motion is not consulted here —
+   there is nothing autonomous to suppress. */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('north');
+  if (!root) return;
+
+  var rig = root.querySelector('[data-dl-rig]');
+  if (!rig) return;
+
+  var svg = rig.querySelector('[data-dl-chart]');
+  var slider = rig.querySelector('[data-dl-slider]');
+  var nojs = root.querySelector('.dl-nojs');
+  if (!svg || !slider) return;
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  /* The two ends of his one move. Coordinates, nothing else. */
+  var SOUTH = { city: 'Portland, OR', lat: 45.5152 };
+  var NORTH = { city: 'Seattle, WA',  lat: 47.6062 };
+
+  var DAYS = 365;          /* the year as modelled; said so in the note */
+  var RAD = Math.PI / 180;
+
+  /* ---------- the arithmetic ---------- */
+
+  /* Solar declination in radians, Spencer's series as NOAA publishes it. */
+  function declination(n) {
+    var g = 2 * Math.PI / DAYS * (n - 1);
+    return 0.006918
+      - 0.399912 * Math.cos(g)     + 0.070257 * Math.sin(g)
+      - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+      - 0.002697 * Math.cos(3 * g) + 0.001480 * Math.sin(3 * g);
+  }
+
+  /* Hours between sunrise and sunset at a latitude on day n. */
+  function dayHours(latDeg, n) {
+    var lat = latDeg * RAD;
+    var dec = declination(n);
+    var h0 = -0.833 * RAD;
+    var c = (Math.sin(h0) - Math.sin(lat) * Math.sin(dec)) /
+            (Math.cos(lat) * Math.cos(dec));
+    if (c <= -1) return 24;   /* midnight sun; never reached at these two */
+    if (c >= 1) return 0;     /* polar night; likewise */
+    return Math.acos(c) * 24 / Math.PI;
+  }
+
+  /* Seattle minus Portland, in minutes. Negative = shorter up north. */
+  function gap(n) {
+    return (dayHours(NORTH.lat, n) - dayHours(SOUTH.lat, n)) * 60;
+  }
+
+  function hm(h) {
+    var m = Math.round(h * 60);
+    return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm';
+  }
+
+  function dayOfYear(d) {
+    var start = Date.UTC(d.getFullYear(), 0, 1);
+    var here = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.min(DAYS, Math.round((here - start) / 86400000) + 1);
+  }
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                'August', 'September', 'October', 'November', 'December'];
+
+  /* Day-of-year back to a label. Uses a non-leap year on purpose, so the
+     labels match the 365-day model the curve is drawn from. */
+  function label(n) {
+    var d = new Date(Date.UTC(2001, 0, 1));
+    d.setUTCDate(n);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+  }
+
+  /* ---------- the year, scanned once ---------- */
+
+  var today = dayOfYear(new Date());
+
+  var worst = { n: 1, v: 1e9 }, best = { n: 1, v: -1e9 };
+  var sumSouth = 0, sumNorth = 0;
+  var zeros = [];
+  for (var n = 1; n <= DAYS; n++) {
+    var g = gap(n);
+    if (g < worst.v) { worst = { n: n, v: g }; }
+    if (g > best.v)  { best  = { n: n, v: g }; }
+    if (Math.abs(g) < 0.5) zeros.push(n);
+    sumSouth += dayHours(SOUTH.lat, n);
+    sumNorth += dayHours(NORTH.lat, n);
+  }
+  var yearGap = sumNorth - sumSouth;   /* hours, over the whole year */
+
+  /* The three figures the no-script paragraph types are replaced with the
+     measured ones, so neither copy can go stale without the other. */
+  function put(sel, text) {
+    var list = root.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) list[i].textContent = text;
+  }
+  put('[data-dl-cost]', String(Math.round(Math.abs(worst.v))));
+  put('[data-dl-gain]', String(Math.round(best.v)));
+  put('[data-dl-year]', (Math.round(yearGap * 10) / 10).toFixed(1));
+
+  /* ---------- the chart ---------- */
+
+  var W = 800, H = 240;
+  var PAD = { l: 52, r: 14, t: 18, b: 38 };
+  var plotW = W - PAD.l - PAD.r;
+  var plotH = H - PAD.t - PAD.b;
+  var SPAN = 20;                        /* minutes shown each side of zero */
+  var midY = PAD.t + plotH / 2;
+
+  function x(n) { return PAD.l + (n - 1) / (DAYS - 1) * plotW; }
+  function y(min) { return midY - (min / SPAN) * (plotH / 2); }
+
+  function el(name, attrs) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+      e.setAttribute(k, attrs[k]);
+    }
+    return e;
+  }
+
+  var pick, pickLine, pickLabel;
+
+  function build() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    /* the two halves, tinted: above the line Seattle is the longer day */
+    svg.appendChild(el('rect', {
+      x: PAD.l, y: PAD.t, width: plotW, height: plotH / 2,
+      'class': 'dl-band dl-band-up'
+    }));
+    svg.appendChild(el('rect', {
+      x: PAD.l, y: midY, width: plotW, height: plotH / 2,
+      'class': 'dl-band dl-band-down'
+    }));
+
+    /* gridlines every five minutes */
+    [-15, -10, -5, 5, 10, 15].forEach(function (m) {
+      svg.appendChild(el('line', {
+        x1: PAD.l, x2: W - PAD.r, y1: y(m).toFixed(1), y2: y(m).toFixed(1),
+        'class': 'dl-grid'
+      }));
+      var t = el('text', {
+        x: PAD.l - 8, y: (y(m) + 4).toFixed(1),
+        /* the fives and tens are marked minor and dropped on a phone,
+           where there is no room to read four labels down one edge */
+        'class': 'dl-ytick' + (Math.abs(m) === 15 ? '' : ' dl-ytick-minor')
+      });
+      t.textContent = (m > 0 ? '+' : '') + m;
+      svg.appendChild(t);
+    });
+
+    /* zero: the two days a year the drive costs nothing */
+    svg.appendChild(el('line', {
+      x1: PAD.l, x2: W - PAD.r, y1: midY, y2: midY, 'class': 'dl-zero'
+    }));
+    var zt = el('text', { x: PAD.l - 8, y: (midY + 4).toFixed(1), 'class': 'dl-ytick dl-ytick-zero' });
+    zt.textContent = '0';
+    svg.appendChild(zt);
+
+    /* month ticks */
+    for (var m = 0; m < 12; m++) {
+      var first = dayOfYear(new Date(Date.UTC(2001, m, 1)));
+      if (m > 0) {
+        svg.appendChild(el('line', {
+          x1: x(first).toFixed(1), x2: x(first).toFixed(1),
+          y1: PAD.t, y2: PAD.t + plotH, 'class': 'dl-xtick'
+        }));
+      }
+      var mid = el('text', {
+        x: (x(first) + plotW / 24).toFixed(1),
+        y: (PAD.t + plotH + 20).toFixed(1),
+        'class': 'dl-xlabel'
+      });
+      mid.textContent = MONTHS[m].slice(0, 1);
+      svg.appendChild(mid);
+    }
+
+    /* the curve */
+    var d = '';
+    for (var n = 1; n <= DAYS; n++) {
+      d += (n === 1 ? 'M' : 'L') + x(n).toFixed(1) + ' ' + y(gap(n)).toFixed(1);
+    }
+    svg.appendChild(el('path', { d: d, 'class': 'dl-curve' }));
+
+    /* where today falls, drawn and left alone */
+    svg.appendChild(el('line', {
+      x1: x(today).toFixed(1), x2: x(today).toFixed(1),
+      y1: PAD.t, y2: PAD.t + plotH, 'class': 'dl-today-line'
+    }));
+    var tl = el('text', {
+      x: x(today).toFixed(1), y: (PAD.t - 5).toFixed(1), 'class': 'dl-today-label',
+      'text-anchor': today > DAYS * 0.8 ? 'end' : (today < DAYS * 0.2 ? 'start' : 'middle')
+    });
+    tl.textContent = 'today';
+    svg.appendChild(tl);
+
+    /* and the one thing the slider may move */
+    pickLine = el('line', { 'class': 'dl-pick-line', y1: PAD.t, y2: PAD.t + plotH });
+    svg.appendChild(pickLine);
+    pick = el('circle', { r: 6, 'class': 'dl-pick' });
+    svg.appendChild(pick);
+    pickLabel = el('text', { 'class': 'dl-pick-label' });
+    svg.appendChild(pickLabel);
+  }
+
+  /* ---------- the readout ---------- */
+
+  var elDate   = rig.querySelector('[data-dl-date]');
+  var elSouth  = rig.querySelector('[data-dl-south]');
+  var elNorth  = rig.querySelector('[data-dl-north]');
+  var elDelta  = rig.querySelector('[data-dl-delta]');
+  var elSay    = rig.querySelector('[data-dl-say]');
+  var elDesc   = rig.querySelector('[data-dl-desc]');
+  var btnToday = rig.querySelector('[data-dl-now]');
+
+  var lastSign = null;
+
+  function sign(mins) {
+    if (Math.abs(mins) < 0.5) return 'level';
+    return mins < 0 ? 'shorter' : 'longer';
+  }
+
+  function render() {
+    var n = Math.max(1, Math.min(DAYS, parseInt(slider.value, 10) || 1));
+    var s = dayHours(SOUTH.lat, n);
+    var p = dayHours(NORTH.lat, n);
+    var g = (p - s) * 60;
+    var mins = Math.round(Math.abs(g));
+    var which = sign(g);
+
+    pick.setAttribute('cx', x(n).toFixed(1));
+    pick.setAttribute('cy', y(g).toFixed(1));
+    pickLine.setAttribute('x1', x(n).toFixed(1));
+    pickLine.setAttribute('x2', x(n).toFixed(1));
+    pickLabel.setAttribute('x', x(n).toFixed(1));
+    /* Under the point by preference, over it when under would put the
+       label down among the month letters. */
+    var below = y(g) + 20;
+    pickLabel.setAttribute('y',
+      (g >= 0 || below > PAD.t + plotH ? y(g) - 14 : below).toFixed(1));
+    pickLabel.setAttribute('text-anchor',
+      n > DAYS * 0.88 ? 'end' : (n < DAYS * 0.12 ? 'start' : 'middle'));
+    pickLabel.textContent = (which === 'level' ? 'level' :
+      (g > 0 ? '+' : '−') + mins + ' min');
+
+    if (elDate)  elDate.textContent = label(n) + (n === today ? ' — today' : '');
+    if (elSouth) elSouth.textContent = hm(s);
+    if (elNorth) elNorth.textContent = hm(p);
+    if (elDelta) {
+      elDelta.textContent = which === 'level'
+        ? 'the same day, to the minute'
+        : mins + ' min ' + which + ' in Seattle';
+    }
+
+    if (elDesc) {
+      elDesc.textContent =
+        'A line chart of how much longer or shorter Seattle’s day is than ' +
+        'Portland’s, across the year. It runs from about ' +
+        Math.round(Math.abs(worst.v)) + ' minutes shorter at the December solstice, ' +
+        'through zero in the second half of March, to about ' + Math.round(best.v) +
+        ' minutes longer at the June solstice, and back through zero in late ' +
+        'September. Currently reading ' + label(n) + ': ' +
+        (which === 'level' ? 'the two days are the same length to the minute.'
+                           : mins + ' minutes ' + which + ' in Seattle.');
+    }
+
+    /* Announced only when the answer changes direction, so holding an
+       arrow key down doesn't fire three hundred status updates. */
+    if (which !== lastSign) {
+      lastSign = which;
+      if (elSay) {
+        elSay.textContent = which === 'level'
+          ? 'Here the move is free: both cities get the same length of day.'
+          : (which === 'shorter'
+              ? 'North of here the day is shorter. This is the half of the year the move costs.'
+              : 'North of here the day is longer. This is the half it pays back.');
+      }
+    }
+  }
+
+  /* Today's strip is written once and never touched again: it is today's
+     figure, not the slider's, and the two should not be confusable. */
+  (function () {
+    var s = dayHours(SOUTH.lat, today);
+    var p = dayHours(NORTH.lat, today);
+    var g = (p - s) * 60;
+    var mins = Math.round(Math.abs(g));
+    put('[data-dl-tdate]', label(today));
+    put('[data-dl-tsouth]', hm(s));
+    put('[data-dl-tnorth]', hm(p));
+    put('[data-dl-tdelta]', Math.abs(g) < 0.5
+      ? 'level'
+      : mins + ' min ' + (g < 0 ? 'shorter' : 'longer') + ' up north');
+  })();
+
+  build();
+  slider.value = String(today);
+  slider.addEventListener('input', render);
+
+  if (btnToday) {
+    btnToday.addEventListener('click', function () {
+      slider.value = String(today);
+      render();
+      slider.focus();
+    });
+  }
+
+  render();
+
+  if (nojs) nojs.hidden = true;
+  rig.hidden = false;
+
+  /* Checkable from the console, like the rest of this page's arithmetic. */
+  window.__daylight = {
+    dayHours: dayHours,
+    gap: gap,
+    today: today,
+    extremes: { shortest: worst, longest: best, levelDays: zeros.map(label) },
+    yearHours: { portland: sumSouth, seattle: sumNorth, difference: yearGap }
+  };
+})();

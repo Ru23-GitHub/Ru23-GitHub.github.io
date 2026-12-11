@@ -129,6 +129,13 @@
       go: ['#north', 'The Drive']
     },
     {
+      id: 'daylight',
+      keys: [[6,'how dark is it'],[5,'daylight'],[5,'how much daylight'],[4,'sunrise'],[4,'sunset'],[4,'sunlight'],[4,'latitude'],[4,'solstice'],[4,'length of the day'],[3,'dark'],[3,'darkness'],[3,'winter'],[3,'summer'],[3,'light'],[3,'sun'],[2,'rain'],[2,'weather']],
+      src: 'bio',
+      a: 'Moving from Portland to Seattle moved him about two degrees of latitude north, and that is the one thing about the move you can measure from a doorstep: the length of the day. It costs him roughly seventeen minutes of daylight at the December solstice, hands back roughly eighteen at the June one, and twice a year &mdash; in the second half of March and in late September &mdash; the two cities get days the same length to the minute. Over a full year Seattle comes out about five hours of daylight ahead, because summer pays back slightly more than winter takes. The two city names are his; the arithmetic is computed in your browser from their latitudes, and he has never said a word about daylight either way.',
+      go: ['#north', 'The Drive']
+    },
+    {
       id: 'retro',
       keys: [[6,'what does he collect'],[5,'retro tech'],[4,'collect'],[4,'collects'],[4,'collecting'],[4,'game boy'],[4,'gameboy'],[4,'nintendo'],[4,'walkman'],[4,'handheld'],[4,'handhelds'],[4,'batteries'],[4,'battery'],[4,'charger'],[4,'portable'],[3,'console'],[3,'consoles'],[3,'shelf'],[3,'gadgets'],[3,'power'],[2,'retro'],[2,'old tech']],
       src: 'email',
