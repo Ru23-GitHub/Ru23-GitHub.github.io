@@ -269,6 +269,23 @@
    itself the thing that makes it wrong. Every figure above is the
    settled one, and will not stay that way.)
 
+   Recounted on 12 December 2026, the day the two digests of him inside
+   #about became one. One file in the head set changed and one stylesheet:
+   css/front.css lost 2,813 bytes, from 20,424 to 17,611, when the older
+   digest's two-column rows came out of it, and this file is longer for
+   the paragraph you are reading. Blocking stylesheet is 63,708 across
+   the same nine files; head script 65,860 across the same seven;
+   deferred stylesheet unchanged at 164,524 across twenty-two, because
+   nothing below his block was opened; and the arrival 167,183.
+   Everything in daily/css and daily/js together comes to 639,086.
+   The figures standing above this paragraph were last taken on 9
+   December and were two days stale by this morning: the 10th and the
+   11th both changed a file counted here and neither was recounted. That
+   is the same failure this file has now documented ten times, and the
+   reason has not changed — nothing in the build checks a number living
+   in a comment, so these are correct at the moment of writing and
+   nothing but the next recount will keep them that way.
+
    Three limitations, stated rather than hidden. Text a section's script
    draws — the charts, the readouts, the generated captions — is not in
    the document until that script has run, so find-in-page cannot see it

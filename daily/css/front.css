@@ -171,125 +171,26 @@
 
 
 /* ======================================================================
-   The list — everything known about him, at a line each
+   The source pills and the links down to the working
    ----------------------------------------------------------------------
-   Was css/card.css, deferred, dressing a section of its own called
-   #card. On 3 December 2026 that section was folded into #about, and a
-   sheet for something inside #about cannot be deferred: it would arrive
-   after the first paint of the one block on this page a visitor came
-   for. So the rules live here, in a sheet that blocks, and card.css is
-   deleted.
+   What is left of css/card.css. That sheet dressed a section of its own
+   called #card; on 3 December 2026 the section was folded into #about
+   and its rules came here, into a sheet that blocks, because a deferred
+   sheet for anything inside #about would arrive after the first paint
+   of the one block a visitor came for. The .cd- prefix was renamed .kw-
+   in that move.
 
-   Renamed .cd- to .kw- in the move. The list is no longer a card and
-   calling it one in the class names would be the only place left that
-   still said so.
+   On 12 December 2026 the list those rules dressed was merged into the
+   .ft- digest below, which already carried the same two things on every
+   card, and the rest of this block went with it: the .kw wrapper, its
+   head, its two-column rows, its tinted facts, its blanks and its
+   closing line — about 170 lines. These two survive because the digest
+   uses them unchanged, and they keep the .kw- name rather than being
+   renamed a third time for the sake of it.
 
-   Depth follows the rule css/theme.css keeps in both modes: the list is
-   a step back from the page it sits in, its rows a step forward from
-   the list. No animation of its own — the rows ride the page's shared
-   .reveal-stagger, which is already behind @supports and
-   prefers-reduced-motion: no-preference. */
-
-.kw{
-  margin-top:var(--space-l, 48px);
-  padding:var(--space-m) 0 0;
-  border-top:1px solid var(--border);
-
-  /* The tint marking his words. A private custom property on the block
-     rather than on :root. Dark mode needs a great deal more of it: 9%
-     of the accent over #141720 is invisible. */
-  --kw-tint: color-mix(in srgb, var(--accent) 9%, transparent);
-}
-
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .kw{
-    --kw-tint: color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-}
-
-:root[data-theme="dark"] .kw{
-  --kw-tint: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-.kw-title{
-  font-size:clamp(19px, 2.8vw, 25px);
-  line-height:1.25;
-  margin:0 0 var(--space-s);
-  max-width:34ch;
-}
-
-.kw-sub{
-  margin:0;
-  max-width:68ch;
-  line-height:1.6;
-  color:var(--muted);
-}
-.kw-sub strong{ color:var(--text); }
-
-/* ---- the eight ----------------------------------------------------- */
-
-.kw-grid{
-  display:grid;
-  margin:var(--space-m) 0 0;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  overflow:hidden;
-}
-
-/* One hairline between rows rather than eight separate cards: the lines
-   are one line long now, and a card apiece made eight boxes of mostly
-   padding. */
-.kw-row{
-  display:grid;
-  grid-template-columns:minmax(132px, 172px) 1fr;
-  column-gap:var(--space-s);
-  row-gap:6px;
-  background:var(--bg);
-  padding:14px 17px;
-}
-
-/* The separator is the row's own top border rather than a 1px grid gap
-   over a grey backdrop: the rows fade in one by one on the shared
-   .reveal-stagger, and a backdrop showing through a half-faded row made
-   each one grey on the way in. */
-.kw-row + .kw-row{ border-top:1px solid var(--border); }
-
-.kw-k{
-  font-family:var(--mono);
-  font-size:var(--fs-xs);
-  letter-spacing:var(--track-wide);
-  text-transform:uppercase;
-  color:var(--muted);
-  line-height:1.5;
-  padding-top:3px;
-}
-
-.kw-v{ margin:0; }
-
-.kw-fact{
-  margin:0;
-  line-height:1.6;
-}
-
-/* His own words, tinted. Everything untinted is mine. */
-.kw-fact [data-from="site"],
-.kw-fact [data-from="email"]{
-  background:var(--kw-tint);
-  border-radius:4px;
-  padding:0 .18em;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-}
-
-.kw-meta{
-  grid-column:2;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:6px;
-  margin:0;
-}
+   .kw-src is where a card's one fact came from: his own files, or an
+   email he answered. .kw-go is the link down to the section that shows
+   the working. */
 
 .kw-src{
   font-family:var(--mono);
@@ -314,9 +215,8 @@
   color:var(--accent);
   white-space:nowrap;
 }
-.kw-go:first-of-type{ margin-inline-start:auto; }
 
-/* A line may cite three sections. Without a separator they run together
+/* A card may cite four sections. Without a separator they run together
    as one string: "06 · The Line 10 · The Proxy". */
 .kw-go + .kw-go::before{
   content:"/";
@@ -325,68 +225,12 @@
 }
 .kw-go:hover{ text-decoration:underline; }
 
-/* ---- the three blanks ---------------------------------------------- */
-
-.kw-gap-head{
-  font-size:clamp(17px, 2.4vw, 21px);
-  margin:var(--space-m) 0 var(--space-s);
-}
-
-.kw-gaps{
-  list-style:none;
-  margin:0;
-  padding:0;
-  display:grid;
-  gap:10px;
-}
-
-.kw-gap{
-  border:1px dashed color-mix(in srgb, var(--border) 85%, var(--muted));
-  border-radius:var(--radius-md);
-  padding:14px 17px;
-  color:var(--muted);
-  line-height:1.6;
-}
-
-.kw-gap b{
-  color:var(--text);
-  font-family:var(--mono);
-  font-size:var(--fs-md);
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  display:block;
-  margin-bottom:4px;
-}
-
-.kw-gap p{
-  margin:0;
-  color:inherit;
-}
-
-.kw-gap .kw-meta{
-  grid-column:auto;
-  margin-top:8px;
-}
-.kw-gap .kw-go:first-of-type{ margin-inline-start:0; }
-
-.kw-close{
-  max-width:68ch;
-  margin-top:var(--space-m);
-  line-height:1.6;
-  color:var(--muted);
-}
-
 .kw-go:focus-visible{
   outline:2px solid var(--accent);
   outline-offset:2px;
   border-radius:var(--radius-sm);
 }
 
-@media (max-width: 640px){
-  .kw-row{ grid-template-columns:1fr; row-gap:6px; padding:13px 14px; }
-  .kw-meta{ grid-column:1; margin-top:2px; }
-  .kw-go:first-of-type{ margin-inline-start:0; }
-}
 
 /* ---------- the question box ----------
    Added here 2026-12-05, having been at the head of #known since
@@ -593,23 +437,24 @@
 /* ======================================================================
    The four — what he does when he isn't doing any of that
    ----------------------------------------------------------------------
-   Added 10 December 2026. His bio names four things he does with his
-   free time; two of them this page can say something real about and two
-   are blank. They were in five places before this: one list row naming
-   all four, two more carrying the shelf and the setlist, and two entries
-   among the blanks. All five are gone from the list and this is them,
-   once, in his order.
+   Added 10 December 2026 as four cards built on one clause of his bio.
+   On 12 December 2026 the list that stood under the question box —
+   "Everything known about him here, at a line each", five rows and one
+   blank — was merged into it, and this is now the one digest of him on
+   the page. Ten cards in the order his own paragraph runs: seven from
+   his paragraph, then the three things known about him that his
+   paragraph does not mention.
 
    Here rather than in a sheet of its own because it sits inside #about,
    and a deferred sheet for anything inside #about arrives after the
    first paint of the block a visitor came for. No script: it is static
-   markup, and it borrows .kw-src and .kw-go from the list below rather
+   markup, and it borrows .kw-src and .kw-go from the block above rather
    than restating them.
 
-   Two cards are full and two are empty, and the empty ones are meant to
-   read as empty — dashed rather than solid, unfilled rather than
-   greyed-out. A blank here is a fact about what nobody has asked him,
-   not a fault to be hidden. */
+   Three of the ten are empty, and they are meant to read as empty —
+   dashed rather than solid, unfilled rather than greyed-out. A blank
+   here is a fact about what nobody has asked him, not a fault to be
+   hidden. */
 
 .ft{
   margin-top:var(--space-l, 48px);
@@ -656,10 +501,10 @@
   list-style:none;
 }
 
-/* Two across rather than four: the two full cards carry a list apiece,
-   and four columns at this container width puts three words on a line.
-   Two-up also lands his order as a 2x2 — the two nobody has asked him
-   about on top, the two he answered underneath. */
+/* Two across rather than three or four: two of the cards carry a list
+   apiece, and narrower columns at this container width put three words
+   on a line. Two-up also keeps his order readable left-to-right,
+   top-to-bottom, which is the whole point of the ordering. */
 @media (min-width:680px){
   .ft-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
@@ -677,7 +522,7 @@
 
 /* Unfilled, and visibly so. No background of its own, a dashed edge, and
    the text a step back — the card is the shape of an answer that has not
-   arrived. */
+   arrived. Three of the ten are in this state. */
 .ft-card[data-known="no"]{
   border-style:dashed;
   background:transparent;
@@ -686,6 +531,23 @@
 .ft-glyph{
   font-size:20px;
   line-height:1;
+}
+
+/* The first seven cards are headed by the pictographs he closed that
+   part of his paragraph with. The last three rest on something other
+   than his paragraph, so there is no pictograph of his to head them
+   with and they get a dot of mine — same slot, same height, so the ten
+   cards still line up, and visibly not one of his. */
+.ft-glyph-off{
+  color:var(--muted);
+  font-family:var(--mono);
+
+  /* A middot set at 20px is a speck. Scaled up and pulled back by the
+     line-height so the slot stays the height of a pictograph and the
+     ten cards still line up. */
+  font-size:30px;
+  line-height:.67;
+  opacity:.75;
 }
 
 .ft-what{
