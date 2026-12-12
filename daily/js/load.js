@@ -271,13 +271,13 @@
 
    Recounted on 12 December 2026, the day the two digests of him inside
    #about became one. One file in the head set changed and one stylesheet:
-   css/front.css lost 2,813 bytes, from 20,424 to 17,611, when the older
+   css/front.css lost 2,586 bytes, from 20,424 to 17,838, when the older
    digest's two-column rows came out of it, and this file is longer for
-   the paragraph you are reading. Blocking stylesheet is 63,708 across
+   the paragraph you are reading. Blocking stylesheet is 63,935 across
    the same nine files; head script 65,860 across the same seven;
    deferred stylesheet unchanged at 164,524 across twenty-two, because
-   nothing below his block was opened; and the arrival 167,183.
-   Everything in daily/css and daily/js together comes to 639,086.
+   nothing below his block was opened; and the arrival 167,410.
+   Everything in daily/css and daily/js together comes to 639,313.
    The figures standing above this paragraph were last taken on 9
    December and were two days stale by this morning: the 10th and the
    11th both changed a file counted here and neither was recounted. That
