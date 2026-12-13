@@ -435,15 +435,31 @@
 }
 
 /* ======================================================================
-   The four — what he does when he isn't doing any of that
+   The digest — everything known about him, in his own order
    ----------------------------------------------------------------------
-   Added 10 December 2026 as four cards built on one clause of his bio.
-   On 12 December 2026 the list that stood under the question box —
-   "Everything known about him here, at a line each", five rows and one
-   blank — was merged into it, and this is now the one digest of him on
-   the page. Ten cards in the order his own paragraph runs: seven from
-   his paragraph, then the three things known about him that his
-   paragraph does not mention.
+   Added 10 December 2026 as four cards on one clause of his bio. On 12
+   December the second list under the question box was merged into it,
+   making ten cards — and making it, measured in the browser, 704 words
+   and 3,303px on a 390px phone against the 122 words and 930px of the
+   block that is actually his. Five times his words and three and a half
+   times his height, inside the one section on this page that is
+   supposed to be him, for material that is restated from the findings
+   below and says so in its own sub-head.
+
+   13 December 2026: ten cards become ten rows. Same ten subjects, same
+   order, same pictographs, same quotations, same links — each one is a
+   line now rather than a paragraph, which is what its own heading
+   promises. Gone with the shape: a 91-word introduction, a 47-word
+   closing paragraph, and the prose inside each card beyond its one true
+   sentence.
+
+   The rules are scoped to #about as of today, and that is a fix rather
+   than tidying. They were written unscoped, and 12 · The Fit uses the
+   same ft- prefix for an unrelated rig — so .ft-close, .ft-body and
+   .ft-sub in here had been reaching into that section and setting its
+   type, and today's .ft-row would have collided with its .ft-row
+   outright. fit.css scopes every one of its own rules under #fit; these
+   now do the same under #about.
 
    Here rather than in a sheet of its own because it sits inside #about,
    and a deferred sheet for anything inside #about arrives after the
@@ -451,116 +467,114 @@
    markup, and it borrows .kw-src and .kw-go from the block above rather
    than restating them.
 
-   Three of the ten are empty, and they are meant to read as empty —
-   dashed rather than solid, unfilled rather than greyed-out. A blank
-   here is a fact about what nobody has asked him, not a fault to be
-   hidden. */
+   Three of the ten are empty, and they are meant to read as empty — a
+   dashed rail rather than a solid one. A blank here is a fact about
+   what nobody has asked him, not a fault to be hidden. */
 
-.ft{
+#about .ft{
   margin-top:var(--space-l, 48px);
   padding:var(--space-m) 0 0;
   border-top:1px solid var(--border);
 
-  /* Same tint as the list, same reason: his words carry it and nothing
-     else does. Dark mode needs far more of the accent to show at all. */
+  /* Same tint as the rest of his block, same reason: his words carry it
+     and nothing else does. Dark mode needs far more of the accent to
+     show at all. */
   --ft-tint: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .ft{
+  :root:not([data-theme="light"]) #about .ft{
     --ft-tint: color-mix(in srgb, var(--accent) 30%, transparent);
   }
 }
 
-:root[data-theme="dark"] .ft{
+:root[data-theme="dark"] #about .ft{
   --ft-tint: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.ft-title{
+#about .ft-title{
   font-size:clamp(19px, 2.8vw, 25px);
   line-height:1.25;
   margin:0 0 var(--space-s);
   max-width:30ch;
 }
 
-.ft-sub{
+#about .ft-sub{
   margin:0;
   max-width:68ch;
   line-height:1.6;
   color:var(--muted);
 }
 
-/* ---- the cards ------------------------------------------------------ */
+/* ---- the ten rows --------------------------------------------------- */
 
-.ft-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:var(--space-s);
+#about .ft-list{
   margin:var(--space-m) 0 0;
   padding:0;
   list-style:none;
-}
-
-/* Two across rather than three or four: two of the cards carry a list
-   apiece, and narrower columns at this container width put three words
-   on a line. Two-up also keeps his order readable left-to-right,
-   top-to-bottom, which is the whole point of the ordering. */
-@media (min-width:680px){
-  .ft-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-}
-
-.ft-card{
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
-  gap:10px;
-  padding:16px 18px;
-  border-radius:var(--radius-md);
-  border:1px solid var(--border);
-  background:var(--bg);
+  gap:var(--space-s);
 }
 
-/* Unfilled, and visibly so. No background of its own, a dashed edge, and
-   the text a step back — the card is the shape of an answer that has not
-   arrived. Three of the ten are in this state. */
-.ft-card[data-known="no"]{
-  border-style:dashed;
-  background:transparent;
+/* One column, always. The point of the order is that it is his, and a
+   two-up grid makes a reader hop left-right-left down a paragraph that
+   he wrote as one line. The rail down the left is the only ornament:
+   solid where something is known, dashed where it is not, so the shape
+   of what this page is missing reads at a glance without a word. */
+#about .ft-row{
+  display:grid;
+
+  /* Wide enough for two pictographs side by side: three of the seven
+     clauses he punctuates with a pair rather than a single, and at a
+     narrower column they wrapped and stretched the row they headed. */
+  grid-template-columns:44px minmax(0, 1fr);
+  column-gap:12px;
+  row-gap:6px;
+  padding:2px 0 2px 14px;
+  border-inline-start:2px solid var(--border);
 }
 
-.ft-glyph{
-  font-size:20px;
-  line-height:1;
+#about .ft-row[data-known="no"]{ border-inline-start-style:dashed; }
+
+#about .ft-glyph{
+  grid-column:1;
+  font-size:18px;
+  line-height:1.5;
+  white-space:nowrap;
 }
 
-/* The first seven cards are headed by the pictographs he closed that
-   part of his paragraph with. The last three rest on something other
-   than his paragraph, so there is no pictograph of his to head them
-   with and they get a dot of mine — same slot, same height, so the ten
-   cards still line up, and visibly not one of his. */
-.ft-glyph-off{
+/* The last three rows rest on something other than his paragraph, so
+   there is no pictograph of his to head them with and they get a dot of
+   mine — same slot, same width, and visibly not one of his. */
+#about .ft-glyph-off{
   color:var(--muted);
   font-family:var(--mono);
-
-  /* A middot set at 20px is a speck. Scaled up and pulled back by the
-     line-height so the slot stays the height of a pictograph and the
-     ten cards still line up. */
-  font-size:30px;
-  line-height:.67;
+  font-size:28px;
+  line-height:.98;
   opacity:.75;
 }
 
-.ft-what{
+#about .ft-what{
+  grid-column:2;
   margin:0;
-  font-size:clamp(15px, 1.6vw, 17px);
-  line-height:1.4;
+  font-size:var(--fs-base);
+  line-height:1.55;
   font-weight:600;
 }
 
-/* His own words, tinted, exactly as in the list. */
-.ft-what [data-from="site"],
-.ft-body [data-from="site"],
-.ft-body [data-from="email"]{
+/* The rest of the line: the one sentence that used to be a paragraph.
+   Same line, lighter, normal weight — so his words lead and the reading
+   of them follows, rather than sitting in a block of its own. */
+#about .ft-body{
+  font-weight:400;
+  color:var(--muted);
+}
+
+/* His own words, tinted, exactly as in the list above. */
+#about .ft-what [data-from="site"],
+#about .ft-body [data-from="site"],
+#about .ft-body [data-from="email"]{
   background:var(--ft-tint);
   border-radius:4px;
   padding:0 .18em;
@@ -568,78 +582,55 @@
   -webkit-box-decoration-break:clone;
 }
 
-.ft-card[data-known="no"] .ft-what{ color:var(--muted); }
-.ft-card[data-known="no"] .ft-what [data-from="site"]{ color:var(--text); }
+#about .ft-row[data-known="no"] .ft-what{ color:var(--muted); }
+#about .ft-row[data-known="no"] .ft-what [data-from="site"]{ color:var(--text); }
 
-.ft-body{
+/* ---- his two lists, inline -------------------------------------------
+   Four songs and six machines. They were stacked, bordered lists of
+   their own inside two of the cards; both are short enough to be one
+   line each, which is how he sent them. */
+
+#about .ft-run{
+  grid-column:2;
   margin:0;
-  line-height:1.6;
-  font-size:var(--fs-base);
-  color:var(--muted);
-}
-
-/* ---- the two lists inside the full cards ---------------------------- */
-
-.ft-songs{
-  margin:2px 0 0;
-  padding:0;
-  list-style:none;
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-  width:100%;
   font-family:var(--mono);
   font-size:var(--fs-md);
+  line-height:1.6;
   color:var(--muted);
 }
 
-.ft-songs li{
-  padding-top:3px;
-  border-top:1px solid var(--border);
-}
+#about .ft-run em{ color:var(--text); font-style:normal; }
 
-.ft-songs li:first-child{ border-top:0; padding-top:0; }
-.ft-songs em{ color:var(--text); font-style:normal; }
-
-/* The one he singled out. A rule, not a word: the card already says in
-   his own sentence which one it is. */
-.ft-songs li[data-fav]{ color:var(--text); }
-.ft-songs li[data-fav]::after{
+/* The one he singled out. A mark, not a word: the line above already
+   says in his own sentence which one it is. */
+#about .ft-run em[data-fav]::after{
   content:"\00a0\2605";
   color:var(--accent);
 }
 
-/* ---- the foot of each card ------------------------------------------ */
+/* ---- the foot of each row -------------------------------------------- */
 
-.ft-meta{
+#about .ft-meta{
+  grid-column:2;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   gap:6px;
-  margin:auto 0 0;
-  padding-top:4px;
+  margin:0;
 }
 
-/* .kw-go pushes itself right when it leads a row in the list. In here
-   every card is its own column and that would strand the link. */
-.ft-meta .kw-go:first-of-type{ margin-inline-start:0; }
+/* .kw-go pushes itself right when it leads a row in the list above. In
+   here every row sets its own column and that would strand the link. */
+#about .ft-meta .kw-go:first-of-type{ margin-inline-start:0; }
 
-/* The stand-in for a source pill on a card that has no source. Same
-   shape as .kw-src, dashed to match the card it sits in. */
-.ft-flag{
+/* The stand-in for a source pill on a row that has no source. Same
+   shape as .kw-src, dashed to match the rail beside it. */
+#about .ft-flag{
   font-family:var(--mono);
   font-size:var(--fs-xs);
   letter-spacing:.04em;
   padding:2px 8px;
   border-radius:var(--radius-pill);
   border:1px dashed var(--border);
-  color:var(--muted);
-}
-
-.ft-close{
-  margin:var(--space-s) 0 0;
-  max-width:68ch;
-  line-height:1.6;
-  font-size:var(--fs-md);
   color:var(--muted);
 }

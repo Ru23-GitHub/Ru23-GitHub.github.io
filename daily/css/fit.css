@@ -24,6 +24,18 @@
 #fit .ft-close,
 #fit .ft-claim{ max-width:68ch; }
 
+/* Restated here on 13 December 2026. These four declarations used to
+   arrive from an unscoped .ft-close in css/front.css, which was written
+   for the digest inside #about and had been reaching in here because
+   both blocks happen to use an ft- prefix. That sheet's rules are scoped
+   to #about as of today, so the closing note keeps its own type. */
+#fit .ft-close{
+  margin:var(--space-s) 0 0;
+  line-height:1.6;
+  font-size:var(--fs-md);
+  color:var(--muted);
+}
+
 #fit .ft-claim{ font-size:clamp(16px, 2.2vw, 19px); }
 #fit .ft-claim strong{ color:var(--accent); }
 
