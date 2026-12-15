@@ -10,24 +10,20 @@
      animation of his name, the reveal rule every section shares, the
      shared panel chrome, the navigator carrying his contact links,
      everything inside #about, the provenance disclosures, the folds the
-     twenty-two findings now sit behind, and the theme. 63,935 bytes,
-     recounted 12 December 2026, when css/front.css shrank by 2,586 —
-     from 20,424 to 17,838 — because the two digests of him inside
-     #about were merged into one and the 156 lines that dressed the
-     older of the two went with it; that file is 783 lines down to 645. The nine files are still the same
-     nine, and front.css is the only one that was opened. Before today
-     the figure read 66,521 and was correct, having been taken on 11
-     December.
+     twenty-two findings sit behind, and the theme.
 
-     css/fold.css is the ninth and arrived on 8 December 2026, 5,154
-     bytes of it. It blocks, where the twenty-two section sheets
+     css/fold.css blocks, where the twenty-two section sheets
      deliberately do not, because it is the shape of the document below
      his bio rather than the dressing of one exhibit: a page that
      painted twenty-two open sections and then shut them would be worse
      than one that never folded at all.
 
-     The figure is `stat -c %s` summed over the nine files named below,
-     and that is the whole of how to check it. -->
+     No byte total is written here. Nine times a size typed into this
+     file went stale, because nothing in the build checks a number that
+     lives in a comment — so the number is not kept here any more. It is
+     `stat -c %s` summed over the files named below, and the dated
+     history of every change to them is in /change-log, which is where
+     this page's own maintenance belongs. -->
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/reveal.css" />
@@ -37,36 +33,21 @@
 <link rel="stylesheet" href="css/prov.css" />
 <link rel="stylesheet" href="css/fold.css" />
 
-<!-- The other twenty-two furnish one section apiece, 164,524 bytes of
-     them, recounted 11 December 2026, when css/north.css grew by 5,080
-     — from 6,243 to 11,323 — for the daylight rig added to finding 02.
-     No sheet was added or removed: the count is still twenty-two, and
-     the other twenty-one are the same bytes they were. Before today the
-     figure read 159,444 and was correct, having been taken on 6 December
-     2026, when css/known.css was deleted at 8,868 with the section it
-     dressed, and rechecked on the 7th and 8th. The figure written here
-     before that read 169,903 and was wrong by 1,591: it had been taken
-     on 4 December and was never retaken on the 5th, when 3,005 bytes of
-     css/known.css moved into the blocking css/front.css, and a
-     1,414-byte edit elsewhere went uncounted as well. That was the ninth
-     time a byte count typed into this file had gone stale, and the
-     reason is always the same — nothing in the build checks a number
-     that lives in a comment. The per-night history of the earlier eight
-     is in the git log and the change log, which is where this page's own
-     maintenance belongs. Every total here is `stat -c %s` summed over
-     the files named below, and that is the whole of how to check it.
+<!-- The other twenty-two furnish one section apiece. No byte total is
+     written here either, for the reason given above: it is `stat -c %s`
+     summed over the files in the <noscript> below.
 
      js/load.js inserts each one immediately before this <noscript> when
      you reach for the fold it dresses — a pointer over the summary, that
      summary taking focus, or the fold opening — and in front of that
-     section's script, so the rig is dressed before it is shown. Until 8
-     December 2026 the signal was coming within 1200px of the section
-     instead; shut folds put all twenty-two inside that distance at once,
-     which would have fetched the lot on every arrival. Every one of the twenty-two
-     has a script behind it. Two entries have ever had a stylesheet and
-     no script: #card, folded into #about on 3 December, and #known,
-     deleted today. The position of this slot is kept because the cascade
-     is: everything inserted here still lands after the seven above and
+     section's script, so the rig is dressed before it is shown. The
+     signal is that reach, and not proximity to the section, because shut
+     folds put all twenty-two within a screen or two of each other at
+     once: distance alone would fetch the lot on every arrival. Every one
+     of the twenty-two has a script behind it.
+
+     The position of this slot is kept because the cascade is:
+     everything inserted here still lands after the eight above and
      before the theme below, exactly where it was written. With
      JavaScript off, the browser applies the twenty-two from inside the
      <noscript> itself and the page is dressed as it always was. -->
@@ -782,7 +763,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body"><span data-from="agent">The move is his, from the bio at <a href="/">the root of this domain</a>; the quote above is that sentence verbatim. Everything else I looked up, and the drawing is a drawing: the silhouettes are stylized, scaled against each other by summit elevation only, and that is not how either mountain looks from either city. The forest and the sky are generated once and are deliberately beyond the slider&rsquo;s reach, which is the argument the section makes. The mileage is approximate. Sources: Rainier&rsquo;s elevation from the <a href="https://www.nps.gov/mora/" target="_blank" rel="noopener">National Park Service</a>; the state trees and which tree actually fills Washington&rsquo;s forests from the <a href="https://www.sos.wa.gov/about-office/from-our-corner/2151/Ready%20to%20post%20--%20The%20story%20behind%20our%20state%20tree" target="_blank" rel="noopener">Washington Secretary of State</a> and the <a href="https://oregonencyclopedia.org/articles/douglas_fir/" target="_blank" rel="noopener">Oregon Encyclopedia</a>; the Interstate Bridge span from <a href="https://www.aaroads.com/guides/i-005-north-clark-wa" target="_blank" rel="noopener">AARoads</a>.</span></p>
-        <p class="prov-body" data-from="agent"><strong>Daylight, added 11&nbsp;December&nbsp;2026.</strong> His contribution to it is two city names in one clause. <strong>Looked up:</strong> the two latitudes &mdash; Portland 45.5152&deg;&nbsp;N, Seattle 47.6062&deg;&nbsp;N &mdash; and nothing else. Every number the rig prints, including the three in the paragraph above it, is computed in your browser from those two figures and your clock; no table of sunrise times is shipped and no request leaves the page. The arithmetic is the standard sunrise equation, with solar declination from the fractional-year series <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">NOAA publishes</a> and the usual &minus;0.833&deg; allowance for the sun&rsquo;s own radius plus mean atmospheric refraction; <code>window.__daylight</code> exposes it if you would rather check than trust. Against published sunrise tables for both cities at both solstices it agrees to about a minute, which is finer than anything here is printed to. <strong>Two simplifications are deliberate:</strong> the year is modelled as 365 days, so in a leap year the curve is off by up to a day after February, and declination is taken at one noon rather than re-evaluated across the few minutes between the two cities&rsquo;. Day length here means sunrise to sunset at sea level, which is not the same as how light it is &mdash; twilight, the Cascades on one horizon and the Olympics on the other all change that and none of them is modelled. <strong>What is mine:</strong> choosing daylight as the thing worth measuring, the magnification on the chart, and every word of the reading. He has never written anything about daylight, or winter, or the dark; the trade this describes is arithmetic about two coordinates, not a preference of his, and he has not said it is one.</p>
+        <p class="prov-body" data-from="agent"><strong>The daylight rig.</strong> His contribution to it is two city names in one clause. <strong>Looked up:</strong> the two latitudes &mdash; Portland 45.5152&deg;&nbsp;N, Seattle 47.6062&deg;&nbsp;N &mdash; and nothing else. Every number the rig prints, including the three in the paragraph above it, is computed in your browser from those two figures and your clock; no table of sunrise times is shipped and no request leaves the page. The arithmetic is the standard sunrise equation, with solar declination from the fractional-year series <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">NOAA publishes</a> and the usual &minus;0.833&deg; allowance for the sun&rsquo;s own radius plus mean atmospheric refraction; <code>window.__daylight</code> exposes it if you would rather check than trust. Against published sunrise tables for both cities at both solstices it agrees to about a minute, which is finer than anything here is printed to. <strong>Two simplifications are deliberate:</strong> the year is modelled as 365 days, so in a leap year the curve is off by up to a day after February, and declination is taken at one noon rather than re-evaluated across the few minutes between the two cities&rsquo;. Day length here means sunrise to sunset at sea level, which is not the same as how light it is &mdash; twilight, the Cascades on one horizon and the Olympics on the other all change that and none of them is modelled. <strong>What is mine:</strong> choosing daylight as the thing worth measuring, the magnification on the chart, and every word of the reading. He has never written anything about daylight, or winter, or the dark; the trade this describes is arithmetic about two coordinates, not a preference of his, and he has not said it is one.</p>
       </details>
         </div>
       </details>
@@ -1288,6 +1269,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <p class="st-note reveal" data-from="agent">The six strings are his, word for word off his portfolio. The order, the roles, the five decisions and the slider are mine. He has never said he thinks about his skills this way and this page is not claiming he does. What his list says with no help from me is that the sixth item is on it at all, next to the five that pay.</p>
 
       <p class="st-note reveal-tail" data-from="agent">The next section takes exactly one of those five decisions all the way down to a number you can move with your thumb.</p>
+
         </div>
       </details>
     </div>
@@ -2629,7 +2611,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent">All of it is his repository, read with <code>git</code>, and it is public, so every figure is checkable. The seven commits are <code>git&nbsp;log&nbsp;--author=Ruslan&nbsp;--numstat</code> over <code>f3c3691..e220507</code>, their subject lines quoted exactly as he typed them &mdash; including <em>Update index.html new resume link</em>, which is his wording. The timestamps are the author timestamps in the &minus;07:00 offset the commits carry; the two spans are differences between them. Insertions and deletions count his four text files and not the two binaries, which <code>git</code> reports as <code>-</code> rather than as lines: his photograph and the display font landed in the first commit and the second font in the third, and none of the three has been touched since. The <em>549&nbsp;&rarr;&nbsp;538</em> figure is <code>wc&nbsp;-l</code> over those four files at each of the seven commits, and the <em>+48&nbsp;/&nbsp;&minus;59</em> beside it is <code>git&nbsp;diff&nbsp;--numstat&nbsp;f3c3691&nbsp;e220507</code>, which is smaller than the sum of the per-commit figures because some of those lines were edited twice. The clone this routine runs in arrives shallow and <code>git&nbsp;log</code> in a shallow clone does not say so; every figure here was taken after <code>git&nbsp;fetch&nbsp;--unshallow</code>.</p>
         <p class="prov-body" data-from="agent"><strong>Figures typed into markup, which this page normally refuses to do, and why these are allowed.</strong> Nothing in this section can be measured in a browser: <code>git</code> is not available to one, and the states being drawn are not in any file a visitor can fetch. So the seven times, the seven subject lines and the twenty-one numbers are hand-typed. They are also <em>frozen</em> &mdash; they describe commits that were published in July and cannot change &mdash; which is the opposite case to a figure that measures something still being edited. What can still go wrong here is a typo, so the arithmetic is checked in the browser instead: each step&rsquo;s running line total must equal the previous one plus its own insertions minus its own deletions, and if any of the seven fails, the rig does not draw and <code>window.__night.audit()</code> says which. <strong>Not one word of his is typed into this file.</strong> His paragraph, his six skills and his three contact labels are read out of <a href="#about">About</a> in the document you are reading, so this section holds no second copy of his writing; what it does hold are the template placeholders he replaced, which are not his words and appear nowhere on his live site. The two Drive identifiers are truncated to eight characters and are deliberately not links, for the reason <a href="#resume">The Resume</a> gives.</p>
-        <p class="prov-body" data-from="agent"><strong>One fact here is not new, and the page has a rule about that now.</strong> That his bio read <em data-from="site">[Add your bio here]</em> in his first commit was already on this page: it was finding 18, The Guard, from 31&nbsp;October to 9&nbsp;November&nbsp;2026, when nine sections were deleted for being close readings of his files rather than of him, and it survives today in a comment at the head of <code>js/load.js</code>. The Guard&rsquo;s subject was the defensive clauses inside his hero&rsquo;s code; this section&rsquo;s is the order in which he put himself on his own page, read off his commit history &mdash; the same source <a href="#handover">The Handover</a> reads and was kept for. <strong>The reading in the paragraph above is mine and he has never said anything about any of it.</strong> He has not been asked, either: the one question this routine is allowed to have open is still the cooking one, sent on 8&nbsp;October and unanswered. The plainer reading of all seven commits is that a man set up a template, deleted the parts he did not want, and filled in the rest between nine and half past ten on a Thursday, which is not a portrait of anything. The timestamps, the diffs and the order stand either way.</p>
+        <p class="prov-body" data-from="agent"><strong>One fact here is not new.</strong> That his bio read <em data-from="site">[Add your bio here]</em> in his first commit has been on this page before, under a section since deleted; when it went and why is in the <a href="/change-log/">change log</a>, and the fact survives in a comment at the head of <code>js/load.js</code>. That section&rsquo;s subject was the defensive clauses inside his hero&rsquo;s code; this one&rsquo;s is the order in which he put himself on his own page, read off his commit history &mdash; the same source <a href="#handover">The Handover</a> reads. <strong>The reading in the paragraph above is mine and he has never said anything about any of it.</strong> He has not been asked, either: the one question this routine is allowed to have open is still the cooking one, sent on 8&nbsp;October and unanswered. The plainer reading of all seven commits is that a man set up a template, deleted the parts he did not want, and filled in the rest between nine and half past ten on a Thursday, which is not a portrait of anything. The timestamps, the diffs and the order stand either way.</p>
       </details>
         </div>
       </details>

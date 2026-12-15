@@ -11,9 +11,9 @@
    "Where this comes from" and nothing is broken.
 
    The same count also answers a question about the page as a whole, and
-   30 November 2026 moved that answer out of a footnote and into the body
-   of What's Known, where a visitor reads it: how much of a page about
-   Ruslan is the agent's own working. Both figures there — the total and
+   it is reported in the body of the page rather than in a footnote,
+   where a visitor actually reads it: how much of a page about Ruslan is
+   the agent's own working. Both figures there — the total and
    its share of the page — are filled in here, so neither can be typed
    wrong or go stale. The share's denominator is every word of running
    text in <body>, counted by the same rule and taken BEFORE anything is
