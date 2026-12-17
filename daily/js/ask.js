@@ -263,14 +263,14 @@
       id: 'cooking',
       keys: [[6,'can he cook'],[6,'does he cook'],[5,'what does he cook'],[4,'cook'],[4,'cooks'],[4,'cooking'],[4,'recipe'],[4,'kitchen'],[3,'food'],[3,'dish'],[3,'meal'],[3,'baking'],[2,'eat']],
       src: 'none',
-      a: 'His bio says he is &ldquo;learning to cook without blowing up the kitchen&rdquo;, and that is genuinely all of it. He was asked by email on 8&nbsp;October 2026 for one dish he actually makes. He has not replied, the question is still open, and this page is not allowed to fill the gap in with something that sounds about right.',
+      a: 'His bio says he is &ldquo;learning to cook without blowing up the kitchen&rdquo;, and that is genuinely all of it. He was asked by email on 8&nbsp;October 2026 for one dish he actually makes, and has not answered <span data-open-wait>since</span>. The question is still open, and this page is not allowed to fill the gap in with something that sounds about right.',
       go: ['#post', 'The Correspondence']
     },
     {
       id: 'travel',
       keys: [[6,'where has he travelled'],[6,'where has he traveled'],[5,'does he travel'],[4,'travel'],[4,'travels'],[4,'travelling'],[4,'traveling'],[4,'vacation'],[4,'holiday'],[3,'countries'],[3,'country'],[3,'abroad'],[3,'trip'],[3,'trips'],[3,'flights'],[2,'been to']],
       src: 'none',
-      a: 'His bio says he enjoys traveling. Nothing more &mdash; no country, no trip, no photograph. He has not been asked either: the rule here is one open question at a time, and the cooking one has been out since 8&nbsp;October. The nearest this page gets is an observation about something else he listed: all six machines on his shelf are portable. That is a fact about six objects, not about where he has been.',
+      a: 'His bio says he enjoys traveling. Nothing more &mdash; no country, no trip, no photograph. He has not been asked either: the rule here is one open question at a time, and the cooking one has been out since 8&nbsp;October &mdash; <span data-open-queue>still unanswered</span>. The nearest this page gets is an observation about something else he listed: all six machines on his shelf are portable. That is a fact about six objects, not about where he has been.',
       go: ['#post', 'The Correspondence']
     },
     {

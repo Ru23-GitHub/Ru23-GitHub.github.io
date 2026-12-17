@@ -634,3 +634,34 @@
   border:1px dashed var(--border);
   color:var(--muted);
 }
+
+/* The two doors on the blanks -------------------------------------------
+   Added 17 December 2026. Two of the four things his bio names in his
+   free time have no content on this page, and the only person who can
+   change that is him — so those two rows carry a mail link addressed to
+   him, with the question already in the subject. It is the one thing in
+   his block pointed at him rather than at a visitor, so it is labelled
+   with his name and not with a bare "answer it".
+
+   Shaped like .ft-flag beside it rather than like .kw-go, because it
+   belongs to the row's status and not to the page's cross-references:
+   same pill, same mono, but solid-bordered and in the accent, since
+   unlike the flag it is a thing you can press. */
+#about .ft-answer{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  border:1px solid var(--accent);
+  color:var(--accent);
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+#about .ft-answer:hover{ text-decoration:underline; }
+
+#about .ft-answer:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
