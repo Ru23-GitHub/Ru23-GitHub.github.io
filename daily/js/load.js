@@ -1,4 +1,4 @@
-/* The loader — twenty-two sections' stylesheets and twenty-three
+/* The loader — twenty-three sections' stylesheets and twenty-four
    sections' scripts, fetched when you get near them
    ----------------------------------------------------------------------
    Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
@@ -286,6 +286,27 @@
    in a comment, so these are correct at the moment of writing and
    nothing but the next recount will keep them that way.
 
+   18 December 2026: #spare is the twenty-third stylesheet and the
+   twenty-fourth script, and it is the first section added here since
+   #loop on 4 December. Its stylesheet is the only rule in this
+   repository that applies the 'Nintendo' @font-face both copies of
+   css/intro.css have carried since July, so opening that one fold is
+   also the only thing on this domain that makes a browser fetch
+   fonts/nintendo.otf — 28,120 bytes that no visitor to either page has
+   had a reason to download since 26 July 2026. That cost falls on the
+   arrival that opens the fold and on no other, which is the whole point
+   of this file.
+
+   Recounted the same day: css/spare.css is 6,402 bytes and js/spare.js is
+   7,299 bytes. Deferred stylesheet is 171,397 across twenty-three files,
+   deferred script 353,299 across twenty-four — ask.js among them, which
+   is fetched on every arrival rather than on a fold. Everything in
+   daily/css and daily/js together comes to 662,362. The blocking set and
+   the head scripts are untouched except for this file, which is longer
+   for the two paragraphs you are reading. The font is not counted in
+   any of the above: it is in fonts/, which is his and not this
+   routine's to count here.
+
    Three limitations, stated rather than hidden. Text a section's script
    draws — the charts, the readouts, the generated captions — is not in
    the document until that script has run, so find-in-page cannot see it
@@ -332,7 +353,8 @@
     palette: { css: 'palette.css', js: 'palette.js' },
     screens: { css: 'screens.css', js: 'screens.js' },
     seam: { css: 'seam.css', js: 'seam.js' },
-    loop: { css: 'loop.css', js: 'loop.js' }
+    loop: { css: 'loop.css', js: 'loop.js' },
+    spare: { css: 'spare.css', js: 'spare.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so

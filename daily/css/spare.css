@@ -1,0 +1,266 @@
+/* 23 · The Spare — the typeface he fetched for one word
+   ----------------------------------------------------------------------
+   Added 18 December 2026.
+
+   Three reconstructions of the scroll cue that used to sit under his
+   name, in the three states his own git history actually holds. Every
+   declaration below that dresses a cue is copied out of his
+   css/intro.css at that commit and nothing is invented: the flex
+   direction, the gap, the font stack, the size, the tracking, the
+   magenta and the glyph sizes are his, at f3c3691, 54d5642 and e220507
+   in that order.
+
+   The second of the three is the only place on this domain that asks a
+   browser for fonts/nintendo.otf. His own @font-face for it is still in
+   css/intro.css — in his copy and in this clone's — but no rule in
+   either page has applied it since 26 July 2026, and an @font-face that
+   nothing uses is never fetched. So the rule below is, as far as this
+   repository goes, the first thing to put that file on a screen since
+   that Sunday.
+
+   The font stack on .sp-c[data-state="2"] is written out long rather
+   than using --display, because his was: 'Nintendo' first, his GameBoy
+   face behind it, then the system stack. If the file ever fails to
+   load, the sample falls back exactly the way his page would have, and
+   js/spare.js says so in the readout rather than letting the fallback
+   pass for the real thing. */
+
+#spare .sp-intro{
+  max-width:70ch;
+}
+
+/* The figcaption above this ends on a long note about the font's own
+   name table, and the two ran together at body spacing. */
+#spare .sp-close{
+  max-width:70ch;
+  margin-top:var(--space-m);
+}
+
+#spare .sp-claim{
+  max-width:70ch;
+  font-size:1.05em;
+}
+
+/* ---------- the three cues ---------- */
+
+.sp-stage{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:var(--space-s);
+  margin:var(--space-m) 0 0;
+}
+
+.sp-state{
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background:var(--bg-alt);
+  padding:14px;
+  min-width:0;
+}
+
+/* The one that used the spare face. Marked, because the whole finding
+   is that it is the only one of the three that ever did. */
+.sp-state[data-used]{
+  border-color:var(--accent-2);
+  box-shadow:0 0 0 1px var(--accent-2) inset;
+}
+
+.sp-when{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px;
+  margin:0 0 10px;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+
+.sp-sha{
+  color:var(--text);
+  opacity:.75;
+}
+
+/* The stage a cue stands on. His hero's background follows the theme in
+   this clone, so this does too, and the cue keeps his magenta on both. */
+.sp-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:104px;
+  padding:16px 10px;
+  border-radius:var(--radius-sm);
+  background:var(--bg);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+
+.sp-c{
+  display:flex;
+  align-items:center;
+  color:var(--accent-2);
+  opacity:.65;
+  text-align:center;
+}
+
+.sp-c svg{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none;
+}
+
+/* 23 July, 20:28:36 — f3c3691. A column: the word over one chevron, set
+   in his GameBoy face with italic and 700 asked of a face that has
+   neither, so the browser slants and thickens it itself. */
+.sp-c[data-state="1"]{
+  flex-direction:column;
+  gap:6px;
+  font-family:'GameBoy', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:.02em;
+}
+.sp-c[data-state="1"] svg{ width:20px; height:20px; }
+
+/* 23 July, 21:29:00 — 54d5642. A row, chevron either side, and the one
+   rule in this repository that asks for fonts/nintendo.otf. */
+.sp-c[data-state="2"]{
+  flex-direction:row;
+  gap:8px;
+  font-family:'Nintendo', 'GameBoy', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size:18px;
+  letter-spacing:.02em;
+}
+.sp-c[data-state="2"] svg{ width:16px; height:16px; }
+
+/* 26 July, 18:20:09 — e220507, and still what his homepage shows. */
+.sp-c[data-state="3"] svg{ width:24px; height:24px; }
+
+.sp-cap{
+  margin:10px 0 0;
+  font-size:var(--fs-md);
+  line-height:1.5;
+  color:var(--muted);
+}
+
+.sp-cap strong{ color:var(--text); font-weight:600; }
+
+/* ---------- what survived ---------- */
+
+.sp-ledger{
+  list-style:none;
+  margin:var(--space-m) 0 0;
+  padding:0;
+  border-top:1px solid var(--border);
+  max-width:74ch;
+}
+
+.sp-row{
+  display:grid;
+  grid-template-columns:minmax(0, 11rem) minmax(0, 1fr);
+  gap:4px var(--space-s);
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  align-items:baseline;
+}
+
+.sp-k{
+  font-family:var(--mono);
+  font-size:var(--fs-sm);
+  letter-spacing:.03em;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+
+.sp-v{
+  margin:0;
+  font-size:var(--fs-md);
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.sp-v em{ color:var(--text); font-style:normal; font-weight:600; }
+
+.sp-tag{
+  display:inline-block;
+  margin-inline-end:8px;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border:1px solid var(--border);
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.sp-row[data-alive="yes"] .sp-tag{
+  border-color:var(--accent-2);
+  color:var(--accent-2);
+}
+
+@media (max-width: 560px){
+  .sp-row{ grid-template-columns:1fr; }
+}
+
+/* ---------- his comment, then and now ---------- */
+
+.sp-quote{
+  margin:var(--space-m) 0 0;
+  max-width:74ch;
+}
+
+.sp-code{
+  margin:0;
+  padding:14px 16px;
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent-2);
+  border-radius:var(--radius-sm);
+  background:var(--bg-alt);
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  line-height:1.6;
+  color:var(--text);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.sp-code + .sp-code{ margin-top:10px; }
+
+.sp-code mark{
+  background:color-mix(in srgb, var(--accent-2) 22%, transparent);
+  color:inherit;
+  padding:0 2px;
+  border-radius:3px;
+}
+
+.sp-quote figcaption{
+  margin-top:12px;
+  font-size:var(--fs-md);
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---------- the readout ---------- */
+
+.sp-measure{
+  margin:var(--space-m) 0 0;
+  padding:12px 14px;
+  border-radius:var(--radius-sm);
+  border:1px dashed var(--border);
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  line-height:1.65;
+  color:var(--muted);
+  max-width:74ch;
+  overflow-wrap:anywhere;
+}
+
+.sp-measure b{ color:var(--text); font-weight:600; }
+.sp-measure[data-ok="no"]{ border-color:var(--accent-2); }

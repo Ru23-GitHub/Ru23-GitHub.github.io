@@ -206,6 +206,13 @@
       go: ['#chime', 'The Chime']
     },
     {
+      id: 'spare',
+      keys: [[6,'the second font'],[6,'the other font'],[6,'unused font'],[6,'what is the scroll cue'],[5,'nintendo otf'],[5,'spritendo'],[5,'the scroll arrow'],[5,'scroll cue'],[5,'dead code'],[4,'the arrow'],[4,'the chevron'],[3,'spare']],
+      src: 'repo',
+      a: 'There are two typefaces in his repository and the second one sets nothing. He fetched <code>fonts/nintendo.otf</code> at 21:29 on Thursday 23&nbsp;July&nbsp;2026 for a single word &mdash; <em>Scroll</em>, under his name, above the arrow &mdash; and deleted the word at 18:20 on the Sunday, sixty-eight hours and fifty-one minutes later. The file is still committed and still declared in his stylesheet; no rule on either page has applied it since. His comment explaining the styling is still there too, in the present tense, four lines above a rule with no <code>font-family</code> left in it.',
+      go: ['#spare', 'The Spare']
+    },
+    {
       id: 'rules',
       keys: [[6,'what is it allowed to change'],[6,'what can it change'],[6,'what is protected'],[5,'can it delete'],[5,'the rules'],[5,'what are the rules'],[4,'rules'],[4,'guardrails'],[4,'boundaries'],[4,'protected'],[4,'allowed'],[3,'delete'],[3,'limits'],[3,'permission']],
       src: 'repo',
@@ -310,7 +317,7 @@
     },
     {
       id: 'night',
-      keys: [[6,'when did he build'],[6,'how long did it take'],[6,'when did he make this'],[5,'the first commit'],[5,'his first commit'],[5,'placeholder'],[5,'placeholders'],[4,'july'],[4,'built it'],[4,'build his site'],[4,'how fast'],[3,'one evening'],[3,'thursday'],[3,'scroll cue'],[3,'nav bar'],[3,'add your bio here'],[2,'two hours']],
+      keys: [[6,'when did he build'],[6,'how long did it take'],[6,'when did he make this'],[5,'the first commit'],[5,'his first commit'],[5,'placeholder'],[5,'placeholders'],[4,'july'],[4,'built it'],[4,'build his site'],[4,'how fast'],[3,'one evening'],[3,'thursday'],[3,'nav bar'],[3,'add your bio here'],[2,'two hours']],
       src: 'repo',
       a: 'His whole site arrived in one commit at 20:28:36 on Thursday 23&nbsp;July&nbsp;2026 &mdash; 549 lines, his photograph included, and a square bracket reading <em>[Add your bio here]</em> where his paragraph is now. Six commits in the two hours that followed, one more the next Sunday, and that is the lot. He deleted its navigation bar three and a half minutes in, wrote himself into it an hour later, and the last thing he ever did to it was take the word <em>Scroll</em> off the arrow under his name.',
       go: ['#night', 'The Night']
