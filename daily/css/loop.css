@@ -267,6 +267,14 @@
   overflow-x:auto;
 }
 
+/* It is a focusable scroll container, so it needs a focus ring of its
+   own — otherwise tabbing into it moves the caret somewhere invisible. */
+.lp-table-wrap:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:var(--radius-sm);
+}
+
 .lp-table{
   border-collapse:collapse;
   font-family:var(--mono);

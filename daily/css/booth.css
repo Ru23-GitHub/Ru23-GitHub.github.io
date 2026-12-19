@@ -272,3 +272,184 @@
    and the question box were the only two, and css/fit.css and
    css/threshold.css had already guarded theirs. */
 .booth-rig[hidden]{ display:none; }
+
+/* ---------- the tape (2026-12-19) ----------
+   The join between his two letters: the first machine he named is the
+   only one of the six sold to play music, and none of the four songs
+   above can reach it. The cassette is drawn rather than photographed,
+   and it is an object of mine, not of his — the figcaption says so,
+   because a drawn object beside four real songs is the one thing in
+   this section a reader could mistake for a possession.
+
+   It carries its own fixed colours rather than the page's tokens, the
+   same way the shelf's six devices do: it is a physical object, cream
+   paper on dark plastic, and it should read the same in both themes.
+   Ink #23262e on card #e8e3d4 is 12.4:1; the side letter #a8313f on the
+   same card is 5.4:1. Both clear AA at these sizes, in either theme,
+   and neither is carrying meaning by colour alone. */
+
+.booth-tape{
+  margin:var(--space-m) 0 0;
+}
+
+.bt-tape{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  border-radius:10px;
+  padding:clamp(10px, 3.2%, 16px);
+  display:grid;
+  grid-template-rows:auto auto;
+  gap:clamp(8px, 2.6%, 13px);
+  background:linear-gradient(170deg, #343946 0%, #272b36 55%, #1f232c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 24px -14px rgba(0,0,0,.7);
+}
+
+/* The four corner screws and the shell's inner lip. Decorative. */
+.bt-shell{
+  position:absolute;
+  inset:5px;
+  border-radius:7px;
+  border:1px solid rgba(255,255,255,.07);
+  background:
+    radial-gradient(circle at 10px 10px, rgba(255,255,255,.17) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 10px) 10px, rgba(255,255,255,.17) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 10px calc(100% - 10px), rgba(255,255,255,.17) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), rgba(255,255,255,.17) 0 1.6px, transparent 2.2px);
+  pointer-events:none;
+}
+
+/* ---------- the paper label ---------- */
+
+.bt-card{
+  position:relative;
+  border-radius:3px;
+  padding:clamp(8px, 2.6%, 14px) clamp(10px, 3.4%, 18px);
+  background:linear-gradient(#efebdd, #e8e3d4);
+  color:#23262e;
+  box-shadow:0 1px 2px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(4px, 1.4%, 8px);
+  min-height:0;
+  overflow:hidden;
+}
+
+.bt-card-head{
+  margin:0;
+  display:flex;
+  align-items:baseline;
+  gap:.55em;
+  border-bottom:1px solid rgba(35,38,46,.28);
+  padding-bottom:.3em;
+}
+
+.bt-side{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:clamp(13px, 3.6vw, 17px);
+  line-height:1;
+  color:#a8313f;
+  letter-spacing:.04em;
+}
+
+.bt-for{
+  font-size:clamp(10px, 2.6vw, 12px);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:rgba(35,38,46,.72);
+}
+
+.bt-tracks{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:clamp(3px, 1.4%, 7px);
+  font-size:clamp(11px, 3.1vw, 15px);
+  line-height:1.4;
+  min-height:0;
+}
+
+.bt-tracks li{
+  display:flex;
+  align-items:baseline;
+  gap:.5em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.bt-tn{
+  font-family:var(--mono);
+  font-size:.82em;
+  color:rgba(35,38,46,.6);
+  flex:none;
+}
+
+/* The one he volunteered without being asked. Underlined as well as
+   coloured, so the emphasis is not carried by colour alone. */
+.bt-fav{
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:#a8313f;
+  text-underline-offset:.2em;
+}
+
+/* ---------- the window and the two reels ---------- */
+
+.bt-window{
+  position:relative;
+  border-radius:4px;
+  background:#15181f;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.8);
+  height:clamp(38px, 12vw, 52px);
+  overflow:hidden;
+}
+
+/* The brown spool between the hubs. */
+.bt-strip{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  left:27%;
+  right:27%;
+  height:34%;
+  border-radius:2px;
+  background:linear-gradient(#5a3f28, #3d2a1a);
+}
+
+/* The two hubs sit where a cassette's do — a little under a third in
+   from each end — rather than meeting in the middle. */
+.bt-reel{
+  position:absolute;
+  top:50%;
+  z-index:1;
+  width:clamp(26px, 8.5%, 38px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    conic-gradient(from 0deg, #d9d4c6 0 12%, #a7a192 12% 25%, #d9d4c6 25% 37%,
+                   #a7a192 37% 50%, #d9d4c6 50% 62%, #a7a192 62% 75%,
+                   #d9d4c6 75% 87%, #a7a192 87% 100%);
+  box-shadow:0 0 0 2px #15181f, inset 0 0 0 28% #1b1e26;
+  animation:bt-spin 9s linear infinite;
+}
+
+.bt-reel-l{ left:27%; transform:translate(-50%, -50%); }
+.bt-reel-r{ left:73%; transform:translate(-50%, -50%); animation-duration:11s; }
+
+/* The spin has to carry the hub's own centring translate with it, or the
+   first keyframe snaps both reels back to the window's top-left. */
+@keyframes bt-spin{ to{ transform:translate(-50%, -50%) rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce){
+  .bt-reel{ animation:none; }
+}
+
+.booth-tape figcaption{
+  margin-top:var(--space-s);
+  font-size:var(--fs-md);
+  color:var(--muted);
+  max-width:66ch;
+}
