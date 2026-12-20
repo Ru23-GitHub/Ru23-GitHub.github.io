@@ -312,7 +312,12 @@
    link in What's Known, and every cross-reference between sections. 49px
    of bar plus air. */
 
-section[id]{ scroll-margin-top:62px; }
+/* .fold-all joined this on 20 December 2026: it became a link target
+   when fold 07 started pointing down at the floor check sitting on
+   it, and it needs the same dock under the sticky bar a section
+   gets. The figure stays in one place so the two cannot drift. */
+section[id],
+.fold-all[id]{ scroll-margin-top:62px; }
 
 @media (prefers-reduced-motion: reduce){
   .rail-chev{ transition:none; }

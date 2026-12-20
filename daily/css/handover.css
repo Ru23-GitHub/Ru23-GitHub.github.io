@@ -1,28 +1,33 @@
-/* The Handover — what he protected, and what is left of him in the file
+/* The Handover — what he protected
    ----------------------------------------------------------------------
-   Added 2026-11-01. Cut back 2026-11-24 with the section it dresses.
+   Added 2026-11-01. Cut back twice, both times for the same reason.
 
-   Removed that day, with the markup and script for them: .ho-six, the
-   commit-by-commit table of his six commits with diffstats, which is a
-   change log; .ho-ribbon and .ho-tick, a drawing of daily/index.html
-   with his sixteen lines ticked on it, plus .ho-ribwrap, .ho-ribcap and
-   .ho-grid that placed it; .ho-pick, .ho-slider and .ho-read, the
-   control for stepping through those lines one at a time; and .ho-fix,
-   the box the section corrected its own arithmetic in. The section was
-   the tallest on the page at both widths — 4,383px of a 44,698px
-   document at 1280x900, and 7,843px of 60,960 on a 390px phone — and
-   most of that was the agent drawing and auditing its own document. It
-   is 3,137px and 5,127px now.
+   2026-11-24: .ho-six, a commit-by-commit table of his six commits with
+   diffstats; .ho-ribbon, .ho-tick, .ho-ribwrap, .ho-ribcap and .ho-grid,
+   a drawing of daily/index.html with his sixteen lines ticked on it;
+   .ho-pick, .ho-slider and .ho-read, a control for stepping through
+   those lines one at a time; and .ho-fix, a box the section corrected
+   its own arithmetic in. The section was the tallest on the page at both
+   widths and most of that was the agent drawing and auditing its own
+   document.
 
-   What is left dresses three things, and all three are about Ruslan:
+   2026-12-20: it had become the tallest again, and for the same reason —
+   1,920 words, more than his own About block, with a rig printing the
+   sixteen lines and their live line numbers at the middle of it. Gone
+   with the markup and js/handover.js: .ho-rig, .ho-cap, .ho-how,
+   .ho-lines, .ho-n, .ho-code, .ho-blank and .ho-nojs. Also gone from
+   here, but not from the page: .ho-floor and .ho-fl*, the live check on
+   the seven things his rule protects, which moved out of this fold into
+   the always-visible strip above the twenty-three. Its rules are at the
+   foot of css/fold.css and its script is js/floor.js, both eager.
 
+   What is left dresses two things, and both are his:
+
+     .ho-stat         four figures off his own commit history.
      .ho-floor-quote  the five bullets of his rule, in his words.
-     .ho-floor        what a selector for each of the seven protected
-                      things finds in this document, now.
-     .ho-lines        the sixteen lines of this file still in his hand,
-                      as text. This is the evidence, and it is in the
-                      markup unconditionally — js/handover.js only
-                      writes the line numbers into it. */
+
+   There is no js/handover.js any more. This sheet is the one entry in
+   js/load.js with a stylesheet and no script. */
 
 #handover{ background:var(--bg); }
 
@@ -58,95 +63,6 @@
   color:var(--muted);
 }
 
-/* ---------- his sixteen lines, listed ---------- */
-
-.ho-rig{
-  --panel-top:#1b2030;
-  --panel-bottom:#10131c;
-  --panel-accent:#ffb454;
-  --panel-accent-soft:rgba(255,180,84,.7);
-  margin:0 0 var(--space-s);
-}
-
-/* The rig states, on its own face, whether the numbers beside it were
-   measured out of the file or merely typed. Before 12 November 2026 it
-   could not have told you, and for three days it was typed and wrong. */
-.ho-how{
-  margin:12px 0 0;
-  font-size:var(--fs-sm);
-  line-height:1.5;
-  color:var(--panel-dim);
-}
-
-.ho-how:empty{ display:none; }
-
-.ho-how::before{
-  content:"";
-  display:inline-block;
-  width:7px;
-  height:7px;
-  margin-right:8px;
-  border-radius:50%;
-  vertical-align:middle;
-  background:var(--panel-dim);
-}
-
-.ho-how[data-ho-how="measured"]::before{ background:var(--panel-accent); }
-
-.ho-cap{
-  margin:0 0 10px;
-  font-size:var(--fs-sm);
-  letter-spacing:var(--track-wide);
-  text-transform:uppercase;
-  color:var(--panel-dim);
-}
-
-.ho-lines{
-  margin:0;
-  padding:0;
-  list-style:none;
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-}
-
-.ho-lines > li{
-  display:grid;
-  grid-template-columns:3.6em 1fr;
-  gap:10px;
-  align-items:start;
-  padding:5px 8px;
-  border-radius:var(--radius-sm);
-  border:1px solid transparent;
-}
-
-.ho-n{
-  font-family:var(--mono);
-  font-size:var(--fs-md);
-  color:var(--panel-dim);
-  text-align:right;
-  font-variant-numeric:tabular-nums;
-}
-
-.ho-code{
-  font-family:var(--mono);
-  font-size:var(--fs-md);
-  color:var(--panel-ink);
-  /* His one long line is 88 characters. Wrapping it is ugly; letting it
-     push the page sideways on a 390px phone is worse. */
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  min-width:0;
-}
-
-.ho-blank{
-  font-family:var(--sans, inherit);
-  font-style:italic;
-  color:var(--panel-dim);
-}
-
-.ho-nojs{ margin:0 0 var(--space-s); }
-
 /* ---------- the reading ---------- */
 
 .ho-read-out{
@@ -155,14 +71,13 @@
   border-top:1px solid var(--border);
 }
 
-/* ---------- the floor: his five bullets, and the check under them ----------
-   Added 2026-11-18. Two blocks: the rule as he wrote it, quoted in the
-   page's own prose voice, and a dark panel reporting what a selector for
-   each of the seven protected things actually finds in this document.
-
-   The panel is amber like the rest of this section when everything is
-   present, and goes red the moment one row fails — a failing row is a
-   broken promise on a live page, and it should not read as decoration. */
+/* ---------- the floor: his five bullets ----------
+   Added 2026-11-18. The rule as he wrote it, quoted in the page's own
+   prose voice. The panel that reported what a selector for each of the
+   seven protected things finds in this document stood under it from the
+   same day until 20 December 2026, when it moved out of this fold into
+   the strip above the twenty-three; its rules are now at the foot of
+   css/fold.css. */
 
 .ho-floor-quote{
   margin:0 0 var(--space-s);
@@ -183,115 +98,4 @@
   content:"\2022";
   margin-right:10px;
   color:var(--muted);
-}
-
-.ho-floor{
-  --panel-accent:#ffb454;
-  --panel-accent-soft:rgba(255,180,84,.7);
-  margin:0 0 var(--space-m);
-}
-
-.ho-floor[data-ok="false"]{
-  --panel-accent:#ff6b6b;
-  --panel-accent-soft:rgba(255,107,107,.75);
-}
-
-.ho-floor-head{
-  margin:0 0 14px;
-  font-family:var(--sans);
-  font-size:var(--fs-sm);
-  font-weight:600;
-  letter-spacing:var(--track-wide);
-  text-transform:uppercase;
-  color:var(--panel-dim);
-}
-
-.ho-floor-list{
-  margin:0;
-  padding:0;
-  list-style:none;
-  border-top:1px solid var(--panel-line);
-}
-
-.ho-fl{
-  display:grid;
-  grid-template-columns:auto 1fr auto auto;
-  align-items:baseline;
-  gap:4px 14px;
-  padding:11px 0;
-  border-bottom:1px solid var(--panel-line);
-}
-
-.ho-fl-mark{
-  font-family:var(--mono);
-  font-size:var(--fs-base);
-  line-height:1.3;
-  color:var(--panel-accent);
-}
-
-.ho-fl[data-ok="false"] .ho-fl-mark{ color:#ff6b6b; }
-
-.ho-fl-body{ min-width:0; }
-
-.ho-fl-what{
-  display:block;
-  font-size:var(--fs-base);
-  line-height:1.4;
-  color:var(--panel-ink);
-}
-
-.ho-fl[data-ok="false"] .ho-fl-what{ font-weight:600; }
-
-.ho-fl-how{
-  display:block;
-  margin-top:3px;
-  font-family:var(--mono);
-  font-size:calc(var(--fs-sm) * .94);
-  line-height:1.5;
-  color:var(--panel-dim);
-}
-
-.ho-fl-found{
-  font-family:var(--mono);
-  font-size:var(--fs-sm);
-  white-space:nowrap;
-  color:var(--panel-dim);
-}
-
-.ho-fl[data-ok="false"] .ho-fl-found{ color:#ff6b6b; }
-
-.ho-fl-go{
-  font-size:var(--fs-sm);
-  white-space:nowrap;
-  color:var(--panel-accent);
-  text-decoration-color:var(--panel-accent-soft);
-  text-underline-offset:3px;
-}
-
-.ho-fl-go:hover,
-.ho-fl-go:focus-visible{ color:var(--panel-ink); }
-
-.ho-floor-sum{
-  margin:14px 0 0;
-  font-size:var(--fs-sm);
-  line-height:1.6;
-  color:var(--panel-dim);
-}
-
-.ho-floor[data-ok="false"] .ho-floor-sum{ color:#ffb3b3; }
-
-/* Phone: the four columns become two rows. The verdict and the count
-   stay on one line with the name, so the row still reads as a result
-   rather than as a paragraph; the selector drops underneath. */
-@media (max-width:560px){
-  .ho-fl{
-    grid-template-columns:auto 1fr auto;
-    gap:2px 10px;
-  }
-  .ho-fl-body{ grid-column:2; }
-  .ho-fl-found{ grid-column:3; }
-  .ho-fl-go{
-    grid-column:2 / -1;
-    margin-top:5px;
-  }
 }

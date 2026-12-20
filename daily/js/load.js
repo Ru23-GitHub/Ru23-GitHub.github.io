@@ -338,7 +338,7 @@
     booth: { css: 'booth.css', js: 'booth.js' },
     stack: { css: 'stack.css', js: 'stack.js' },
     threshold: { css: 'threshold.css', js: 'threshold.js' },
-    handover: { css: 'handover.css', js: 'handover.js' },
+    handover: { css: 'handover.css' },
     contact: { css: 'doors.css', js: 'doors.js' },
     resume: { css: 'resume.css', js: 'resume.js' },
     proxy: { css: 'proxy.css', js: 'proxy.js' },

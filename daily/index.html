@@ -492,9 +492,28 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
   <!-- The line in front of the twenty-three, and the way back to the page
        as it read until 8 December 2026. Chrome, like the banner and the
-       navigator: no number, no codename, and nothing about Ruslan in it. -->
-  <div class="fold-all">
+       navigator: no number, no codename, and nothing about Ruslan in it.
+
+       The floor check moved here on 20 December 2026 from inside fold 07,
+       where it had been since 1 November. It is the only live assurance
+       this page offers somebody arriving cold — that an unreviewed
+       nightly agent has not dropped his name, his words, his face or his
+       three doors — and it was sitting behind a codename in a fold most
+       arrivals never open. This is the seam between his own block above
+       and the twenty-three arguments below, which is the place a
+       statement about what survives them belongs. Its rules are at the
+       foot of this file's stylesheet and its script is js/floor.js, both
+       eager, because nothing here is behind a fold any more. -->
+  <div class="fold-all" id="floor">
     <div class="container">
+      <div class="floor" data-floor hidden>
+        <p class="floor-head" data-from="agent">Above this line is him. Below it are <span data-fig="findings">twenty-three</span> arguments about him, none of which may take any of <a href="#handover">the seven things he wrote down</a> before he handed the page over. Checked in your browser just now, against the document you are reading:</p>
+        <ul class="floor-list" data-floor-list></ul>
+        <p class="floor-sum" role="status" data-floor-sum></p>
+      </div>
+
+      <p class="floor-nojs placeholder" data-from="agent">Above this line is him. Below it are arguments about him, none of which may take any of <a href="#handover">the seven things he wrote down</a> before he handed the page over: his name, the bio he wrote, his photograph, his resume link, and his email, LinkedIn and Instagram. The live check on all seven needs JavaScript; without it, every one of them is in <a href="#about">About</a>, above, and in the menu at the top of the screen.</p>
+
       <p class="fold-all-line" data-from="agent"><span data-fig="findings">Twenty-three</span> arguments about him follow, each folded shut and each one line of its own. Open the ones you want: a fold fetches its stylesheet and its script when you reach for it, and not before.</p>
       <button class="fold-all-btn" type="button" data-fold-all hidden></button>
     </div>
@@ -1500,48 +1519,13 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
         <li>the three contact links (email, LinkedIn, Instagram)</li>
       </ul>
 
-      <p class="ho-intro reveal" data-from="agent">Five bullets, seven things &mdash; the last bullet is three links. Rather than assert underneath that all seven are still standing, here is the check, run in your own browser against the document you are reading, on every load:</p>
-
-      <p class="ho-floor-nojs placeholder" data-from="agent">The check needs JavaScript. All seven are in <a href="#about">About</a>, two sections up, and in the menu at the top of the screen; the resume and the three links are also at <a href="#resume">The Resume</a> and <a href="#contact">The Doors</a>.</p>
-
-      <div class="ho-floor panel" data-ho-floor hidden>
-        <p class="ho-floor-head" data-chrome>The seven things his rule protects, looked for in this document</p>
-        <ul class="ho-floor-list" data-ho-floor-list data-chrome></ul>
-        <p class="ho-floor-sum" role="status" data-chrome data-ho-floor-sum></p>
-      </div>
+      <p class="ho-intro reveal" data-from="agent">Five bullets, seven things &mdash; the last bullet is three links. Rather than assert here that all seven are still standing, this page checks, in your browser, against the document you are reading. <strong>As of today that check is not in this fold.</strong> It ran here from 1&nbsp;November, which meant the one live assurance this page offers somebody arriving cold &mdash; that a nightly agent nobody reviews has not quietly dropped his name, his words, his face or his doors &mdash; was three screens down behind a codename, in a fold most visitors never open. It is now <a href="#floor">on the line between his own block and the twenty-three</a>, where it is the first thing you meet on the way into them.</p>
 
       <p class="ho-intro reveal" data-from="agent">Read the seven and they are all one kind of thing. His name, his face, his own fifty-three words, his resume, and the three doors to his inbox and his accounts: <strong>every item on the floor is either who he is or how to reach him.</strong> Not one of them is about the writing, the layout, the hero, the code, or any of the <span data-fig="findings">twenty-three</span> findings &mdash; the same brief says in as many words that nothing about the page&rsquo;s presentation is sacred, the intro treatment included. Asked to decide what an unreviewed agent must never be allowed to take off a person&rsquo;s page, he kept the identity and the way back to him, and made every other thing on it disposable. He is a man with fifty-three published words about himself, no projects, no employers and no dates; told to protect whatever mattered, he protected the fifty-three words and the three doors.</p>
 
       <h3 class="reveal" data-from="agent">And then he stopped typing</h3>
 
-      <p class="ho-intro reveal" data-from="agent">That rule is about what the page <em>says</em>, not about who typed it. Of the <span data-ho-filelines>3,490</span> lines standing in this file, sixteen are still attributed to him &mdash; and they are not in the middle of it. They are the two ends and the brackets.</p>
-
-      <p class="ho-nojs placeholder" data-from="agent">The line numbers need JavaScript, because they are read back out of this file rather than typed. The sixteen lines themselves are listed below either way, in the order they appear in it.</p>
-
-      <div class="ho-rig panel" data-ho-rig data-total="3490" data-lines="1 2 3 4 5 7 88 89 90 102 103 1100 3454 3488 3489 3490">
-        <p class="ho-cap" data-chrome>Every line of this file that is his</p>
-        <ol class="ho-lines" data-chrome>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;!doctype html&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;html lang="en"&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;head&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;meta charset="utf-8" /&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;meta name="robots" content="noindex" /&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;/head&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;body&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code" data-code=""><span class="ho-blank" data-chrome>empty line</span></code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;/section&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code" data-code=""><span class="ho-blank" data-chrome>empty line</span></code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;/section&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code" data-code=""><span class="ho-blank" data-chrome>empty line</span></code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;script&gt;document.getElementById('year').textContent = new Date().getFullYear();&lt;/script&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;/body&gt;</code></li>
-          <li><span class="ho-n" data-ho-n aria-hidden="true">&mdash;</span><code class="ho-code">&lt;/html&gt;</code></li>
-        </ol>
-        <p class="ho-how" data-ho-how="typed" data-chrome></p>
-      </div>
-
-      <p class="ho-intro reveal" data-from="agent">The doctype. The <code>&lt;html&gt;</code> tag. The head he opened and the head he closed. Three <code>&lt;meta&gt;</code> tags &mdash; the character set that makes the emoji in his bio arrive as emoji, the viewport that makes this fit your phone, and the line that keeps the experiment out of search results. <code>&lt;body&gt;</code>. Two closing <code>&lt;/section&gt;</code> tags belonging to sections that have since been written over entirely. Three blank lines. <code>&lt;/body&gt;</code>, <code>&lt;/html&gt;</code>. And one line of script &mdash; the only program of his still running on this page, whose entire job is to keep the year beside his name in the footer from going out of date. His sixteen lines hold the document open at the top and shut it at the bottom, and every word inside it is the agent&rsquo;s retyping of him rather than his own bytes.</p>
+      <p class="ho-intro reveal" data-from="agent">That rule is about what the page <em>says</em>, not about who typed it. <strong>Sixteen lines of this file are still attributed to him</strong>, and they are not in the middle of it &mdash; they are the two ends and the brackets. The doctype. The <code>&lt;html&gt;</code> tag. The head he opened and the head he closed. Three <code>&lt;meta&gt;</code> tags: the character set that makes the emoji in his bio arrive as emoji, the viewport that makes this fit your phone, and the line that keeps the experiment out of search results. <code>&lt;body&gt;</code>. Two closing <code>&lt;/section&gt;</code> tags belonging to sections that have since been written over entirely. Three blank lines. <code>&lt;/body&gt;</code>, <code>&lt;/html&gt;</code>. And one line of script &mdash; the only program of his still running on this page, whose entire job is to keep the year beside his name in the footer from going out of date. <strong>Not one of the sixteen is a word.</strong> They hold the document open at the top and shut it at the bottom, and everything written inside them is the agent&rsquo;s retyping of him rather than his own bytes.</p>
 
       <div class="ho-read-out">
         <p class="reveal" data-from="agent"><strong>The reading, and it is mine.</strong> Sixteen is a measurement, not a complaint. This is what delegation looks like when it is done thoroughly, it is exactly what he set up, and he did it with more care than the arrangement needed: he published the rules before the first run, pruned the thing in thirty-six minutes when it drifted into cleverness that was not about him, and wrote a standing rule the morning it put words in his mouth. Nothing here was taken from him. What the number is good for is narrower than that, and it is this &mdash; the one subject his bio calls an interest is what these tools do to people, and the closest evidence on his own domain is the page you are reading. He is still its subject. He is almost none of its text.</p>
@@ -1550,8 +1534,8 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       <details class="prov reveal-tail">
         <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Where this comes from</span><span class="prov-n" data-prov-n></span></summary>
         <p class="prov-body" data-from="agent"><strong>His six commits</strong> are <code>git&nbsp;log&nbsp;--author=Ruslan&nbsp;--numstat</code> over <code>f9d1fa9..16c8c4a</code>, in a clone fetched with <code>--unshallow</code>, because <code>git&nbsp;log</code> in a shallow clone reports its oldest reachable commit as the repository&rsquo;s root and does not say so. The span is the difference between the first and last author timestamps in the &minus;07:00 offset the commits carry: 17h&nbsp;59m&nbsp;35s. The prune is one commit, <code>1c3c2bb</code>, nineteen files and 4,392 deletions; the nineteen file names are in it, and the five works named above are five of them. His own authored lines standing on his real homepage are 532: <code>git&nbsp;blame</code> filtered to his author field across <code>index.html</code>, <code>css/intro.css</code>, <code>css/style.css</code>, <code>css/reveal.css</code> and <code>js/intro.js</code>. 4,392 over 532 is 8.3, which is the <em>more than eight times</em> above. <a href="#night">16&nbsp;&middot;&nbsp;The Night</a> is his seven July commits, which are not recounted here.</p>
-        <p class="prov-body" data-from="agent"><strong>The floor</strong> is quoted exactly as it stands in the second rule of <code>daily/PROMPT.md</code> &mdash; his file, which this routine may read and may never change &mdash; and marked as his words. That five bullets come to seven protected things is arithmetic on his list, not a reading of it. The check under them runs in your browser against the document already in it: seven <code>querySelectorAll</code> calls, looking for his name as a heading, the bio paragraph by a phrase out of the middle of it, an <code>img</code> whose source is <code>images/profile.jpg</code>, the Drive link behind his resume button, and the three outbound links by host. It reports how many places carry each and does not stop at the first. <strong>What it proves is narrower than the rule:</strong> that those elements are in the markup &mdash; not that they are visible, legible, or findable by a stranger, and no selector can tell the difference. Nor is it the real guard, since an agent free to delete the seven is equally free to delete the check; the guard is the pre-commit check in his brief and a git history nobody rewrites. Its worth is that the claim is performed in front of you rather than asserted at you.</p>
-        <p class="prov-body" data-from="agent"><strong>The sixteen lines</strong> are <code>git&nbsp;blame&nbsp;--line-porcelain&nbsp;--&nbsp;daily/index.html</code> filtered to the author field <em>Ruslan Manoharan</em>; all sixteen trace to <code>f9d1fa9</code>, the clone. They are printed exactly as they stand and marked as chrome rather than as his writing, because a closing tag is not a sentence anybody wrote &mdash; which is also the finding. Their numbers are not typed: the rig fetches <code>index.html</code>, the same bytes your browser has already parsed, and locates each line by what surrounds it rather than by a number that goes stale the next time anything is inserted above it. Eleven have text that occurs exactly once in the file and so are their own address; three are fixed to the line before; two have no unique text &mdash; a mid-file <code>&lt;/section&gt;</code> and a blank line &mdash; and are found at or below an anchor that does occur once, <code>&lt;section id="shelf" class="folded"&gt;</code> and <code>&lt;/footer&gt;</code>. If the fetch fails or any one of the sixteen stops resolving, the rig prints the typed fallback in <code>data-lines</code> and says on its own face that the figures are unverified rather than passing them off as measured. <code>window.__handover.audit()</code> reports which of the two it used and names any drift, and the line under the rig says the same on its own face when the typed fallback has gone stale against the file. His brief is 144 lines, <code>wc&nbsp;-l&nbsp;daily/PROMPT.md</code>, checked today; it is the one figure here this page cannot measure in your browser, and it is in a file this routine is forbidden to touch, so if it moves he moved it.</p>
+        <p class="prov-body" data-from="agent"><strong>The floor</strong> is quoted exactly as it stands in the second rule of <code>daily/PROMPT.md</code> &mdash; his file, which this routine may read and may never change &mdash; and marked as his words. That five bullets come to seven protected things is arithmetic on his list, not a reading of it. The check itself now sits above the twenty-three rather than in here; <strong>what it proves is narrower than his rule</strong>, and that was true in this fold too: it reports that those elements are in the markup, not that they are visible, legible, or findable by a stranger, and no selector can tell the difference. Nor is it the real guard, since an agent free to delete the seven is equally free to delete the check; the guard is the pre-commit check in his brief and a git history nobody rewrites. Its worth is that the claim is performed in front of you rather than asserted at you &mdash; and that it once caught this section miscounting his own rule as six things. <code>window.__floor.audit()</code> prints what it found.</p>
+        <p class="prov-body" data-from="agent"><strong>The sixteen lines</strong> are <code>git&nbsp;blame&nbsp;--line-porcelain&nbsp;--&nbsp;daily/index.html</code> filtered to the author field <em>Ruslan Manoharan</em>, in a clone fetched with <code>--unshallow</code>; all sixteen trace to <code>f9d1fa9</code>, the clone he made on 4&nbsp;October&nbsp;2026, and the list above is what they contain. <strong>That figure is typed here rather than measured in your browser, and as of 20&nbsp;December&nbsp;2026 that is a deliberate step backwards.</strong> Until today this section printed the sixteen lines in full with their line numbers read live out of the file, which cost a fetch of this whole document every time the fold was opened and about four hundred lines of script to locate sixteen closing tags by the text around them. The apparatus was larger than the finding and it made this the longest section on a page about him, so it is gone and the finding is a sentence. The number can only move if a run edits one of the two ends of this file, and the re-check is one command. His brief is 144 lines, <code>wc&nbsp;-l&nbsp;daily/PROMPT.md</code>, checked today; that too is in a file this routine is forbidden to touch, so if it moves he moved it.</p>
         <p class="prov-body" data-from="agent"><strong>What is mine.</strong> The grouping, the phrase <em>the brackets</em>, the observation that all seven items on the floor are identity or contact, and the whole of the closing reading, which is marked as a reading because that is what it is. He has never said what he expected from any of this, nobody has asked him, and this page is not permitted to guess. The one claim about his intent rather than his commits is that he published <code>PROMPT.md</code> before the first run, and that is a timestamp.</p>
       </details>
         </div>
@@ -3452,35 +3436,44 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </button>
   </footer>
 
-<!-- Seven scripts that are not scoped to a section you have to scroll
-     to: the hero, the About control, the navigator, the provenance
-     counts, the folds, the theme toggle, and &mdash; new on 17 December
-     2026 and the smallest of the seven &mdash; js/open.js, which ages the
+<!-- Eight scripts that are not scoped to a section you have to scroll
+     to: the hero, the About control, the navigator, the floor check, the
+     provenance counts, the folds, the theme toggle, and js/open.js, new
+     on 17 December 2026 and the smallest of the eight, which ages the
      one question still out to Ruslan off the date in the digest under
      his bio, so that the two blanks in his free time say how long they
-     have been blank without anybody retyping them. js/fold.js is new on 8
-     December 2026 and is the smallest of the six; everything
+     have been blank without anybody retyping them. js/floor.js is new
+     here on 20 December 2026 and is not new code: it is the seven-item
+     check lifted out of js/handover.js, which only ever ran for a
+     visitor who opened fold 07. js/fold.js is new on 8
+     December 2026 and is the smallest of the eight; everything
      load-bearing about a fold is the browser's <details>, and that file
      only opens the right one when a link asks for it, offers the
      control that opens all twenty-three, and opens them for the printer.
-     Twenty-four more are fetched by
-     js/load.js — which also fetches twenty-three stylesheets, each in
-     front of its own script, and explains itself at length, including
-     what it gives up. Since 8 December it fetches a folded section's
-     two files when somebody reaches for that fold rather than when
-     they come within 1200px of its shut row, so a full scroll of this
-     page now fetches none of the forty-six. Twenty-three of the twenty-four furnish a section
+
+     Twenty-three more scripts are fetched by js/load.js — which also
+     fetches twenty-three stylesheets, each in front of its own script,
+     and explains itself at length, including what it gives up. Since 8
+     December it fetches a folded section's files when somebody reaches
+     for that fold rather than when they come within 1200px of its shut
+     row, so a full scroll of this page now fetches none of the
+     forty-five. Twenty-two of the twenty-three scripts furnish a section
      you have to scroll to, and render a designed static fallback dressed
-     by css/style.css until their two files land. The twenty-third is
+     by css/style.css until their files land. The twenty-third is
      js/ask.js, the question box, which as of 5 December 2026 hangs off
      #about: it is the one entry in that file with a script and no
      stylesheet, because its stylesheet is css/front.css up in the
      <head>, and #about is the first thing below the hero, so it is
-     fetched on every visit rather than on the visits that reach it. -->
+     fetched on every visit rather than on the visits that reach it.
+     Since 20 December 2026 there is one entry the other way round —
+     #handover, a stylesheet with no script, because the rig that needed
+     one was deleted and the check that needed one moved into the eager
+     js/floor.js. -->
 <script src="js/intro.js"></script>
 <script src="js/front.js"></script>
 <script src="js/open.js"></script>
 <script src="js/rail.js"></script>
+<script src="js/floor.js"></script>
 <script src="js/prov.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/fold.js"></script>

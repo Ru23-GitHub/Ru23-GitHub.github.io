@@ -161,6 +161,122 @@ section.folded#contact{
   outline-offset:2px;
 }
 
+/* ---------- the floor: his seven, checked in the open ----------
+
+   Moved out of css/handover.css on 20 December 2026 along with the check
+   itself. It lives here, in a stylesheet that blocks the first paint,
+   because it now sits on the line between his own block and the
+   twenty-three arguments — a deferred sheet would leave it undressed on
+   the one screen most arrivals actually stop at.
+
+   Seven chips, because seven rows of prose on the boundary line would be
+   a wall of my own bookkeeping in the middle of his page, which is the
+   thing this build set out to take away. The chip is a link to the
+   nearest place the thing it names is kept. */
+
+/* Two tokens rather than four repeated colors: the pass green and the
+   fail red both need a dark-mode value, and the dark palette in
+   css/theme.css is written twice for the same reason. */
+:root{ --floor-ok:#1f9254; --floor-bad:#c3392b; }
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --floor-ok:#5fd38d; --floor-bad:#ff8a7a; }
+}
+
+:root[data-theme="dark"]{ --floor-ok:#5fd38d; --floor-bad:#ff8a7a; }
+
+.floor{
+  flex:1 1 100%;
+  margin:0 0 var(--space-s);
+  padding:0;
+}
+
+.floor-head{
+  margin:0 0 10px;
+  font-size:var(--fs-md);
+  color:var(--muted);
+  max-width:72ch;
+}
+
+.floor-head a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.floor-head a:hover,
+.floor-head a:focus-visible{ color:var(--accent); }
+
+.floor-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.floor-item{ margin:0; padding:0; min-width:0; }
+
+.floor-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px 5px 8px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-pill);
+  background:var(--bg-alt);
+  color:var(--text);
+  text-decoration:none;
+  font-size:var(--fs-md);
+  line-height:1.2;
+  white-space:nowrap;
+}
+
+.floor-chip:hover{ border-color:var(--accent); color:var(--accent); }
+
+.floor-chip:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.floor-mark{
+  font-size:11px;
+  line-height:1;
+  color:var(--floor-ok);
+}
+
+.floor-n{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  color:var(--muted);
+  padding-left:2px;
+}
+
+/* A failure has to be impossible to read as a pass without relying on
+   the tick's color alone: the chip's border, its weight and its mark all
+   change together. */
+.floor-item[data-ok="false"] .floor-chip{
+  border-color:var(--floor-bad);
+  color:var(--floor-bad);
+  font-weight:600;
+}
+
+.floor-item[data-ok="false"] .floor-mark,
+.floor-item[data-ok="false"] .floor-n{ color:var(--floor-bad); }
+
+.floor-sum{
+  margin:10px 0 0;
+  font-size:var(--fs-md);
+  color:var(--muted);
+  max-width:72ch;
+}
+
+.floor[data-ok="false"] .floor-sum{ color:var(--floor-bad); font-weight:600; }
+
+.floor-nojs{
+  flex:1 1 100%;
+  margin:0 0 var(--space-s);
+  font-size:var(--fs-md);
+  color:var(--muted);
+  max-width:72ch;
+}
+
 /* Printing. A shut <details> prints shut, and a page whose twenty-two
    arguments are all shut prints as a table of contents. js/fold.js opens
    them on beforeprint and puts them back afterwards; this is the floor
