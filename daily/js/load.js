@@ -1,4 +1,4 @@
-/* The loader — twenty-three sections' stylesheets and twenty-four
+/* The loader — twenty-four sections' stylesheets and twenty-four
    sections' scripts, fetched when you get near them
    ----------------------------------------------------------------------
    Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
@@ -354,7 +354,8 @@
     screens: { css: 'screens.css', js: 'screens.js' },
     seam: { css: 'seam.css', js: 'seam.js' },
     loop: { css: 'loop.css', js: 'loop.js' },
-    spare: { css: 'spare.css', js: 'spare.js' }
+    spare: { css: 'spare.css', js: 'spare.js' },
+    build: { css: 'build.css', js: 'build.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so

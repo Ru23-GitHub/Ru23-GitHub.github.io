@@ -98,7 +98,8 @@
     screens: 'retro',
     seam: '__whole',
     loop: 'ai',
-    spare: '__other'
+    spare: '__other',
+    build: '__other'
   };
 
   /* The page's own table of contents, which is the navigator at the top:

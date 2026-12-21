@@ -206,6 +206,13 @@
       go: ['#chime', 'The Chime']
     },
     {
+      id: 'build',
+      keys: [[8,'is his site any good'],[8,'how well is it built'],[8,'is his code good'],[7,'code quality'],[7,'is he a good engineer'],[6,'how big is his site'],[6,'page weight'],[6,'no framework'],[5,'dependencies'],[5,'dependency'],[5,'frameworks'],[5,'vanilla'],[5,'build step'],[4,'noopener'],[4,'reduced motion'],[4,'kilobytes'],[3,'craft']],
+      src: 'repo',
+      a: 'The one project of his on this domain is the homepage itself, and read as work it is small and careful: eight files, 312,407 bytes, hand-written HTML, CSS and JavaScript with no framework, no build step and no dependency or configuration file anywhere in the repository. Measured in your browser against the files at the root of this domain: all three of his stylesheets honour <code>prefers-reduced-motion</code>, all four links off his page carry <code>rel="noopener"</code>, and his page makes no request to anybody else&rsquo;s server. The one place it is not careful is the photograph of him, which is 73.7% of the whole site. Three of his six stated skills have no code here at all &mdash; which is a fact about a one-page portfolio, not about him.',
+      go: ['#build', 'The Build']
+    },
+    {
       id: 'spare',
       keys: [[6,'the second font'],[6,'the other font'],[6,'unused font'],[6,'what is the scroll cue'],[5,'nintendo otf'],[5,'spritendo'],[5,'the scroll arrow'],[5,'scroll cue'],[5,'dead code'],[4,'the arrow'],[4,'the chevron'],[3,'spare']],
       src: 'repo',
@@ -298,8 +305,8 @@
       id: 'projects',
       keys: [[6,'what has he built'],[5,'his projects'],[5,'his work'],[4,'projects'],[4,'project'],[4,'github'],[4,'repos'],[3,'repo'],[3,'portfolio pieces'],[5,'case study']],
       src: 'none',
-      a: 'His portfolio lists none &mdash; no write-ups, no clients, no links out to work. The one piece of his code this page can actually see is the site itself: seven commits in July 2026, and one line of script still running in the footer whose entire job is keeping the year beside his name current.',
-      go: ['#handover', 'The Handover']
+      a: 'His portfolio names none &mdash; no write-ups, no clients, no links out to work, and the one document that might is behind a button this page cannot open. <strong>One piece of his work is readable here to the byte:</strong> the homepage itself, eight files and seven commits in July 2026, hand-written with no framework, no build step and no dependency. 24&nbsp;&middot;&nbsp;The Build reads it as work rather than as a text about him &mdash; what it evidences of his six stated skills, where the care is, and the one place it is not careful.',
+      go: ['#build', 'The Build']
     },
     {
       id: 'personal',

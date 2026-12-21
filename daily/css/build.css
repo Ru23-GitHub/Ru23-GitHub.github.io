@@ -1,0 +1,248 @@
+/* The Build — section 24
+   ----------------------------------------------------------------------
+   Added 2026-12-21. Every rule here is scoped to #build.
+
+   The shape the section wants: a ledger. Six rows, one per skill he
+   lists, each carrying his own string, a verdict, and one sentence of
+   why. So the six are a definition list in a panel, with the verdict as
+   a chip that colours itself off data-ev — shown / part / none — and the
+   sixth row set apart, because it is the only one whose evidence is not
+   code.
+
+   Under it, four counters: the measured readings taken off his own files
+   in the browser. They are a plain grid of figure-over-label, because
+   the whole point of them is that they are numbers and not adjectives.
+
+   On a phone the ledger rows stack their verdict above their sentence
+   rather than beside it, and the counters go two-up rather than four. */
+
+#build .bd-intro{ max-width:74ch; }
+
+#build .bd-guard{
+  max-width:74ch;
+  border-left:3px solid var(--accent-2);
+  padding-left:var(--space-s);
+}
+
+/* ---------- the ledger ---------- */
+
+#build .bd-rig{
+  --panel-accent:#ffc46b;
+  --panel-accent-soft:rgba(255,196,107,.7);
+  margin-top:var(--space-m);
+}
+
+#build .bd-head{
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  margin:0 0 var(--space-s);
+}
+
+#build .bd-ledger{
+  margin:0;
+  display:grid;
+  gap:0;
+}
+
+#build .bd-item{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:6px;
+  padding:var(--space-s) 0;
+  border-top:1px solid var(--panel-line);
+}
+#build .bd-item:first-child{ border-top:0; }
+
+#build .bd-skill{
+  margin:0;
+  font-weight:600;
+  color:var(--panel-ink);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:10px;
+}
+
+#build .bd-skill-n{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  color:var(--panel-dim);
+}
+
+#build .bd-why{
+  margin:0;
+  color:var(--panel-dim);
+  font-size:var(--fs-base);
+  line-height:1.6;
+}
+#build .bd-why strong{ color:var(--panel-ink); }
+#build .bd-why a{ color:var(--panel-accent); }
+
+#build .bd-verdict{
+  justify-self:start;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  padding:3px 10px;
+  border-radius:var(--radius-pill);
+  border:1px solid currentColor;
+  white-space:nowrap;
+}
+
+#build .bd-item[data-ev="shown"] .bd-verdict{ color:#7ee0b0; }
+#build .bd-item[data-ev="part"]  .bd-verdict{ color:#ffc46b; }
+#build .bd-item[data-ev="none"]  .bd-verdict{ color:var(--panel-dim); }
+#build .bd-item[data-ev="other"] .bd-verdict{ color:#9db8ff; }
+
+/* The sixth row is the one whose evidence is not code at all, and the
+   argument of the section turns on it, so it is lit rather than listed. */
+#build .bd-item[data-ev="other"]{
+  border-top:1px solid var(--panel-accent-soft);
+  background:
+    linear-gradient(180deg, rgba(157,184,255,.07), rgba(157,184,255,0));
+  padding-left:var(--space-s);
+  padding-right:var(--space-s);
+  margin-left:calc(var(--space-s) * -1);
+  margin-right:calc(var(--space-s) * -1);
+  border-radius:var(--radius-sm);
+}
+
+@media (min-width: 720px){
+  #build .bd-item{
+    grid-template-columns:minmax(0,1fr) 9.5rem;
+    column-gap:var(--space-m);
+    align-items:start;
+  }
+  #build .bd-skill{ grid-column:1; }
+  #build .bd-why{ grid-column:1; }
+  #build .bd-verdict{
+    grid-column:2;
+    grid-row:1 / span 2;
+    justify-self:end;
+  }
+}
+
+/* ---------- the measured counters ---------- */
+
+#build .bd-counts{
+  margin:var(--space-m) 0 0;
+  padding-top:var(--space-m);
+  border-top:1px solid var(--panel-line);
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:var(--space-s) var(--space-m);
+}
+
+@media (min-width: 720px){
+  #build .bd-counts{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
+
+#build .bd-count{ margin:0; min-width:0; }
+
+#build .bd-fig{
+  display:block;
+  font-family:var(--mono);
+  font-size:clamp(20px, 5vw, 28px);
+  line-height:1.1;
+  color:var(--panel-accent);
+  overflow-wrap:anywhere;
+}
+
+#build .bd-count dd{
+  margin:6px 0 0;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+  line-height:1.5;
+}
+
+#build .bd-say{
+  margin:var(--space-s) 0 0;
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+}
+
+/* ---------- the one place it is not careful ---------- */
+
+#build .bd-weight{
+  margin:var(--space-m) 0 0;
+  padding-top:var(--space-m);
+  border-top:1px solid var(--panel-line);
+}
+
+#build .bd-bar{
+  display:flex;
+  height:22px;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  border:1px solid var(--panel-line);
+  margin-top:10px;
+}
+
+#build .bd-seg{
+  display:block;
+  min-width:2px;
+}
+#build .bd-seg[data-seg="photo"]{ background:var(--panel-accent); }
+#build .bd-seg[data-seg="fonts"]{ background:rgba(157,184,255,.55); }
+#build .bd-seg[data-seg="hand"]{ background:#7ee0b0; }
+
+#build .bd-key{
+  list-style:none;
+  margin:10px 0 0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px var(--space-s);
+  font-size:var(--fs-md);
+  color:var(--panel-dim);
+}
+
+#build .bd-key li{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+#build .bd-key i{
+  width:10px; height:10px;
+  border-radius:3px;
+  display:block;
+  flex:0 0 auto;
+}
+#build .bd-key li[data-seg="photo"] i{ background:var(--panel-accent); }
+#build .bd-key li[data-seg="fonts"] i{ background:rgba(157,184,255,.55); }
+#build .bd-key li[data-seg="hand"] i{ background:#7ee0b0; }
+
+#build .bd-close{ max-width:74ch; }
+
+/* ---------- his own comment, quoted ---------- */
+
+#build .bd-quote{
+  margin:var(--space-m) 0 0;
+  max-width:74ch;
+}
+
+#build .bd-quote blockquote{
+  margin:0;
+  padding:var(--space-s) var(--space-m);
+  border-left:3px solid var(--accent);
+  background:var(--bg-alt);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+#build .bd-quote blockquote p{
+  margin:0;
+  font-family:var(--mono);
+  font-size:var(--fs-base);
+  line-height:1.7;
+}
+
+#build .bd-quote figcaption{
+  margin-top:var(--space-s);
+  font-size:var(--fs-md);
+  color:var(--muted);
+  line-height:1.6;
+}
