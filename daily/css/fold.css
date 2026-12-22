@@ -285,3 +285,134 @@ section.folded#contact{
   .fold-all-btn{ display:none; }
   .fold-mark{ display:none; }
 }
+
+/* ---------- the evidence key ----------
+
+   New on 22 December 2026. It sits on the same strip as the floor check,
+   under it, and does the other half of that job: the floor says what
+   this page may never take from him, the key says how to read everything
+   it does say.
+
+   It exists because twenty-six sourcing notes were each restating the
+   same stance — two sources, everything else is the agent's, a reading
+   is called a reading, nothing leaves your browser — before getting to
+   the part that was actually about their own section. That is four
+   thousand words of the same paragraph, folded shut, in places most
+   visitors never open. It is written once here, in the open, and every
+   one of those notes now carries only what is particular to it.
+
+   No script. The three rows are static, and the one live figure in the
+   prose is published by js/load.js like every other. */
+
+.ev{
+  flex:1 1 100%;
+  margin:var(--space-m) 0 var(--space-m);
+  padding:var(--space-m) 0 0;
+  border-top:1px solid var(--border);
+}
+
+.ev-head{
+  margin:0 0 var(--space-s);
+  font-size:var(--fs-md);
+  color:var(--text);
+  max-width:72ch;
+}
+
+.ev-list{
+  list-style:none;
+  margin:0 0 var(--space-s);
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+
+/* Three columns where there is room for them; one on a phone. The rows
+   are short enough that side by side they read as a key rather than as
+   three more paragraphs. */
+@media (min-width:720px){
+  .ev-list{ grid-template-columns:repeat(3,1fr); gap:var(--space-s); }
+}
+
+.ev-item{
+  margin:0;
+  padding:0 0 0 12px;
+  /* The rail is the whole of the colour-coding: a solid edge for a
+     source outside the agent, a dashed one for the agent itself. */
+  border-left:2px solid var(--accent);
+  min-width:0;
+}
+
+.ev-item[data-ev="agent"]{
+  border-left-style:dashed;
+  border-left-color:var(--border);
+}
+
+.ev-k{
+  display:block;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--text);
+  margin:0 0 4px;
+}
+
+.ev-item[data-ev="agent"] .ev-k{ color:var(--muted); }
+
+.ev-v{
+  display:block;
+  font-size:var(--fs-md);
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.ev-v a,
+.ev-rules a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.ev-v a:hover, .ev-v a:focus-visible,
+.ev-rules a:hover, .ev-rules a:focus-visible{ color:var(--accent); }
+
+.ev-rules{
+  margin:0;
+  font-size:var(--fs-md);
+  line-height:1.65;
+  color:var(--muted);
+  max-width:74ch;
+}
+
+/* The console list, folded because it is for the handful of readers who
+   want to run the checks rather than read that they exist. Borrows the
+   .prov summary treatment wholesale so the page has one kind of
+   disclosure fold and not two. */
+.ev-checks{
+  margin:var(--space-s) 0 0;
+  max-width:74ch;
+}
+
+.ev-checks > summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 2px;
+  cursor:pointer;
+  color:var(--muted);
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.ev-checks > summary::-webkit-details-marker{ display:none; }
+.ev-checks > summary:hover{ color:var(--text); }
+
+.ev-checks > summary:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:var(--radius-sm);
+}
+
+.ev-checks[open] > summary .prov-mark{ transform:rotate(45deg); }
+
+/* css/prov.css carries .prov-body, and it blocks the first paint too, so
+   the paragraph inside is dressed without repeating its rules here. The
+   run of console names is long and has no spaces inside each name. */
+.ev-checks .prov-body code{ overflow-wrap:anywhere; }

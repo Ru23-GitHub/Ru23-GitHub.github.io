@@ -496,6 +496,16 @@
      carried that before. */
   publish('findings', document.querySelectorAll('.rail-list a[data-no]').length);
 
+  /* Added 22 December 2026, for the evidence key above the twenty-four.
+     That key states how many quotations of him are marked in this
+     document. 17 · The Edit is what checks each one against his bio and
+     his two replies, but it is deferred and only runs for a visitor who
+     opens fold 17 — so the count is taken here, eagerly, off the same
+     attribute, rather than typed into prose above and left to rot when a
+     section is added or cut. It counts how many quotations are marked.
+     Whether they match is 17's business, and its own verdict says so. */
+  publish('quotations', document.querySelectorAll('[data-verbatim]').length);
+
   /* Published before the early return below, so it answers on every
      path this file can take. */
   window.__load = {
