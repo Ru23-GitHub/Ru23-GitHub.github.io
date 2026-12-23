@@ -214,6 +214,17 @@
 
 .ed-line[data-ok="no"] .ed-mark{ color:var(--accent); }
 
+/* The second table, added 2026-12-23: the same rows, grading signatures
+   rather than wording. Its head needs air above it because it follows a
+   table rather than a paragraph. The canonical rows are his own list in
+   About, which is what everything else is checked against rather than a
+   result, so they are dimmed and carry a dot instead of a tick. */
+
+.ed-check-head-2{ margin-top:2.3rem; }
+
+.ed-line[data-ok="src"]{ color:var(--muted); }
+.ed-line[data-ok="src"] .ed-what{ font-size:.84rem; }
+
 .ed-what{
   font-size:.88rem;
   line-height:1.55;

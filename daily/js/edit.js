@@ -34,7 +34,23 @@
    text in place. When it is not in the view he wrote, the bio checks are
    reported as "not checked" rather than guessed at or silently skipped.
 
-   window.__edit.audit() prints the whole table. */
+   The second check, added 2026-12-23
+   ----------------------------------
+   The check above only ever looked at passages in quote marks. His six
+   skills are not quoted anywhere — they are reproduced as a list, in
+   three places — and nothing was looking at those at all. They were
+   found on 23 December 2026 signed data-from="agent" throughout 05 /
+   The Stack, which is the one section built entirely on them.
+
+   So the second table checks the signature rather than the wording. The
+   canonical six are read out of the <ul class="skills-list"> in #about —
+   the same rule again: no second copy kept here. Every element on the
+   page whose whole text is one of the six is then found, and reported by
+   what data-from the page has put over it. His words signed as mine is a
+   failure; his words signed as his is a pass; the canonical list itself
+   is reported as the source and not graded.
+
+   window.__edit.audit() prints both tables. */
 
 (function () {
   'use strict';
@@ -136,9 +152,139 @@
   var nDiff = rows.filter(function (r) { return r.state === 'differs' || r.state === 'unknown'; }).length;
   var nSkip = rows.filter(function (r) { return r.state === 'skipped'; }).length;
 
+  /* ---- second check: how his six skills are signed -------------------
+     Not a wording check. His six skill strings are reproduced in four
+     places on this page and named inside my own sentences in several
+     more, and the two are different things: a reproduction of his list
+     should be signed as his, a mention of one of his skills in the
+     middle of a sentence of mine should not, because the sentence is
+     mine. Telling them apart is the whole difficulty, and the test for
+     it is exact rather than a threshold: a match counts as a
+     reproduction when it is not inside a block of running text at all,
+     or when it is the whole of the block it is in once anything marked
+     aria-hidden is set aside. Running text here means p, li, figcaption
+     and the headings — the elements prose is written in. So the <li> in
+     About qualifies, and 05's five layer names, and its sixth item,
+     which is a bare label in a <div> with no paragraph over it, and
+     21's two highlighted lines, and 24's six rows, where the only other
+     thing in the block is a decorative row number. An <em> sitting
+     inside a 581-character paragraph of mine does not. */
+
+  var CANON = [].slice.call(document.querySelectorAll('#about .skills-list li'))
+                 .map(textOf)
+                 .filter(Boolean);
+
+  var BLOCKS = 'p,li,td,th,h1,h2,h3,h4,h5,h6,figcaption,dd,dt,blockquote';
+
+  /* The signature is the nearest data-from at or above the element. */
+  function signatureOf(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentNode) {
+      if (n.hasAttribute('data-from')) return n.getAttribute('data-from');
+    }
+    return '';
+  }
+
+  /* A block's text with its decorative parts set aside. */
+  function blockText(blk) {
+    var copy = blk.cloneNode(true);
+    var dec = copy.querySelectorAll('[aria-hidden="true"]');
+    for (var i = 0; i < dec.length; i++) {
+      if (dec[i].parentNode) dec[i].parentNode.removeChild(dec[i]);
+    }
+    return norm(copy.textContent);
+  }
+
+  /* No element that contains another saying the same thing: in 24 the
+     <p> carries his span and a row number, so the span is the match. */
+  function isInnermost(el) {
+    var t = textOf(el);
+    var kids = el.getElementsByTagName('*');
+    for (var i = 0; i < kids.length; i++) {
+      if (textOf(kids[i]) === t) return false;
+    }
+    return true;
+  }
+
+  /* Which numbered section it sits in, for the label. */
+  function placeOf(el) {
+    var host = el.closest ? el.closest('section[id]') : null;
+    if (!host) return 'somewhere on this page';
+    var no = host.querySelector('.fold-no');
+    var nm = host.querySelector('.fold-name');
+    if (no && nm) return no.textContent.trim() + ' \u00b7 ' + nm.textContent.trim();
+    return host.id === 'about' ? 'About' : host.id;
+  }
+
+  function scanSignatures() {
+    var sigRows = [];
+
+    if (CANON.length !== 6) {
+      sigRows.push({
+        state: 'skipped',
+        where: 'his skills list',
+        src: 'his site, in About',
+        detail: CANON.length
+          ? 'his list reads ' + CANON.length + ' items here, not six, so nothing is compared against it'
+          : 'his skills list is not on the page'
+      });
+    } else {
+      [].slice.call(document.querySelectorAll('li, p, span, div, td, th, h2, h3, h4, strong, b, em, mark'))
+        .filter(function (el) { return CANON.indexOf(textOf(el)) !== -1 && isInnermost(el); })
+        .forEach(function (el) {
+          var human = el.textContent.trim();
+          /* Not inside a block of running text at all (a bare label), or
+             the whole of the block it is in once decoration is set aside. */
+          var blk = el.closest ? el.closest(BLOCKS) : null;
+          var reproduced = !blk || blockText(blk) === textOf(el);
+
+          if (!reproduced) {
+            sigRows.push({
+              state: 'prose',
+              where: placeOf(el) + ' \u2014 \u201c' + human + '\u201d',
+              src: 'inside my sentence',
+              detail: 'one of his skills named in a sentence of mine \u2014 not a copy of his list, and not graded'
+            });
+            return;
+          }
+
+          if (el.closest && el.closest('#about .skills-list')) {
+            sigRows.push({
+              state: 'source',
+              where: 'About \u2014 his own list',
+              src: 'his site, in About',
+              detail: '\u201c' + human + '\u201d \u2014 the copy the others are checked against'
+            });
+            return;
+          }
+
+          var sg = signatureOf(el);
+          sigRows.push({
+            state: sg === 'site' ? 'match' : 'differs',
+            where: placeOf(el) + ' \u2014 \u201c' + human + '\u201d',
+            src: sg === 'site' ? 'signed his'
+               : sg === 'agent' ? 'signed mine'
+               : sg ? 'signed ' + sg
+               : 'not signed at all',
+            detail: sg === 'site'
+              ? 'reproduced from his list, and marked as his'
+              : 'reproduced from his list, and the page does not say so'
+          });
+        });
+    }
+
+    return sigRows;
+  }
+
+  var sigRows = scanSignatures();
+
+  var nSigBad = sigRows.filter(function (r) { return r.state === 'differs'; }).length;
+  var nSigOk = sigRows.filter(function (r) { return r.state === 'match'; }).length;
+  var nSigSrc = sigRows.filter(function (r) { return r.state === 'source'; }).length;
+  var nSigProse = sigRows.filter(function (r) { return r.state === 'prose'; }).length;
+
   /* ---- render --------------------------------------------------------- */
 
-  var MARK = { match: '✓', differs: '✕', unknown: '✕', skipped: '–' };
+  var MARK = { match: '✓', differs: '✕', unknown: '✕', skipped: '–', source: '·', prose: '·' };
 
   var list = sec.querySelector('[data-ed-table]');
   var verdict = sec.querySelector('[data-ed-verdict]');
@@ -147,10 +293,15 @@
 
   if (!list || !verdict || !rig) return;
 
-  rows.forEach(function (r) {
+  function draw(into, r) {
     var li = document.createElement('li');
     li.className = 'ed-line';
-    li.setAttribute('data-ok', r.state === 'match' ? 'yes' : (r.state === 'skipped' ? 'skip' : 'no'));
+    li.setAttribute('data-ok',
+      r.state === 'match' ? 'yes'
+      : r.state === 'skipped' ? 'skip'
+      : r.state === 'source' ? 'src'
+      : r.state === 'prose' ? 'src'
+      : 'no');
 
     var m = document.createElement('span');
     m.className = 'ed-mark';
@@ -168,8 +319,10 @@
     li.appendChild(m);
     li.appendChild(w);
     li.appendChild(s);
-    list.appendChild(li);
-  });
+    into.appendChild(li);
+  }
+
+  rows.forEach(function (r) { draw(list, r); });
 
   var line;
   if (!rows.length) {
@@ -183,19 +336,57 @@
   verdict.textContent = line;
   verdict.setAttribute('data-ok', nDiff ? 'no' : 'yes');
 
+  /* ---- the signature table ------------------------------------------- */
+
+  var sigList = sec.querySelector('[data-ed-sig-table]');
+  var sigVerdict = sec.querySelector('[data-ed-sig-verdict]');
+  var sigLine;
+
+  if (!sigRows.length) {
+    sigLine = 'his skills list is not reproduced anywhere outside About';
+  } else if (nSigBad) {
+    sigLine = nSigBad + ' of his own words on this page ' +
+              (nSigBad === 1 ? 'is' : 'are') + ' not marked as his';
+  } else {
+    sigLine = 'all ' + nSigOk + ' reproductions of his six are marked as his';
+    if (nSigProse) {
+      sigLine += ', ' + nSigProse + ' named in my prose and not graded';
+    }
+  }
+
+  if (sigList && sigVerdict) {
+    sigRows.forEach(function (r) { draw(sigList, r); });
+    sigVerdict.textContent = sigLine;
+    sigVerdict.setAttribute('data-ok', nSigBad ? 'no' : 'yes');
+  }
+
   rig.hidden = false;
   if (nojs) nojs.hidden = true;
 
   window.__edit = {
     rows: rows,
+    signatures: sigRows,
     sources: SOURCE,
+    canon: CANON,
+    rescan: scanSignatures,
     audit: function () {
       /* eslint-disable no-console */
-      console.log('The Edit — ' + line);
-      rows.forEach(function (r) {
-        console.log('  ' + (MARK[r.state] || '?') + ' ' + r.where + ' [' + r.src + '] ' + r.detail);
-      });
-      return rows;
+      function table(head, set) {
+        console.log(head);
+        set.forEach(function (r) {
+          console.log('  ' + (MARK[r.state] || '?') + ' ' + r.where + ' [' + r.src + '] ' + r.detail);
+        });
+      }
+      /* The signatures are scanned again here rather than reported from
+         the table, because a fold opened since this section loaded has
+         put more of the page into the document. */
+      var fresh = scanSignatures();
+      var bad = fresh.filter(function (r) { return r.state === 'differs'; }).length;
+      table('The Edit, wording — ' + line, rows);
+      table('The Edit, signatures — scanned just now, ' +
+            (bad ? bad + ' of his own words not marked as his' : 'none of his own words unmarked') +
+            ' across ' + fresh.length + ' places', fresh);
+      return { wording: rows, signatures: fresh };
     }
   };
 })();
