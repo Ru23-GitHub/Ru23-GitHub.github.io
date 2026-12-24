@@ -295,7 +295,18 @@
   show(0);
 
   /* Last, so the rig is never shown half-built, and the prose list is
-     folded only once there is something to fold it behind. */
+     folded only once there is something to fold it behind.
+
+     The no-JavaScript paragraph is taken down here. It was not, from
+     2026-11-23 until 2026-12-24: this was the one section of twenty-four
+     whose script never hid its own placeholder, so for a month every
+     visitor with JavaScript on was told "the scrubber needs JavaScript"
+     directly above a working scrubber. js/load.js now settles that pair
+     centrally once a section's script has run, so the twenty-fifth
+     section cannot repeat it; this line is here anyway, because the
+     other twenty-three have it and the rule is theirs first. */
+  var nojs = section.querySelector('.ng-nojs');
+  if (nojs) nojs.hidden = true;
   rig.hidden = false;
   if (fold) fold.hidden = false;
   if (fold && fold.appendChild) {

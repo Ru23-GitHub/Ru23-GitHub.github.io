@@ -375,11 +375,70 @@
 
   var done = {};
 
-  function addScript(file) {
+  function addScript(file, then) {
     var s = document.createElement('script');
     s.src = jsBase + file;
     s.async = true;
+    if (then) s.addEventListener('load', then);
     document.body.appendChild(s);
+  }
+
+  /* ---- the placeholder rule ------------------------------------------
+     Added 2026-12-24, after fold 16 spent a month telling every visitor
+     with JavaScript on that its scrubber needed JavaScript.
+
+     Every section here is built the same way: a paragraph of class
+     "placeholder" saying what the rig would have done, and the rig
+     itself, authored with the hidden attribute and unhidden by the
+     section's own script once it has something to show. Twenty-three of
+     the twenty-four scripts took the placeholder down themselves. One
+     did not, and nothing was watching, because the convention lived in
+     twenty-three separate copies of one line rather than anywhere a
+     check could reach.
+
+     So it lives here now, once. When a section's script has run, if its
+     rig is showing then its placeholder is not. The inverse is left
+     alone on purpose: several rigs refuse to draw rather than publish a
+     figure they cannot stand behind, and in that case the placeholder is
+     exactly what should still be on the screen.
+
+     A rig is found by the two ways this page spells one — an attribute
+     data-<prefix>-rig, or a class ending -rig. Twenty of the twenty-four
+     use one or the other. The four that hang their controls off some
+     other hook are not covered, and __load.placeholders() says so by
+     name rather than passing them silently. */
+
+  function rigIn(host) {
+    var all = host.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (/(^|\s)[a-z-]+-rig(\s|$)/.test(el.className || '')) return el;
+      var at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (/^data-[a-z]+-rig$/.test(at[j].name)) return el;
+      }
+    }
+    return null;
+  }
+
+  function hidePlaceholder(host) {
+    if (!host) return false;
+    var ph = host.querySelector('.placeholder');
+    var rig = rigIn(host);
+    if (!ph || !rig || rig.hidden || ph.hidden) return false;
+    ph.hidden = true;
+    return true;
+  }
+
+  function settleSection(id) {
+    var host = document.getElementById(id);
+    if (!host) return;
+    /* Twice: once when the script has run, and once a beat later, for a
+       rig that waits on a font, an image or a frame before it unhides
+       itself. Both are cheap and both are no-ops on a section whose own
+       script already did it. */
+    hidePlaceholder(host);
+    setTimeout(function () { hidePlaceholder(host); }, 600);
   }
 
   function load(id) {
@@ -388,7 +447,7 @@
     done[id] = true;
 
     if (!files.css) {
-      if (files.js) addScript(files.js);
+      if (files.js) addScript(files.js, function () { settleSection(id); });
       return;
     }
 
@@ -402,7 +461,7 @@
        the rig would be plain, not broken, and its section's prose is
        dressed by style.css regardless. */
     if (files.js) {
-      var go = function () { addScript(files.js); };
+      var go = function () { addScript(files.js, function () { settleSection(id); }); };
       link.addEventListener('load', go);
       link.addEventListener('error', go);
     }
@@ -514,6 +573,29 @@
     },
     loaded: function () { return Object.keys(done); },
     files: function (id) { return SECTIONS[id] || null; },
+
+    /* Every placeholder in the document, against the rig it stands in
+       for. "both shown" is the fault this guard exists for; "no rig
+       found" means this check cannot see that section's rig and is not
+       covering it, which is worth knowing and is not itself a fault.
+
+       Only sections whose script this file has already fetched are
+       judged. Before that the placeholder is correct and the rig has
+       had no chance to unhide itself, so reporting it would be noise —
+       and __load.pending() is the list of the ones not yet looked at.
+       Open the folds you care about first. */
+    placeholders: function () {
+      var out = [];
+      [].forEach.call(document.querySelectorAll('.placeholder'), function (ph) {
+        var host = ph.closest ? ph.closest('section[id], .fold-all[id]') : null;
+        var where = (host && host.id) || '(unplaced)';
+        if (SECTIONS[where] && !done[where]) return;
+        var rig = host ? rigIn(host) : null;
+        if (!rig) { if (!ph.hidden) out.push(where + ' — no rig found, not covered'); return; }
+        if (!ph.hidden && !rig.hidden) out.push(where + ' — placeholder and rig both shown');
+      });
+      return out.length ? out : 'every section whose script has run is showing either its rig or its placeholder, not both';
+    },
     load: load,
     all: loadAll
   };
