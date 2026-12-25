@@ -522,6 +522,14 @@
   window.__figs = {
     publish: publish,
     all: function () { return FIGS; },
+    /* The spelling table, lent out. A file that has measured something
+       and wants to say it in a sentence rather than drop it into a span
+       needs the same words this registry writes into the markup, and
+       the alternative is a second copy of the list. Out of range it
+       hands back the digits, which is ugly but never wrong. */
+    word: function (n) {
+      return (typeof n === 'number' && WORDS[n]) ? WORDS[n] : String(n);
+    },
     /* The whole point of the thing: what did the file claim, and what is
        actually true? An empty array is the page agreeing with itself. */
     stale: function () {

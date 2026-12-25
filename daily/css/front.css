@@ -359,6 +359,8 @@
 }
 
 .ask-out.is-in .ask-a,
+.ask-out.is-in .ask-near-head,
+.ask-out.is-in .ask-near,
 .ask-out.is-in .ask-meta{ animation:ask-in .16s ease-out both; }
 
 @keyframes ask-in{
@@ -368,6 +370,8 @@
 
 @media (prefers-reduced-motion: reduce){
   .ask-out.is-in .ask-a,
+  .ask-out.is-in .ask-near-head,
+  .ask-out.is-in .ask-near,
   .ask-out.is-in .ask-meta{ animation:none; }
 }
 
@@ -390,6 +394,27 @@
   flex-wrap:wrap;
   align-items:center;
   gap:6px 10px;
+}
+
+/* ---------- the way out of a miss ----------
+   Three questions the table does own, under a label that says whether
+   they are near what was asked or simply three of the thirty-five. The
+   buttons are the same chip as the suggestions above the box, because
+   they do the same thing; the rule below only sets them apart from the
+   answer they follow. */
+
+.ask-near-head{
+  margin:6px 0 0;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.ask-near{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
 }
 
 /* The same three-flavour chip the findings list uses, in the panel's
