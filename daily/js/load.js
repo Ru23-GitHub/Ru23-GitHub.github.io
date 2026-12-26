@@ -573,6 +573,30 @@
      Whether they match is 17's business, and its own verdict says so. */
   publish('quotations', document.querySelectorAll('[data-verbatim]').length);
 
+  /* Added 26 December 2026, for the digest under his bio. That block
+     says every line links to the working; the honest version of the
+     claim is a number, and until today nobody had taken it. It is how
+     many of the findings are reachable from the digest's own links —
+     counted here off the digest rather than typed, because the thing
+     that goes wrong with this figure is a section being added below
+     and nobody going back up to wire it in. If it ever reads lower
+     than the findings count, something down there is orphaned.
+
+     Distinct hrefs, because one card may link the same finding twice
+     and two cards may land on the same one. Only links that point at a
+     section carrying a fold number are counted, so the digest's links
+     to his own blocks and the two mail links do not inflate it. */
+  publish('indexed', (function () {
+    var seen = {}, n = 0;
+    [].forEach.call(document.querySelectorAll('#card a.kw-go[href^="#"]'), function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (seen[id]) return;
+      if (!document.querySelector('#' + id + ' .fold-no')) return;
+      seen[id] = 1; n++;
+    });
+    return n;
+  })());
+
   /* Published before the early return below, so it answers on every
      path this file can take. */
   window.__load = {
