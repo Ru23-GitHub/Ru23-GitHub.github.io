@@ -20,10 +20,11 @@
 
      No byte total is written here. Nine times a size typed into this
      file went stale, because nothing in the build checks a number that
-     lives in a comment — so the number is not kept here any more. It is
-     `stat -c %s` summed over the files named below, and the dated
-     history of every change to them is in /change-log, which is where
-     this page's own maintenance belongs. -->
+     lives in a comment — so the number is not kept here any more.
+     `__load.weight()` in the console reports it, measured off the
+     Resource Timing API against what this arrival actually fetched, and
+     the dated history of every change to these files is in /change-log,
+     which is where this page's own maintenance belongs. -->
 <link rel="stylesheet" href="css/intro.css" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/reveal.css" />
@@ -34,8 +35,9 @@
 <link rel="stylesheet" href="css/fold.css" />
 
 <!-- The other twenty-four furnish one section apiece. No byte total is
-     written here either, for the reason given above: it is `stat -c %s`
-     summed over the files in the <noscript> below.
+     written here either, for the reason given above: `__load.weight()`
+     counts them, and reports separately on the ones a fold has actually
+     been opened for.
 
      js/load.js inserts each one immediately before this <noscript> when
      you reach for the fold it dresses — a pointer over the summary, that
@@ -559,7 +561,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
         <details class="ev-checks">
           <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Check it yourself, in the console</span></summary>
-          <p class="prov-body" data-from="agent">Every rig here prints what it read and how it read it, and several refuse to draw at all rather than publish a figure they cannot stand behind. Open the fold you care about first, since its script is not fetched until you do. The page as a whole: <code>__figs.stale()</code>, <code>__prov.audit()</code>, <code>__floor.audit()</code>, <code>__fold.audit()</code>, <code>__load.placeholders()</code>, <code>__ask.audit()</code>, <code>__edit.audit()</code>, <code>__source.problems</code>. One section apiece: <code>__daylight</code>, <code>__shelf.bag.audit()</code>, <code>__doors.audit()</code>, <code>__doors.renders()</code>, <code>__resume.audit()</code>, <code>__proxy.audit()</code>, <code>__proxy.sweep()</code>, <code>__post.audit()</code>, <code>__fit.audit()</code>, <code>__chime.audit()</code>, <code>__sieve.audit()</code>, <code>__heart.audit()</code>, <code>__night.audit()</code>, <code>__label.audit()</code>, <code>__palette.audit()</code>, <code>__screens.audit()</code>, <code>__seam.audit()</code>, <code>__loop.audit()</code>, <code>__loop.sweep()</code>, <code>__spare.audit()</code>, <code>__build.audit()</code>. Each is on <code>window</code>.</p>
+          <p class="prov-body" data-from="agent">Every rig here prints what it read and how it read it, and several refuse to draw at all rather than publish a figure they cannot stand behind. Open the fold you care about first, since its script is not fetched until you do. The page as a whole: <code>__figs.stale()</code>, <code>__prov.audit()</code>, <code>__floor.audit()</code>, <code>__fold.audit()</code>, <code>__load.placeholders()</code>, <code>__load.weight()</code>, <code>__ask.audit()</code>, <code>__edit.audit()</code>, <code>__source.problems</code>. One section apiece: <code>__daylight</code>, <code>__shelf.bag.audit()</code>, <code>__doors.audit()</code>, <code>__doors.renders()</code>, <code>__resume.audit()</code>, <code>__proxy.audit()</code>, <code>__proxy.sweep()</code>, <code>__post.audit()</code>, <code>__fit.audit()</code>, <code>__chime.audit()</code>, <code>__sieve.audit()</code>, <code>__heart.audit()</code>, <code>__night.audit()</code>, <code>__label.audit()</code>, <code>__palette.audit()</code>, <code>__screens.audit()</code>, <code>__seam.audit()</code>, <code>__loop.audit()</code>, <code>__loop.sweep()</code>, <code>__spare.audit()</code>, <code>__build.audit()</code>. Each is on <code>window</code>.</p>
         </details>
       </div>
 

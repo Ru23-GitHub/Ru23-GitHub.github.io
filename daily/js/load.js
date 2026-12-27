@@ -1,321 +1,93 @@
-/* The loader — twenty-four sections' stylesheets and twenty-four
-   sections' scripts, fetched when you get near them
+/* The loader — the twenty-four sections' stylesheets and scripts,
+   fetched when you reach for the fold they dress
    ----------------------------------------------------------------------
-   Added 2026-11-06 for the scripts. Extended 2026-11-10 to own the
-   stylesheets too. No section of its own; this file is plumbing.
-   #known took a script of its own on 2026-11-13 — js/ask.js, the
-   question box at its head — which was the fourteenth, and the only one
-   whose stylesheet was already being fetched for the prose around it.
-   #sieve made it fifteen on 2026-11-14 and #heart sixteen on the 19th.
-   #type was a seventeenth on the 21st and was deleted again on the 22nd,
-   which put this back to sixteen; #night is a seventeenth as of the 23rd
-   and #edit an eighteenth as of the 25th. #card, added on the 26th,
-   was the nineteenth stylesheet and had no script of its own — the
-   first and so far only entry here to use the css-only path, which
-   this file has always supported. It was deregistered on 3 December
-   2026, when its section was folded into #about: a sheet for anything
-   inside #about cannot be deferred, because it would arrive after the
-   first paint of the one block a visitor came for, so css/card.css was
-   deleted and its rules are now the .kw- block at the foot of the
-   blocking css/front.css. The css-only path went
-   unexercised from that day until 5 December, when #known took it up:
-   see the entry for that date below. #label is the
-   nineteenth script and the twentieth stylesheet as of the 28th, and
-   #palette the twentieth script and the twenty-first stylesheet as of
-   the 29th, #screens the twenty-first script and the twenty-second
-   stylesheet as of 1 December, #seam the twenty-second script and
-   the twenty-third stylesheet as of the 2nd, and #loop the
-   twenty-third of each as of the 4th.
+   Plumbing. No section of its own, no finding, and nothing about Ruslan
+   in it.
 
-   5 December 2026 is the first day an entry here is not a section you
-   scroll to. js/ask.js moved out of #known and under his bio, so it is
-   registered against #about, and #known was left with a stylesheet and
-   no script. That put the js-without-a-stylesheet path — which this file
-   has always carried and never once exercised — in use for the first
-   time, and the css-only path in use again after two days. It cost
-   36,886 bytes on every arrival rather than only on the arrivals that
-   scrolled that far, and that is in the arrival figure below.
+   Why it exists. Everything below his bio is an argument about him, and
+   most visitors read none of them. Before this file, every one of those
+   sections put its stylesheet in the <head> and its script in the body,
+   so a visitor who came for his name, his face, his paragraph and his
+   three contact links downloaded the furniture of twenty-odd exhibits
+   they never walked past — and the stylesheets blocked the first paint,
+   which means they downloaded it before his face.
 
-   6 December 2026: #known is deleted, and with it the css-only path's
-   only remaining user. Stylesheets go from twenty-three to twenty-two;
-   scripts stay at twenty-three, because the section that went had none.
-   Every deferred stylesheet again has a script behind it, and the one
-   entry of the other kind is #about's. Nothing about the fetching
-   changed today — one row came out of the table below and one file off
-   the disk.
-   The deleted #type stayed registered in this file for a night after its
-   two files were gone — harmless, because the block below drops any
-   entry whose section is not in the document, but it was dead config and
-   it is gone now.
+   What blocks, and why. Nine stylesheets and nine scripts: the page
+   itself, the animation of his name, the reveal rule every section
+   shares, the shared panel chrome, the navigator carrying his contact
+   links, everything inside #about, the provenance disclosures, the
+   folds, and the theme. That is what a visitor sees before scrolling,
+   plus the small shared files a deferred section would otherwise have
+   to wait for twice. css/fold.css blocks, where the section sheets do
+   not, because it is the shape of the document rather than the dressing
+   of one exhibit: a page that painted twenty-four open sections and then
+   shut them would be worse than one that never folded at all.
 
-   Ruslan wrote fifty-one of the 287 lines of his hero for somebody
-   else's device — a font that has not arrived yet, a phone turned
-   sideways, a window too short to divide by, a visitor who has asked
-   their computer for less motion — and six of those seven guards were
-   in the commit that created the site, when his bio still read "[Add
-   your bio here]". He wrote them before he wrote a true word about
-   himself. That was finding 18 on this page until 9 November 2026, when
-   the section making it was deleted along with eight others, all of
-   them close readings of his files rather than of him; the observation
-   stands in the git history, and it is the reason this file exists.
-
-   Because the page making it was loading 196,576 bytes of JavaScript
-   over 23 blocking <script> tags before the hero could move, on every
-   visit, whether or not you scrolled. Eighteen of those files did
-   nothing whatsoever except furnish one section apiece, and most
-   visitors never reach most sections. So they left the markup — and
-   nine of them left the repository entirely on 9 November, with
-   the sections they served.
-
-   The stylesheets were left behind by that work, and for four days this
-   file sat under a <head> that still opened twenty-one of them, 129,860
-   bytes, every one of them blocking the first paint. Thirteen of the
-   twenty-one dressed exactly one section apiece and came to 90,700 of
-   those bytes — just under 70% of the page's stylesheet weight, held in
-   front of a visitor who came for his name, his face, his bio and his
-   three contact links, none of which any of the eighteen touches.
-   Those twenty-one now arrive the same way their scripts do. (Thirteen on
-   the day this was written; #chime made it fourteen on 11 November,
-   #sieve fifteen on the 14th and #heart sixteen on the 19th. #type was a
-   seventeenth on the 21st and went again on the 22nd, #night is the
-   seventeenth as of the 23rd, #edit the eighteenth as of the 25th and
-   #card the nineteenth as of the 26th, #label the twentieth as of
-   the 28th, #palette the twenty-first as of the 29th, #screens the
-   twenty-second as of 1 December and #seam the twenty-third as of
-   the 2nd — and #card's left again on 3 December with its section,
-   which is why the count at the head of this file read twenty-two
-   until #loop made it twenty-three on 4 December.)
-
-   What stays in the <head>, and why: style, intro, reveal, panel, rail,
-   front, prov, theme. 53,879 bytes, recounted 5 December 2026; this
-   figure said 42,859 for long enough that it predates two sections
-   folding their stylesheets into css/front.css. Those are the page, the animation
-   of his name, the reveal rule every section shares, the shared panel
-   chrome, the navigator that carries his contact links, the control
-   under his bio, the provenance disclosures, and the theme — which is
-   to say, everything a visitor sees before scrolling, plus the three
-   small shared files a deferred section would otherwise have to wait
-   for twice. (panel.css is 3,651 bytes and is used by eighteen of the
-   twenty-two — the four that want none of it are #source, #post, #heart
-   and #edit, and every one of the four is a passage of prose rather
-   than an instrument. It is still cheaper to hold the file than to work
-   out who needs it. Recounted in the browser on 26 November 2026: this
-   read "eleven" and named #heart as the only one, and both halves of
-   that had been wrong. Recounted on 3 December: it said seventeen of
-   twenty-two and named five prose sections, which did not add up.
-   Recounted on the 5th and again today by counting the sections of
-   index.html that contain the class, which is the only way either of
-   those two would have been caught.)
+   What defers. One stylesheet and one script per section, registered in
+   SECTIONS below, fetched on the first sign you are reaching for that
+   fold — a pointer over the summary, the summary taking focus, the fold
+   opening, or 1200px of scroll lead. #about is the one entry that is not
+   a fold: its script is the question box under his bio, and since #about
+   is the first thing below the hero that defers nothing in practice. It
+   keeps the fetch asynchronous and off the first paint, and that is all
+   it buys.
 
    Why this is safe, rather than clever:
 
-     - Every one of the twenty-three scripts is an IIFE that looks its
-       own section up by id — or, in js/ask.js's case since 5 December,
-       its own rig up by attribute — and returns if it is absent.
-       None of them reads
-       another's globals — every window.__x in js/ is a self-reference —
-       so they can arrive in any order, late, or never.
-     - Every one of the twenty-two stylesheets is scoped to its own
-       section: an id selector, or a class prefix no other file uses.
-       The only rules any of them puts on :root are three private custom
-       properties read nowhere outside the section that declares them.
-       So none of the twenty-two can change the look of anything
-       that is already on screen, which is the property that makes deferring
-       them safe at all. If that ever stops being true of a new file,
-       this is the paragraph it breaks.
+     - Every deferred script is an IIFE that looks its own section up by
+       id — or, for js/ask.js, its own rig up by attribute — and returns
+       if it is absent. None reads another's globals; every window.__x in
+       js/ is a self-reference. So they can arrive in any order, late, or
+       never.
+     - Every deferred stylesheet is scoped to its own section: an id
+       selector, or a class prefix no other file uses. The only rules any
+       of them puts on :root are private custom properties read nowhere
+       outside the section that declares them. So none can change the
+       look of anything already on screen, which is the property that
+       makes deferring them safe at all. If that ever stops being true of
+       a new file, this is the paragraph it breaks.
      - Each link is inserted immediately before the <noscript> in the
-       <head> that lists all twenty-two, not appended to the body. The
-       cascade therefore holds exactly: after the seven that block, and
-       before theme.css, which is where they were written.
+       <head> that lists them all, not appended to the body, so the
+       cascade holds exactly: after the nine that block, before
+       theme.css, which is where they were written.
      - A section's stylesheet is requested first and its script follows
        when the stylesheet has landed — or failed. That costs a round
-       trip, which the 1200px of lead pays for, and it buys the
-       guarantee that no rig is ever shown before it is dressed: the
-       script's last act is to un-hide the rig, so the script must not
-       win that race.
-     - Every section they furnish was already built to stand without
-       them: the interactive rig carries a `hidden` attribute in the
-       markup with a visible static fallback beside it, and the script's
-       last act is to swap the two. Until it runs, the section is its own
-       no-JavaScript version, and that version was designed rather than
-       left over. Its prose is dressed by style.css either way.
+       trip, which the lead pays for, and it buys the guarantee that no
+       rig is shown before it is dressed.
+     - Every section was already built to stand without them: the
+       interactive rig carries `hidden` in the markup with a visible
+       static fallback beside it, and the script's last act is to swap
+       the two. Until it runs, the section is its own no-JavaScript
+       version, and that version was designed rather than left over.
      - With JavaScript off, nothing here runs and the browser applies
-       all twenty-two out of the <noscript> itself. The page is then
-       exactly what it was before 2026-11-06: every byte, up front.
+       every section sheet out of the <noscript> itself. The page is then
+       what it was before this file: every byte, up front.
 
-   What it does NOT do is make the page smaller. Read to the bottom and
-   you have fetched every byte you used to fetch. What it does is
-   decline to spend them on somebody who came for the bio. Of the
-   600,632 bytes of stylesheet and script this page can ask for, an
-   arrival that reads his name, his photo, his paragraph and his contact
-   links and then leaves now takes 140,589 — 53,879 of blocking
-   stylesheet, 49,824 of script in the <head>, and 36,886 of js/ask.js,
-   which is the question box under his bio. Before 6 November the same
-   arrival took the lot.
+   What it does NOT do is make the page smaller. Read to the bottom with
+   every fold open and you have fetched every byte you used to fetch.
+   What it does is decline to spend them on somebody who came for the
+   bio.
 
-   Two of the last three days have moved that figure for a reason other
-   than a file getting longer, and both are worth being exact about
-   because both are easy to tell flatteringly.
-
-   On 3 December #card was folded into #about: its 5,311-byte sheet was
-   deleted and its rules went into css/front.css, which blocks. The
-   arrival lost a deferred sheet and gained 5,570 bytes of blocking one,
-   and for two days it fetched nothing deferred at all — 96,259 to
-   98,381, 2,122 bytes worse, for a first paint 5,568 bytes heavier with
-   the second round trip gone.
-
-   On 5 December the question box followed the same road for the same
-   reason, and this time the script came too. Its rules, 3,005 bytes,
-   moved from the deferred css/known.css into the blocking
-   css/front.css. Its script did not move into the <head> — it is still
-   fetched by this file, asynchronously, after the first paint — but it
-   now hangs off #about rather than #known, and #about is the first
-   thing below the hero, so it is fetched on every visit. That is the
-   honest cost and it is the largest single thing the arrival has ever
-   gained: 36,886 bytes of script, where yesterday somebody who read only
-   his paragraph fetched none of it. What it buys is that the one
-   control on this page which answers a plain question about Ruslan is
-   under his paragraph instead of three sections down, and that it works
-   the moment it is on screen rather than the moment somebody scrolls
-   past it.
-
-   Both figures are measured rather than computed from a list in here: a
-   headless browser is pointed at the page and the files it actually
-   requests are summed.
-
-   (Every figure in this comment is a byte count typed into a comment,
-   which is exactly the kind of claim the rest of this page refuses to
-   type into its markup. It has gone stale and been recounted on nine
-   separate days between 6 and 24 November 2026 — twice within a day of
-   being written, and once 36 KB adrift after three nights of edits went
-   by unrecounted — because nothing in the build checks a number that
-   lives in a comment, and because editing this file to correct it
-   changes the size of the file it is counting. The nine-entry diary of
-   which night broke which figure used to be written out here in full;
-   it is in the git history, where this page's own maintenance belongs.
-   Ten days of per-day recounts used to be written out here — which
-   night broke which figure, which file was the difference, how far
-   adrift the total had drifted. They are in the git history and in
-   the change log, which is where this page's own maintenance belongs;
-   this file said so about somebody else's diary on 30 November and
-   then went on keeping its own. What is worth keeping is the habit and
-   the reason for it: every figure above is recounted, in the browser or
-   with stat, on any day a file in this directory changes, and the
-   recount is written last because writing it changes the size of the
-   file being counted.
-
-   Recounted on 5 December, when the question box moved under his bio.
-   What this comment carried at the head of today was written on the
-   3rd and was already a day stale: it said the grand total was 559,005
-   and the files summed to 591,007 — 32,002 adrift, because #loop
-   arrived on the 4th and nothing recounted. The blocking figure,
-   48,434, was right. The script figure, 49,947, was 46 low. After
-   today: 600,632 in all, 53,879 blocking, 49,824 of head script, and an
-   arrival of 140,589 because js/ask.js, 36,886 of it, is now fetched on
-   every visit. css/front.css is 5,445 bigger for taking the box's
-   rules, css/known.css 3,005 smaller for losing them, js/ask.js 6,784
-   longer for the four entries added to it. The rest is this file, which
-   is shorter today for the first time: the ten recounts that used to be
-   here came out, and every word of this went in.
-
-   Recounted on 8 December 2026, the day the twenty-two findings folded
-   shut. Two new files: css/fold.css, which blocks, and js/fold.js,
-   which is the sixth script in the <head>. This file is longer for the
-   two blocks it gained. The arrival is worse and the page is better,
-   and both halves of that should be said plainly. Blocking stylesheet
-   goes from 53,879 to 59,033 across nine files; head script from
-   50,738 to 64,023 across seven; and an arrival that reads his name,
-   his face, his paragraph and his three doors and then leaves now takes
-   159,588, up from 140,659. Deferred stylesheet is unchanged at
-   159,444 across twenty-two files; not one of the twenty-two was
-   touched. Everything in daily/css and daily/js together comes to
-   611,562.
-
-   Recounted on 9 December 2026, the day his block was relaid. Two
-   files counted here changed: css/style.css, which gained the grid
-   that puts his photograph, his resume button and his three contact
-   links into one card and the rules for the single line of text in it,
-   and this file, for the paragraph you are reading. Blocking
-   stylesheet goes from 59,033 to 61,356 across the same nine files;
-   head script from 64,023 to 64,750 across the same seven, all of it
-   this comment; and the arrival goes from 159,588 to 162,638.
-   Deferred stylesheet is unchanged at 159,444 across twenty-two files;
-   nothing below his block was touched at all. Everything in daily/css
-   and daily/js together comes to 614,973.
-
-   What the arrival buys for those bytes is the thing this file has been
-   about since 6 November. Before today, reading to the bottom of the
-   page fetched all twenty-two stylesheets and all twenty-two scripts,
-   because reading to the bottom meant scrolling past all twenty-two
-   sections. Measured in a headless browser this morning: a full scroll
-   of the folded page fetches none of them. Not one. They arrive when a
-   fold is reached for, and a visitor who opens three has fetched three.
-   The six hundred-odd kilobytes this page can ask for are now asked for
-   only by somebody who asks for all twenty-two.
-
-   Recounted again on 6 December, when #known was deleted. Every figure
-   in the paragraph above held overnight; what had not held was the
-   deferred-stylesheet total in the <head> of index.html, which still
-   read 169,903 from the 4th and was 1,591 adrift of the 168,312 the
-   files actually summed to — 3,005 of that is the box's rules leaving
-   css/known.css on the 5th, and the balance was never counted at all.
-   After today: 591,834 in all; 53,879 blocking, unchanged because
-   nothing in the head set was touched; 50,738 of head script; 159,444
-   of deferred stylesheet across twenty-two files; and an arrival of
-   140,659. css/known.css, 8,868 bytes, is deleted. js/ask.js is 844
-   shorter for the tally block that counted the section that went. And
-   this file is 914 bytes longer, nearly all of it this paragraph —
-   which is why the recount is written last, and why writing it is
-   itself the thing that makes it wrong. Every figure above is the
-   settled one, and will not stay that way.)
-
-   Recounted on 12 December 2026, the day the two digests of him inside
-   #about became one. One file in the head set changed and one stylesheet:
-   css/front.css lost 2,586 bytes, from 20,424 to 17,838, when the older
-   digest's two-column rows came out of it, and this file is longer for
-   the paragraph you are reading. Blocking stylesheet is 63,935 across
-   the same nine files; head script 65,860 across the same seven;
-   deferred stylesheet unchanged at 164,524 across twenty-two, because
-   nothing below his block was opened; and the arrival 167,410.
-   Everything in daily/css and daily/js together comes to 639,313.
-   The figures standing above this paragraph were last taken on 9
-   December and were two days stale by this morning: the 10th and the
-   11th both changed a file counted here and neither was recounted. That
-   is the same failure this file has now documented ten times, and the
-   reason has not changed — nothing in the build checks a number living
-   in a comment, so these are correct at the moment of writing and
-   nothing but the next recount will keep them that way.
-
-   18 December 2026: #spare is the twenty-third stylesheet and the
-   twenty-fourth script, and it is the first section added here since
-   #loop on 4 December. Its stylesheet is the only rule in this
-   repository that applies the 'Nintendo' @font-face both copies of
-   css/intro.css have carried since July, so opening that one fold is
-   also the only thing on this domain that makes a browser fetch
-   fonts/nintendo.otf — 28,120 bytes that no visitor to either page has
-   had a reason to download since 26 July 2026. That cost falls on the
-   arrival that opens the fold and on no other, which is the whole point
-   of this file.
-
-   Recounted the same day: css/spare.css is 6,402 bytes and js/spare.js is
-   7,299 bytes. Deferred stylesheet is 171,397 across twenty-three files,
-   deferred script 353,299 across twenty-four — ask.js among them, which
-   is fetched on every arrival rather than on a fold. Everything in
-   daily/css and daily/js together comes to 662,362. The blocking set and
-   the head scripts are untouched except for this file, which is longer
-   for the two paragraphs you are reading. The font is not counted in
-   any of the above: it is in fonts/, which is his and not this
-   routine's to count here.
+   No byte figure is written in this comment. Twelve of them were, for
+   seven weeks, along with a dated recount of which night broke which
+   total — and every one of the twelve was wrong by the time it was read,
+   because nothing in a build checks a number living in a comment and
+   because editing this file to correct it changes the size of the file
+   it is counting. The habit is worth keeping and the numbers are not:
+   __load.weight() measures them in the browser, off the Resource Timing
+   API, against the files the page actually requested. The dated history
+   of every change to this directory is in /change-log, which is where
+   this page's own maintenance belongs.
 
    Three limitations, stated rather than hidden. Text a section's script
    draws — the charts, the readouts, the generated captions — is not in
    the document until that script has run, so find-in-page cannot see it
    before you get there; the prose carrying each finding is in the HTML
    and always was. Laziness is given up the moment you jump rather than
-   scroll: see the last block of this file for why, and for what the
-   jump had to be taught instead. And printing pulls everything in on
-   beforeprint, which for a script is merely late but for a stylesheet
-   is a race the dialog can win — a first print from a cold load may set
+   scroll: see anchor() at the foot of this file for why, and for what
+   the jump had to be taught instead. And printing pulls everything in on
+   beforeprint, which for a script is merely late but for a stylesheet is
+   a race the dialog can win — a first print from a cold load may set
    some sections in the browser's own default. A second print gets
    everything. That is the honest cost of deferring them, and it is
    worth it. */
@@ -629,7 +401,102 @@
       return out.length ? out : 'every section whose script has run is showing either its rig or its placeholder, not both';
     },
     load: load,
-    all: loadAll
+    all: loadAll,
+
+    /* What this arrival actually cost, measured rather than typed.
+
+       This replaces twelve byte figures that used to sit in the comment
+       at the head of this file. They were typed by hand on the day a
+       file changed and were wrong by the next day, every time, for seven
+       weeks — so they are gone, and this is what stands in their place.
+       It reads the Resource Timing API, which is the browser's own
+       account of what it fetched, and sorts it the way this file thinks
+       about the page: what blocked the first paint, what else came on
+       arrival, and what a fold cost when you opened one.
+
+       decodedBodySize is the file as the page sees it, and is zero on a
+       cross-origin response that sends no Timing-Allow-Origin. Nothing
+       here is cross-origin, so a zero means the browser served it out of
+       cache without a body — the count still holds, the bytes do not,
+       and the figure says so rather than reporting a short total as the
+       truth. */
+    weight: function () {
+      if (!(window.performance && performance.getEntriesByType)) {
+        return 'this browser has no Resource Timing API; nothing to measure';
+      }
+      var here = location.href.replace(/[^/]*$/, '');
+      var blockingCss = {}, eagerJs = {};
+      [].forEach.call(document.querySelectorAll('head link[rel="stylesheet"][href]'), function (l) {
+        blockingCss[l.href] = 1;
+      });
+      [].forEach.call(document.querySelectorAll('head script[src], body > script[src]'), function (t) {
+        if (!t.async) eagerJs[t.src] = 1;
+      });
+
+      var bins = {
+        'blocking stylesheet': { n: 0, b: 0, unknown: 0 },
+        'script in the head': { n: 0, b: 0, unknown: 0 },
+        'fetched on arrival, async': { n: 0, b: 0, unknown: 0 },
+        'fetched for a fold': { n: 0, b: 0, unknown: 0 },
+        'his photograph and fonts': { n: 0, b: 0, unknown: 0 }
+      };
+      var deferredFiles = {};
+      Object.keys(SECTIONS).forEach(function (id) {
+        if (SECTIONS[id].css) deferredFiles[cssBase + SECTIONS[id].css] = id;
+        if (SECTIONS[id].js) deferredFiles[jsBase + SECTIONS[id].js] = id;
+      });
+
+      performance.getEntriesByType('resource').forEach(function (e) {
+        var kind;
+        /* Deferred first. This file inserts a fold's stylesheet into the
+           <head>, so by the time anyone calls this it is indistinguishable
+           from one that blocked the first paint — except that it is in
+           SECTIONS and the nine that blocked are not. */
+        if (deferredFiles[e.name]) {
+          /* #about is registered like a fold but is never one: its
+             script is the question box under his bio, which is on
+             screen the moment the page is. */
+          kind = deferredFiles[e.name] === 'about'
+            ? 'fetched on arrival, async'
+            : 'fetched for a fold';
+        } else if (blockingCss[e.name]) kind = 'blocking stylesheet';
+        else if (eagerJs[e.name]) kind = 'script in the head';
+        else if (/\.(jpe?g|png|gif|webp|avif|woff2?|ttf|otf)(\?|$)/i.test(e.name)) {
+          kind = 'his photograph and fonts';
+        } else if (e.name.indexOf(here) === 0) {
+          kind = 'fetched on arrival, async';
+        } else return;
+
+        var bin = bins[kind];
+        bin.n++;
+        if (e.decodedBodySize) bin.b += e.decodedBodySize;
+        else bin.unknown++;
+      });
+
+      var out = {}, total = 0, unknown = 0;
+      Object.keys(bins).forEach(function (k) {
+        var bin = bins[k];
+        if (!bin.n) return;
+        total += bin.b; unknown += bin.unknown;
+        out[k] = bin.n + ' file' + (bin.n === 1 ? '' : 's') + ', ' +
+          bin.b.toLocaleString() + ' bytes' +
+          (bin.unknown ? ' (' + bin.unknown + ' served from cache with no body — not counted)' : '');
+      });
+      out['the document itself'] = (function () {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (!nav || !nav.decodedBodySize) return 'not reported by this browser';
+        total += nav.decodedBodySize;
+        return nav.decodedBodySize.toLocaleString() + ' bytes of HTML';
+      })();
+      out['in all, so far'] = total.toLocaleString() + ' bytes' +
+        (unknown ? ' — and ' + unknown + ' file(s) the browser would not size' : '');
+      out['still unfetched'] = (function () {
+        var p = window.__load.pending().filter(function (id) { return id !== 'about'; });
+        return p.length + ' of the ' + (Object.keys(SECTIONS).length - 1) +
+          ' folds have cost you nothing: ' + (p.join(', ') || '(none)');
+      })();
+      return out;
+    }
   };
 
   /* No IntersectionObserver: behave exactly as the markup used to, all
