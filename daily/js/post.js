@@ -1,4 +1,4 @@
-/* 20 / The Correspondence — the three figures that are arithmetic
+/* 11 / The Correspondence — the three figures that are arithmetic
    ----------------------------------------------------------------------
    Added 2026-11-03.
 
@@ -80,9 +80,25 @@
     }
 
     /* No reply: the figure is how long that has been true, which is why
-       it is counted here and not written into the file. */
+       it is counted here and not written into the file.
+
+       Both ends at UTC midnight, which is js/open.js's convention and is
+       now this file's too. Until 27 December 2026 this counted whole
+       86,400,000ms periods from the exact minute the letter was sent —
+       16:23 UTC — so for the sixteen hours of every day before that
+       minute it floored to one day fewer than the same letter's age
+       under his bio. The digest said eighty days and this badge said
+       seventy-nine, about one letter, on one screen. The letter's hour
+       is known and is kept in the markup; it is simply not what "days
+       ago" means. */
     if (!isNaN(a) && !back) {
-      var days = Math.floor((Date.now() - a) / 86400000);
+      var sentDay = (function () {
+        var d = new Date(a);
+        return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+      })();
+      var now = new Date();
+      var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      var days = Math.floor((today - sentDay) / 86400000);
       if (days >= 0) {
         slot.textContent = 'no reply — ' + days + (days === 1 ? ' day' : ' days');
         slot.setAttribute('data-po-open', '');
@@ -93,6 +109,22 @@
 
     report.problems.push('exchange ' + ex.getAttribute('data-po-ex') + ': timestamps missing or out of order; its badge was left alone.');
   });
+
+  /* One letter, two counters. js/open.js ages the same unanswered
+     question under his bio and in the question box; this file ages it on
+     its badge here. They were allowed to disagree for ten days and they
+     did, every day, for sixteen hours of it. Neither file is the other's
+     dependency — open.js is in the head and this one arrives only if
+     somebody opens fold 11 — so rather than have one read the other's
+     number, they now share a convention and this says so out loud when
+     they stop agreeing. */
+  if (report.open && window.__open && typeof window.__open.days === 'number') {
+    if (window.__open.days !== report.open.days) {
+      report.problems.push('this badge ages the open letter at ' + report.open.days +
+        ' days and js/open.js ages it at ' + window.__open.days +
+        ' under his bio. One letter, one number: they have diverged.');
+    }
+  }
 
   var sum = root.querySelector('[data-po-total]');
   if (sum && answered === 2 && total > 0) sum.textContent = span(total);
