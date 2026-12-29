@@ -99,7 +99,8 @@
     seam: '__whole',
     loop: 'ai',
     spare: '__other',
-    build: '__other'
+    build: '__other',
+    yard: 'ai'
   };
 
   /* The page's own table of contents, which is the navigator at the top:

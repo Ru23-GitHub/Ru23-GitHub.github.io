@@ -450,6 +450,15 @@
       src: 'bio',
       a: 'Rank places to inspect by how many violations you have recorded per inspection, and a place nobody has ever inspected scores best &mdash; it has no violations on file &mdash; so nobody ever goes. Over twelve rounds in an invented city of forty districts, that ranking leaves thirty of them unvisited and finds a fraction of what the same teams would find if they could see the true rates. Sending one team in four somewhere at random beats following the model with all four; sending all four at random is worse than either. The city is invented and the reading is mine &mdash; what is his is the clause this is built on, the societal impacts of AI tools, and two items on his skills list.',
       go: ['#loop', 'The Loop']
+    },
+    {
+      id: 'yardstick',
+
+      q: 'What if the target variable is wrong?',
+      keys: [[8,'target variable'],[8,'label bias'],[8,'answer key'],[7,'wrong thing'],[7,'proxy outcome'],[6,'what it predicts'],[6,'what the model predicts'],[6,'obermeyer'],[6,'health care'],[6,'healthcare'],[5,'patients'],[5,'cost'],[5,'spending'],[5,'yardstick'],[4,'measure'],[4,'measuring'],[4,'metric'],[4,'goodhart'],[3,'hospital'],[3,'sick']],
+      src: 'bio',
+      a: 'Every other demonstration here argues about the inputs, the cut-off or what happens after the output. This one is about the column marked <em>the right answer</em>. A real health-care tool ranked patients for extra care by predicting next year&rsquo;s spending, because spending is in everybody&rsquo;s file and sickness is not &mdash; and less is spent on equally sick Black patients, so the model inherited that and nobody had to give it race. On a thousand invented patients, built so the two groups are identical in how sick they are, ranking by money hands one group a fraction of the places it would get by any honest count, and leaves out people with nine conditions to enrol people with three. Point the same model at the number of conditions and the gap closes. The real study is Obermeyer and colleagues in <em>Science</em>, 2019; the reading is mine, and what is his is the clause it is built on.',
+      go: ['#yard', 'The Yardstick']
     }
   ];
 

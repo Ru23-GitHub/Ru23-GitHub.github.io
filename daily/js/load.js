@@ -1,4 +1,4 @@
-/* The loader — the twenty-four sections' stylesheets and scripts,
+/* The loader — the twenty-five sections' stylesheets and scripts,
    fetched when you reach for the fold they dress
    ----------------------------------------------------------------------
    Plumbing. No section of its own, no finding, and nothing about Ruslan
@@ -20,7 +20,7 @@
    plus the small shared files a deferred section would otherwise have
    to wait for twice. css/fold.css blocks, where the section sheets do
    not, because it is the shape of the document rather than the dressing
-   of one exhibit: a page that painted twenty-four open sections and then
+   of one exhibit: a page that painted twenty-five open sections and then
    shut them would be worse than one that never folded at all.
 
    What defers. One stylesheet and one script per section, registered in
@@ -127,7 +127,8 @@
     seam: { css: 'seam.css', js: 'seam.js' },
     loop: { css: 'loop.css', js: 'loop.js' },
     spare: { css: 'spare.css', js: 'spare.js' },
-    build: { css: 'build.css', js: 'build.js' }
+    build: { css: 'build.css', js: 'build.js' },
+    yard: { css: 'yard.css', js: 'yard.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so
@@ -138,7 +139,7 @@
   var cssBase = jsBase.replace(/js\/$/, 'css/');
 
   /* Where a stylesheet goes: immediately before the <noscript> that
-     lists all twenty-two, which is the position they were written in. If
+     lists all twenty-five, which is the position they were written in. If
      that element is ever removed, fall back to the end of <head>, which
      puts them after theme.css — a cascade this page does not currently
      depend on either way, and the <noscript> is there to keep it that
@@ -163,7 +164,8 @@
      "placeholder" saying what the rig would have done, and the rig
      itself, authored with the hidden attribute and unhidden by the
      section's own script once it has something to show. Twenty-three of
-     the twenty-four scripts took the placeholder down themselves. One
+     the twenty-four scripts there were then took the placeholder down
+     themselves. One
      did not, and nothing was watching, because the convention lived in
      twenty-three separate copies of one line rather than anywhere a
      check could reach.
@@ -175,7 +177,7 @@
      exactly what should still be on the screen.
 
      A rig is found by the two ways this page spells one — an attribute
-     data-<prefix>-rig, or a class ending -rig. Twenty of the twenty-four
+     data-<prefix>-rig, or a class ending -rig. Twenty-one of the twenty-five
      use one or the other. The four that hang their controls off some
      other hook are not covered, and __load.placeholders() says so by
      name rather than passing them silently. */
@@ -335,7 +337,7 @@
      carried that before. */
   publish('findings', document.querySelectorAll('.rail-list a[data-no]').length);
 
-  /* Added 22 December 2026, for the evidence key above the twenty-four.
+  /* Added 22 December 2026, for the evidence key above the findings.
      That key states how many quotations of him are marked in this
      document. 17 · The Edit is what checks each one against his bio and
      his two replies, but it is deferred and only runs for a visitor who

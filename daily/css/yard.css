@@ -1,0 +1,326 @@
+/* The Yardstick — finding 25
+   ----------------------------------------------------------------------
+   Added 2026-12-29. Layout only; the console chrome comes from
+   panel.css, which this section sets four custom properties on and
+   otherwise leaves alone. Every selector here is prefixed .yd- and no
+   other file in this directory uses that prefix, which is what makes
+   deferring this sheet safe.
+
+   The rig is one scatter, one slider and two buttons. The scatter is
+   800 user units wide and does not shrink below 620 CSS pixels: below
+   that it scrolls inside its own box rather than reducing its axis
+   labels to three pixels tall. The box takes focus so a keyboard can
+   scroll it, and the same reading is in the visually hidden description
+   underneath either way. */
+
+.yd-intro{ max-width:66ch; }
+.yd-nojs{ max-width:66ch; }
+.yd-note{ max-width:66ch; }
+.yd-close{ max-width:66ch; }
+
+/* ---------- the four fixes, as prose ---------- */
+
+.yd-four{
+  max-width:66ch;
+  margin:0 0 var(--space-s);
+  padding-left:1.25em;
+}
+
+.yd-four li{ margin-bottom:10px; line-height:1.65; }
+.yd-four li:last-child{ margin-bottom:0; }
+
+/* ---------- the rig ---------- */
+
+.yd-rig{
+  --panel-accent:#5fd2d8;
+  --panel-accent-soft:rgba(95,210,216,.65);
+  --panel-btn-on-top:#14474c;
+  --panel-btn-on-bottom:#0e3438;
+  --yd-a:#8ea2c4;                  /* group A: the quiet one */
+  --yd-b:#5fd2d8;                  /* group B: the one the slider moves */
+  --yd-cut:#f0b454;
+  margin:var(--space-m) 0 var(--space-s);
+}
+
+/* ---------- the yardstick switch ---------- */
+
+.yd-modes-head,
+.yd-dial-k{
+  display:block;
+  margin:0 0 8px;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+}
+
+.yd-modes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.yd-modes .panel-btn{
+  flex:1 1 auto;
+  min-width:0;
+  justify-content:flex-start;
+  text-align:left;
+  font-size:var(--fs-base);
+}
+
+/* ---------- the one dial ---------- */
+
+.yd-dial{ display:block; min-width:0; margin-bottom:18px; }
+
+.yd-dial input[type="range"]{ width:100%; margin:0; display:block; max-width:420px; }
+
+.yd-dial output{
+  display:block;
+  margin-top:5px;
+  font-family:var(--mono);
+  font-size:var(--fs-md);
+  color:var(--panel-accent);
+}
+
+/* The slider is inert under the need yardstick, and says so rather than
+   disappearing: a control that vanishes reads as a bug, and the fact
+   that it stops mattering is half the finding. */
+.yd-rig[hidden]{ display:none; }
+
+#yard[data-yd-on="need"] .yd-dial{ opacity:.45; }
+
+/* ---------- the scatter ---------- */
+
+.yd-plot{
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin:0 0 16px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--panel-line);
+  background:rgba(255,255,255,.03);
+}
+
+.yd-plot:focus-visible{
+  outline:2px solid var(--panel-accent);
+  outline-offset:2px;
+}
+
+.yd-chart{
+  display:block;
+  width:100%;
+  min-width:620px;
+  height:auto;
+}
+
+/* Only shown where the plot is actually wider than its box. */
+.yd-swipe{
+  display:none;
+  margin:-8px 0 14px;
+  font-size:var(--fs-sm);
+  color:var(--panel-dim);
+}
+
+.yd-chart .yd-grid{
+  stroke:rgba(255,255,255,.1);
+  stroke-width:1;
+}
+
+.yd-chart .yd-axis{
+  fill:var(--panel-dim);
+  font-family:var(--mono);
+  font-size:13px;
+}
+
+.yd-chart .yd-axis-y{ text-anchor:end; }
+.yd-chart .yd-axis-x{ text-anchor:middle; }
+
+.yd-chart .yd-axis-t{
+  text-anchor:middle;
+  font-family:inherit;
+  font-size:14px;
+  letter-spacing:.01em;
+}
+
+.yd-chart .yd-dot{ fill:var(--yd-a); fill-opacity:.42; }
+.yd-chart .yd-dot.yd-b{ fill:var(--yd-b); fill-opacity:.42; }
+
+.yd-chart .yd-dot[data-on]{
+  fill-opacity:1;
+  stroke:#0b0d12;
+  stroke-width:1.2;
+}
+
+.yd-chart .yd-cut{
+  stroke:var(--yd-cut);
+  stroke-width:2;
+  stroke-dasharray:7 5;
+}
+
+.yd-chart .yd-cut-l{
+  fill:var(--yd-cut);
+  font-family:var(--mono);
+  font-size:13px;
+}
+
+/* The dots move when the slider moves. A short transition makes the
+   group B cloud visibly slide down rather than teleport, which is the
+   whole mechanism; it is dropped entirely for reduced motion, and the
+   positions are identical either way. */
+@media (prefers-reduced-motion: no-preference){
+  .yd-chart .yd-dot{ transition:cy .18s ease-out; }
+}
+
+/* ---------- the key ---------- */
+
+.yd-key{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  margin:0 0 16px;
+  padding:0;
+  list-style:none;
+  font-size:var(--fs-sm);
+  color:var(--panel-dim);
+}
+
+.yd-key li{ display:flex; align-items:center; gap:7px; }
+
+.yd-swatch{
+  width:11px; height:11px;
+  border-radius:50%;
+  background:var(--yd-a);
+  flex:0 0 auto;
+}
+
+.yd-swatch-b{ background:var(--yd-b); }
+
+.yd-swatch-in{
+  background:var(--yd-b);
+  box-shadow:0 0 0 2px rgba(255,255,255,.22);
+}
+
+.yd-swatch-cut{
+  width:16px; height:0;
+  border-radius:0;
+  border-top:2px dashed var(--yd-cut);
+  background:none;
+}
+
+/* ---------- the headline ---------- */
+
+.yd-say{
+  margin:0 0 18px;
+  padding:14px 16px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--panel-line);
+  background:rgba(255,255,255,.03);
+  font-size:var(--fs-base);
+  line-height:1.55;
+  color:var(--panel-ink);
+  min-height:5.2em;
+}
+
+/* ---------- the readout ---------- */
+
+.yd-readout{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+  gap:12px;
+  margin:0;
+  padding-top:16px;
+  border-top:1px solid var(--panel-line);
+}
+
+.yd-readout > div{ min-width:0; }
+
+.yd-readout dt{
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--panel-dim);
+  line-height:1.35;
+}
+
+.yd-readout dd{
+  margin:4px 0 0;
+  font-family:var(--mono);
+  font-size:19px;
+  color:var(--panel-ink);
+}
+
+.yd-readout dd[data-low="true"]{ color:var(--yd-cut); }
+.yd-readout dd[data-yd-cell="line"]{ color:var(--panel-accent); }
+
+.yd-readout .yd-sub{
+  display:block;
+  margin-top:3px;
+  font-family:inherit;
+  font-size:var(--fs-sm);
+  color:var(--panel-dim);
+  text-transform:none;
+  letter-spacing:0;
+}
+
+/* ---------- the real case ---------- */
+
+.yd-case{
+  max-width:66ch;
+  margin:var(--space-m) 0 var(--space-s);
+  padding:16px 18px;
+  border-left:3px solid var(--accent);
+  background:var(--bg-alt);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.yd-case p{ margin:0 0 10px; }
+.yd-case p:last-child{ margin-bottom:0; }
+
+.yd-case .yd-case-k{
+  display:block;
+  font-size:var(--fs-sm);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  opacity:.72;
+  margin-bottom:8px;
+}
+
+.yd-figs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+}
+
+.yd-figs li{ min-width:0; }
+
+.yd-figs b{
+  display:block;
+  font-family:var(--mono);
+  font-size:26px;
+  line-height:1.15;
+}
+
+.yd-figs span{
+  display:block;
+  font-size:var(--fs-sm);
+  opacity:.75;
+  max-width:24ch;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width:700px){
+  .yd-swipe{ display:block; }
+}
+
+@media (max-width:520px){
+  .yd-modes .panel-btn{ flex:1 1 100%; }
+  .yd-say{ font-size:var(--fs-md); padding:12px 13px; }
+  .yd-readout{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .yd-readout dd{ font-size:17px; }
+  .yd-figs b{ font-size:22px; }
+  .yd-case{ padding:13px 14px; }
+}

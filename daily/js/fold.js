@@ -3,7 +3,7 @@
    Added 8 December 2026 with css/fold.css. Everything load-bearing about
    a fold is the browser's: <details> opens on a click, on Enter, on
    Space, and reports its state to a screen reader, with none of this
-   file running. Delete it and the page is still twenty-two things you
+   file running. Delete it and the page is still twenty-five things you
    can open — it just will not open one for you.
 
    What it adds is the four cases the element cannot do for itself:
@@ -17,11 +17,11 @@
         is the same correction it has run since 6 November for rigs
         swapping in.
      2. the same from the address bar, on arrival and on hashchange.
-     3. one control that opens all twenty-two, for the reading the page
+     3. one control that opens all twenty-five, for the reading the page
         offered by default until today. The button is hidden in the
         markup and shown here, because without this file it could not
         work and should not be offered.
-     4. printing. A shut fold prints shut; all twenty-two are opened on
+     4. printing. A shut fold prints shut; all twenty-five are opened on
         beforeprint and put back exactly as they were afterwards. */
 (function () {
   'use strict';
@@ -73,7 +73,7 @@
     if (mark) requestAnimationFrame(function () { mark.scrollIntoView(); });
   }
 
-  /* ---------- open all twenty-two ---------- */
+  /* ---------- open all twenty-five ---------- */
 
   var btn = document.querySelector('[data-fold-all]');
   if (btn) {
