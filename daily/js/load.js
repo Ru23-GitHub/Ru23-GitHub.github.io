@@ -1,4 +1,4 @@
-/* The loader — the twenty-five sections' stylesheets and scripts,
+/* The loader — the twenty-six sections' stylesheets and scripts,
    fetched when you reach for the fold they dress
    ----------------------------------------------------------------------
    Plumbing. No section of its own, no finding, and nothing about Ruslan
@@ -20,7 +20,7 @@
    plus the small shared files a deferred section would otherwise have
    to wait for twice. css/fold.css blocks, where the section sheets do
    not, because it is the shape of the document rather than the dressing
-   of one exhibit: a page that painted twenty-five open sections and then
+   of one exhibit: a page that painted twenty-six open sections and then
    shut them would be worse than one that never folded at all.
 
    What defers. One stylesheet and one script per section, registered in
@@ -128,7 +128,8 @@
     loop: { css: 'loop.css', js: 'loop.js' },
     spare: { css: 'spare.css', js: 'spare.js' },
     build: { css: 'build.css', js: 'build.js' },
-    yard: { css: 'yard.css', js: 'yard.js' }
+    yard: { css: 'yard.css', js: 'yard.js' },
+    case: { css: 'case.css', js: 'case.js' }
   };
 
   /* Resolved against this file's own URL rather than the document's, so
@@ -139,7 +140,7 @@
   var cssBase = jsBase.replace(/js\/$/, 'css/');
 
   /* Where a stylesheet goes: immediately before the <noscript> that
-     lists all twenty-five, which is the position they were written in. If
+     lists all twenty-six, which is the position they were written in. If
      that element is ever removed, fall back to the end of <head>, which
      puts them after theme.css — a cascade this page does not currently
      depend on either way, and the <noscript> is there to keep it that

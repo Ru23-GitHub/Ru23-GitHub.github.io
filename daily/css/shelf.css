@@ -614,3 +614,29 @@
   .bag-out{ grid-template-columns:1fr; gap:14px; }
   .bag-fig dd{ margin-top:2px; }
 }
+
+/* His own spelling, under the product name — added 30 December 2026 with
+   26 / The Case. The <strong> above it is the name Nintendo and Sony
+   print on the hardware and is mine; this line is the string he actually
+   typed in his letter of 5 October, and it is the only part of the
+   caption that is his. Monospace, because the whole point of it is which
+   letter is capital, and small enough that it reads as a footnote to the
+   name rather than competing with it. */
+#shelf .device-his{
+  display:block;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:0;
+  /* The same value .device-year uses, for the same reason: var(--muted)
+     is a light-theme grey and measured under AA on this case once dark
+     mode lifted the panel. */
+  color:#8a93a4;
+  margin-top:3px;
+}
+
+#shelf .device-his::before{
+  content:"he typed: ";
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  opacity:.75;
+}

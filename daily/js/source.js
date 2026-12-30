@@ -100,7 +100,8 @@
     loop: 'ai',
     spare: '__other',
     build: '__other',
-    yard: 'ai'
+    yard: 'ai',
+    case: 'retro'
   };
 
   /* The page's own table of contents, which is the navigator at the top:

@@ -459,6 +459,15 @@
       src: 'bio',
       a: 'Every other demonstration here argues about the inputs, the cut-off or what happens after the output. This one is about the column marked <em>the right answer</em>. A real health-care tool ranked patients for extra care by predicting next year&rsquo;s spending, because spending is in everybody&rsquo;s file and sickness is not &mdash; and less is spent on equally sick Black patients, so the model inherited that and nobody had to give it race. On a thousand invented patients, built so the two groups are identical in how sick they are, ranking by money hands one group a fraction of the places it would get by any honest count, and leaves out people with nine conditions to enrol people with three. Point the same model at the number of conditions and the gap closes. The real study is Obermeyer and colleagues in <em>Science</em>, 2019; the reading is mine, and what is his is the clause it is built on.',
       go: ['#yard', 'The Yardstick']
+    },
+    {
+      id: 'case',
+
+      q: 'How does he write? / did this page ever change his words?',
+      keys: [[8,'capital'],[8,'capitals'],[8,'lower case'],[8,'lowercase'],[8,'uppercase'],[7,'spelling'],[7,'how does he write'],[7,'how he writes'],[6,'change his words'],[6,'changed his words'],[6,'misquote'],[6,'typo'],[5,'edit his words'],[5,'tidy'],[5,'corrected'],[4,'game boy'],[4,'nintendo'],[4,'grammar'],[3,'punctuation']],
+      src: 'mail1',
+      a: 'In everything he has written here &mdash; his bio and two emails &mdash; there are twenty-two names and titles, and seventeen carry a capital. The five that do not are consecutive, they are in one sentence of one letter, and they are the five Nintendo machines on his shelf: he typed <em>game boy, game boy color, game boy advance, game boy advance sp, ds</em>, and capitalised the one Sony. This page had been printing all five in Nintendo&rsquo;s capitals, which is fair enough in its own prose &mdash; and in six places it had those capitals signed as <em>his words</em>, which was not. Fixed on 30 December 2026, with a live check so it cannot happen again unnoticed. The reading is mine; what is his is the letter.',
+      go: ['#case', 'The Case']
     }
   ];
 
