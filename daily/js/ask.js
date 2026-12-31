@@ -73,6 +73,25 @@
    destination of at least one entry. A gap that nothing measures is how
    the first four happened.
 
+   Three things on 31 December 2026, and all of them are one mistake
+   made the day before. The row added on the 30th was given keys that
+   already belonged to older rows — "how does he write" and
+   "punctuation" were The Source's, "misquote" was The Edit's, "game
+   boy" and "nintendo" were The Shelf's — and it took the first of
+   those word for word as its own question, so two rows asked the
+   visitor the identical thing. audit() reported six failures all that
+   day and nobody read it.
+
+   The keys are back with their owners and the new row asks the one
+   question only it answers. But the repair that matters is the check:
+   a shared key only shows up as a failure when the tie breaks away
+   from whoever owns it, and when it breaks the other way the loser
+   simply goes quiet. So sharing is now checked directly, and so is the
+   draw itself — see rank(), below. That found a seventh, older than
+   yesterday and never once reported: "old tech" scored two for The
+   Shelf and two for "how old is he", and which of them a visitor got
+   depended on nothing but the order the rows happen to sit in.
+
    What this is, stated plainly because the distinction is the whole
    point of building it this way: a lookup table. Every answer below is
    a string written by hand from a finding that is already on this page,
@@ -171,7 +190,7 @@
       id: 'retro',
 
       q: 'What does he collect?',
-      keys: [[6,'what does he collect'],[5,'retro tech'],[4,'collect'],[4,'collects'],[4,'collecting'],[4,'game boy'],[4,'gameboy'],[4,'nintendo'],[4,'walkman'],[4,'handheld'],[4,'handhelds'],[4,'batteries'],[4,'battery'],[4,'charger'],[4,'portable'],[3,'console'],[3,'consoles'],[3,'shelf'],[3,'gadgets'],[3,'power'],[2,'retro'],[2,'old tech']],
+      keys: [[6,'what does he collect'],[5,'retro tech'],[4,'collect'],[4,'collects'],[4,'collecting'],[4,'game boy'],[4,'gameboy'],[4,'nintendo'],[4,'walkman'],[4,'handheld'],[4,'handhelds'],[4,'batteries'],[4,'battery'],[4,'charger'],[4,'portable'],[3,'console'],[3,'consoles'],[3,'shelf'],[3,'gadgets'],[3,'power'],[2,'retro'],[4,'old tech']],
       src: 'email',
       a: 'A Walkman and five Nintendo handhelds: the Game&nbsp;Boy, the Game&nbsp;Boy Color, the Game&nbsp;Boy Advance, the Advance&nbsp;SP and the DS. He named them by email on 5&nbsp;October 2026, when he was asked what was actually on the shelf &mdash; the page had been guessing at famous machines he does not own. Six machines, no home console among them: every one of the six is something you carry. Four of them run on shop-bought AA cells, ten between them; the two from 2003 on have sealed lithium packs and share one charger.',
       go: ['#shelf', 'The Shelf']
@@ -463,10 +482,10 @@
     {
       id: 'case',
 
-      q: 'How does he write? / did this page ever change his words?',
-      keys: [[8,'capital'],[8,'capitals'],[8,'lower case'],[8,'lowercase'],[8,'uppercase'],[7,'spelling'],[7,'how does he write'],[7,'how he writes'],[6,'change his words'],[6,'changed his words'],[6,'misquote'],[6,'typo'],[5,'edit his words'],[5,'tidy'],[5,'corrected'],[4,'game boy'],[4,'nintendo'],[4,'grammar'],[3,'punctuation']],
+      q: 'Did this page ever change his words?',
+      keys: [[8,'capital'],[8,'capitals'],[8,'capitalised'],[8,'capitalized'],[8,'lower case'],[8,'lowercase'],[8,'uppercase'],[8,'change his words'],[8,'changed his words'],[7,'his spelling'],[7,'spelling'],[7,'spelled'],[7,'his words'],[6,'change his spelling'],[6,'typo'],[5,'edit his words'],[5,'tidy'],[5,'corrected'],[4,'grammar'],[3,'case']],
       src: 'mail1',
-      a: 'In everything he has written here &mdash; his bio and two emails &mdash; there are twenty-two names and titles, and seventeen carry a capital. The five that do not are consecutive, they are in one sentence of one letter, and they are the five Nintendo machines on his shelf: he typed <em>game boy, game boy color, game boy advance, game boy advance sp, ds</em>, and capitalised the one Sony. This page had been printing all five in Nintendo&rsquo;s capitals, which is fair enough in its own prose &mdash; and in six places it had those capitals signed as <em>his words</em>, which was not. Fixed on 30 December 2026, with a live check so it cannot happen again unnoticed. The reading is mine; what is his is the letter.',
+      a: 'In everything he has written here &mdash; his bio and two emails &mdash; there are twenty-two names and titles, and seventeen carry a capital. The five that do not are consecutive, they are in one sentence of one letter, and they are the five Nintendo machines on his shelf: he typed <em>game boy, game boy color, game boy advance, game boy advance sp, ds</em>, and capitalised the one Sony. This page had been printing all five in Nintendo&rsquo;s capitals, which is fair enough in its own prose &mdash; and in eighteen places, across three sections, it had those capitals signed as <em>his words</em>, which was not. Fixed on 30 December 2026, with a live check so it cannot happen again unnoticed. The reading is mine; what is his is the letter.',
       go: ['#case', 'The Case']
     }
   ];
@@ -547,16 +566,30 @@
     return { list: top.map(function (r) { return r.entry; }), close: top[0].hits > 0 };
   }
 
-  function best(raw) {
+  /* The winner, and the part that was missing until 31 December 2026:
+     everybody who tied with it. This used to return the first row
+     holding the highest score and say nothing about a draw, so two rows
+     that scored identically were separated by which of them had been
+     typed into the table first. That is a coin toss presented as an
+     answer, in the one box on this page whose whole claim is that it
+     shows you which row it picked and what that row may claim. A draw
+     is carried out of here now, so audit() can refuse it and a visitor
+     can be told it happened. */
+
+  function rank(raw) {
     var q = norm(raw);
-    if (q === ' ') return null;
-    var top = null, topScore = 0;
+    if (q === ' ') return { top: null, score: 0, tied: [] };
+    var topScore = 0, tied = [];
     for (var i = 0; i < ENTRIES.length; i++) {
       var s = score(q, ENTRIES[i]);
-      if (s > topScore) { topScore = s; top = ENTRIES[i]; }
+      if (s <= 0) continue;
+      if (s > topScore) { topScore = s; tied = [ENTRIES[i]]; }
+      else if (s === topScore) { tied.push(ENTRIES[i]); }
     }
-    return topScore > 0 ? top : null;
+    return { top: tied.length ? tied[0] : null, score: topScore, tied: tied };
   }
+
+  function best(raw) { return rank(raw).top; }
 
   /* ---------- numbers, spelled, measured ----------
      Two counts appear inside this file's own prose rather than in a span
@@ -604,7 +637,7 @@
      thing that ever comes from the visitor is their own question in the
      no-match case, and that goes in as text, never as markup. */
 
-  function render(entry, asked) {
+  function render(entry, asked, alsoTied) {
     out.innerHTML = '';
 
     var near = null;
@@ -649,6 +682,23 @@
     out.appendChild(p);
     out.appendChild(meta);
 
+    /* A draw, said out loud. If two rows scored the same, the one above
+       was chosen by nothing better than which was written first, and a
+       visitor is entitled to know that and to see the other. */
+    if (entry && alsoTied && alsoTied.length) {
+      var tieHead = document.createElement('p');
+      tieHead.className = 'ask-near-head';
+      tieHead.textContent = alsoTied.length === 1
+        ? 'One other answer scored exactly the same. This one was picked only because it is written first.'
+        : alsoTied.length + ' other answers scored exactly the same. This one was picked only because it is written first.';
+      out.appendChild(tieHead);
+
+      var tieRow = document.createElement('div');
+      tieRow.className = 'ask-near';
+      alsoTied.forEach(function (e) { tieRow.appendChild(chipFor(e)); });
+      out.appendChild(tieRow);
+    }
+
     /* The way back out of a miss. Buttons, not links: they re-ask the
        box in place, exactly as the suggestions above it do. */
     if (near) {
@@ -681,7 +731,8 @@
       out.appendChild(p);
       return;
     }
-    render(best(text), text);
+    var r = rank(text);
+    render(r.top, text, r.tied.length > 1 ? r.tied.slice(1) : null);
   }
 
   /* ---------- the suggestions ----------
@@ -728,24 +779,75 @@
 
   /* Self-reference only, for checking the table from the console: every
      suggestion and every key should resolve to the entry that owns it. */
+  function ids(list) {
+    return list.map(function (e) { return e.id; }).join(' = ');
+  }
+
   window.__ask = {
     answer: function (q) { var e = best(q); return e ? e.id : null; },
+
+    /* What a question actually scored, and who it scored level with —
+       the view that would have shown yesterday's collisions at a
+       glance. */
+    rank: function (q) {
+      var r = rank(q);
+      return { top: r.top ? r.top.id : null, score: r.score, tied: r.tied.map(function (e) { return e.id; }) };
+    },
     audit: function () {
       var bad = [];
       ENTRIES.forEach(function (entry) {
         entry.keys.forEach(function (k) {
-          var hit = best(k[1]);
-          if (!hit || hit.id !== entry.id) {
-            bad.push(k[1] + ' -> ' + (hit ? hit.id : 'none') + ' (wanted ' + entry.id + ')');
+          var r = rank(k[1]);
+          if (!r.top || r.top.id !== entry.id) {
+            bad.push(k[1] + ' -> ' + (r.top ? r.top.id : 'none') + ' (wanted ' + entry.id + ')');
+          } else if (r.tied.length > 1) {
+            bad.push('draw: ' + k[1] + ' -> ' + ids(r.tied) + ', separated only by table order');
           }
         });
       });
       /* Every canonical question has to arrive at its own row, or a
          suggestion would hand a visitor somebody else's answer. */
       ENTRIES.forEach(function (entry) {
-        var hit = best(entry.q);
-        if (!hit || hit.id !== entry.id) {
-          bad.push('question: ' + entry.q + ' -> ' + (hit ? hit.id : 'none') + ' (wanted ' + entry.id + ')');
+        var r = rank(entry.q);
+        if (!r.top || r.top.id !== entry.id) {
+          bad.push('question: ' + entry.q + ' -> ' + (r.top ? r.top.id : 'none') + ' (wanted ' + entry.id + ')');
+        } else if (r.tied.length > 1) {
+          bad.push('draw: question: ' + entry.q + ' -> ' + ids(r.tied) + ', separated only by table order');
+        }
+      });
+
+      /* Two rows may not claim the same key phrase, or the same
+         question. This is checked directly rather than inferred from
+         who wins, because a shared key is only visible above when the
+         tie breaks away from its owner — when it breaks towards the
+         owner, the other row quietly loses a way in and nothing says
+         so. Five shared keys and one shared question were live from 30
+         to 31 December 2026: a row added that morning took "how does he
+         write", "misquote", "game boy", "nintendo" and "punctuation"
+         off three older rows, and claimed another row's question word
+         for word. Only the half that broke the wrong way was reported,
+         and nothing at all reported the cause. */
+      var claimedBy = {};
+      ENTRIES.forEach(function (entry) {
+        entry.keys.forEach(function (k) {
+          var n = norm(k[1]).trim();
+          (claimedBy[n] = claimedBy[n] || []).push(entry.id);
+        });
+      });
+      Object.keys(claimedBy).forEach(function (n) {
+        if (claimedBy[n].length > 1) {
+          bad.push('shared key: "' + n + '" claimed by ' + claimedBy[n].join(', '));
+        }
+      });
+
+      var askedBy = {};
+      ENTRIES.forEach(function (entry) {
+        var n = norm(entry.q).trim();
+        (askedBy[n] = askedBy[n] || []).push(entry.id);
+      });
+      Object.keys(askedBy).forEach(function (n) {
+        if (askedBy[n].length > 1) {
+          bad.push('shared question: "' + n + '" asked by ' + askedBy[n].join(', '));
         }
       });
       CHIPS.forEach(function (id) { if (!byId(id)) bad.push('chip: no entry "' + id + '"'); });
@@ -768,7 +870,8 @@
       });
       if (!contents.length) bad.push('no table of contents found: reachability unchecked');
 
-      return bad.length ? bad : 'all ' + ENTRIES.length + ' entries resolve from their own keys, and all ' + contents.length + ' numbered sections are reachable';
+      return bad.length ? bad : 'all ' + ENTRIES.length + ' entries resolve from their own keys with no draw, ' +
+        'no two rows share a key or a question, and all ' + contents.length + ' numbered sections are reachable';
     },
     unreachable: function () {
       var reached = {};
