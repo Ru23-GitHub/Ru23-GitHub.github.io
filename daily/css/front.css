@@ -660,6 +660,28 @@
   color:var(--muted);
 }
 
+/* How long he took, on the two rows he answered ------------------------
+   Added 1 January 2027. The digest used to time exactly one thing about
+   him: the letter he has not answered, counted to the day and climbing.
+   His two replies carried a bare date and no duration, so the only
+   measured fact about him in his own block was a silence.
+
+   Same pill as .ft-flag beside it and deliberately so — these are the
+   counterpart to it — but solid-bordered, because unlike a blank this
+   is something known. Both durations are measured in the browser by
+   js/open.js off the <time> stamps already in 11 · The Correspondence,
+   which is markup that is in the document whether or not that fold has
+   ever been opened. Nothing new is typed. */
+#about .ft-turn{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+
 /* The two doors on the blanks -------------------------------------------
    Added 17 December 2026. Two of the four things his bio names in his
    free time have no content on this page, and the only person who can
