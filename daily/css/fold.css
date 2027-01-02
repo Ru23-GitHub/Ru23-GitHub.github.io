@@ -416,3 +416,85 @@ section.folded#contact{
    the paragraph inside is dressed without repeating its rules here. The
    run of console names is long and has no spaces inside each name. */
 .ev-checks .prov-body code{ overflow-wrap:anywhere; }
+
+/* ---------- the strands: what kind of thing each fold is ----------
+
+   Added 2 January 2027. The twenty-six are in the order they were
+   built, which is nothing to do with Ruslan, and until today the only
+   way to know whether the next row was about him, about the subject he
+   says interests him, about the repository he shipped, or about this
+   page auditing itself, was to open it. Fourteen of the twenty-six are
+   readings of him; four are this page talking about its own machinery.
+   Somebody opening three rows at random could easily have met two that
+   were not about him at all.
+
+   So every summary now names its strand, in the markup rather than from
+   script: with JavaScript off the chips are still there and still
+   right. The dot carries the colour and the word carries the meaning —
+   the word is the label, never the colour alone.
+
+   It rides the codename's line rather than taking a line of its own,
+   because the shut index is the screen most arrivals actually stop at
+   and twenty-six extra rows of chrome on it would be the opposite of
+   the point. On a narrow screen it wraps under the codename instead. */
+
+:root{
+  --st-him:#2f7d5a;
+  --st-built:#95601d;
+  --st-interest:#6a42a6;
+  --st-page:#6b7280;
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --st-him:#6fd6a6;
+    --st-built:#e0a45c;
+    --st-interest:#b79bf0;
+    --st-page:#9aa3b4;
+  }
+}
+
+:root[data-theme="dark"]{
+  --st-him:#6fd6a6;
+  --st-built:#e0a45c;
+  --st-interest:#b79bf0;
+  --st-page:#9aa3b4;
+}
+
+.fold-head{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 10px;
+}
+
+.fold-strand{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  flex:0 0 auto;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.fs-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--st-page);
+}
+
+[data-strand-tag="him"] .fs-dot{ background:var(--st-him); }
+[data-strand-tag="built"] .fs-dot{ background:var(--st-built); }
+[data-strand-tag="interest"] .fs-dot{ background:var(--st-interest); }
+[data-strand-tag="page"] .fs-dot{ background:var(--st-page); }
+
+/* The codename goes to the accent on hover and when open; the strand is
+   a label about the row, not part of the link's own emphasis, so it
+   stays where it is. */
+.fold-sum:hover .fold-strand,
+.fold[open] > .fold-sum .fold-strand{ color:var(--muted); }

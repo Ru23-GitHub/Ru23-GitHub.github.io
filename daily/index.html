@@ -134,133 +134,141 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
           </ol>
 
           <span class="rail-k">The <span data-fig="findings">twenty-six</span> &mdash; in page order</span>
+
+          <!-- Narrowing the list to one strand. Built and shown by
+               js/strand.js, which also counts each strand off the
+               document, so no figure here can go stale or be typed
+               wrong. Without that file this stays empty and hidden and
+               the list below is all twenty-six, as it always was. -->
+          <ul class="rail-strands" data-rail-strands hidden></ul>
+
           <ol class="rail-list">
-            <li><a href="#source" data-no="01" data-name="The Source">
+            <li data-strand="him"><a href="#source" data-no="01" data-name="The Source">
               <span class="rail-no" aria-hidden="true">01</span>
               <span class="rail-t">The Source</span>
               <span class="rail-d">His bio, read clause by clause</span>
             </a></li>
-            <li><a href="#north" data-no="02" data-name="The Drive">
+            <li data-strand="him"><a href="#north" data-no="02" data-name="The Drive">
               <span class="rail-no" aria-hidden="true">02</span>
               <span class="rail-t">The Drive</span>
               <span class="rail-d">Portland to Seattle, 175 miles north, and what the two degrees of latitude do to his daylight</span>
             </a></li>
-            <li><a href="#shelf" data-no="03" data-name="The Shelf">
+            <li data-strand="him"><a href="#shelf" data-no="03" data-name="The Shelf">
               <span class="rail-no" aria-hidden="true">03</span>
               <span class="rail-t">The Shelf</span>
               <span class="rail-d">A Walkman and five Nintendo handhelds</span>
             </a></li>
-            <li><a href="#booth" data-no="04" data-name="The Booth">
+            <li data-strand="him"><a href="#booth" data-no="04" data-name="The Booth">
               <span class="rail-no" aria-hidden="true">04</span>
               <span class="rail-t">The Booth</span>
               <span class="rail-d">Bad karaoke, keshi&rsquo;s <em>Soft Spot</em> &mdash; and the one machine of his that plays music</span>
             </a></li>
-            <li><a href="#stack" data-no="05" data-name="The Stack">
+            <li data-strand="him"><a href="#stack" data-no="05" data-name="The Stack">
               <span class="rail-no" aria-hidden="true">05</span>
               <span class="rail-t">The Stack</span>
               <span class="rail-d">Six skills, and the odd one out</span>
             </a></li>
-            <li><a href="#threshold" data-no="06" data-name="The Line">
+            <li data-strand="interest"><a href="#threshold" data-no="06" data-name="The Line">
               <span class="rail-no" aria-hidden="true">06</span>
               <span class="rail-t">The Line</span>
               <span class="rail-d">The societal impact of AI tools &mdash; his one stated interest</span>
             </a></li>
-            <li><a href="#handover" data-no="07" data-name="The Handover">
+            <li data-strand="page"><a href="#handover" data-no="07" data-name="The Handover">
               <span class="rail-no" aria-hidden="true">07</span>
               <span class="rail-t">The Handover</span>
               <span class="rail-d">He gave this page away, and first wrote down what it may never take</span>
             </a></li>
-            <li><a href="#contact" data-no="08" data-name="The Doors">
+            <li data-strand="him"><a href="#contact" data-no="08" data-name="The Doors">
               <span class="rail-no" aria-hidden="true">08</span>
               <span class="rail-t">The Doors</span>
               <span class="rail-d">Eight spellings of one name &mdash; and his contact links</span>
             </a></li>
-            <li><a href="#resume" data-no="09" data-name="The Resume">
+            <li data-strand="him"><a href="#resume" data-no="09" data-name="The Resume">
               <span class="rail-no" aria-hidden="true">09</span>
               <span class="rail-t">The Resume</span>
               <span class="rail-d">The one thing he didn&rsquo;t commit, and the door this page can&rsquo;t open</span>
             </a></li>
-            <li><a href="#proxy" data-no="10" data-name="The Proxy">
+            <li data-strand="interest"><a href="#proxy" data-no="10" data-name="The Proxy">
               <span class="rail-no" aria-hidden="true">10</span>
               <span class="rail-t">The Proxy</span>
               <span class="rail-d">Delete the protected attribute and the gap does not move</span>
             </a></li>
-            <li><a href="#post" data-no="11" data-name="The Correspondence">
+            <li data-strand="page"><a href="#post" data-no="11" data-name="The Correspondence">
               <span class="rail-no" aria-hidden="true">11</span>
               <span class="rail-t">The Correspondence</span>
               <span class="rail-d">Three letters out, two back, fifty-four words</span>
             </a></li>
-            <li><a href="#fit" data-no="12" data-name="The Fit">
+            <li data-strand="him"><a href="#fit" data-no="12" data-name="The Fit">
               <span class="rail-no" aria-hidden="true">12</span>
               <span class="rail-t">The Fit</span>
               <span class="rail-d">Fifty-three words, and a 1989 screen exactly eighteen rows tall</span>
             </a></li>
-            <li><a href="#chime" data-no="13" data-name="The Chime">
+            <li data-strand="him"><a href="#chime" data-no="13" data-name="The Chime">
               <span class="rail-no" aria-hidden="true">13</span>
               <span class="rail-t">The Chime</span>
               <span class="rail-d">His name is a link, and it goes to a Game&nbsp;Boy Advance switching on</span>
             </a></li>
-            <li><a href="#sieve" data-no="14" data-name="The Sieve">
+            <li data-strand="interest"><a href="#sieve" data-no="14" data-name="The Sieve">
               <span class="rail-no" aria-hidden="true">14</span>
               <span class="rail-t">The Sieve</span>
               <span class="rail-d">His bio says <em>for better or worse</em>; the first two were both worse</span>
             </a></li>
-            <li><a href="#heart" data-no="15" data-name="The Heart">
+            <li data-strand="him"><a href="#heart" data-no="15" data-name="The Heart">
               <span class="rail-no" aria-hidden="true">15</span>
               <span class="rail-t">The Heart</span>
               <span class="rail-d">Six times he softens something about himself. Twice he doesn&rsquo;t.</span>
             </a></li>
-            <li><a href="#night" data-no="16" data-name="The Night">
+            <li data-strand="built"><a href="#night" data-no="16" data-name="The Night">
               <span class="rail-no" aria-hidden="true">16</span>
               <span class="rail-t">The Night</span>
               <span class="rail-d">Seven commits, two evenings &mdash; and he is the last thing that arrived</span>
             </a></li>
-            <li><a href="#edit" data-no="17" data-name="The Edit">
+            <li data-strand="page"><a href="#edit" data-no="17" data-name="The Edit">
               <span class="rail-no" aria-hidden="true">17</span>
               <span class="rail-t">The Edit</span>
               <span class="rail-d">Every quotation of him here, re-checked against his own words on every load</span>
             </a></li>
-            <li><a href="#label" data-no="18" data-name="The Label">
+            <li data-strand="him"><a href="#label" data-no="18" data-name="The Label">
               <span class="rail-no" aria-hidden="true">18</span>
               <span class="rail-t">The Label</span>
               <span class="rail-d">His bio ends on a floppy disk, and nothing on his shelf reads one</span>
             </a></li>
-            <li><a href="#palette" data-no="19" data-name="The Palette">
+            <li data-strand="him"><a href="#palette" data-no="19" data-name="The Palette">
               <span class="rail-no" aria-hidden="true">19</span>
               <span class="rail-t">The Palette</span>
               <span class="rail-d">Seven colors typed to six digits, and two left to your phone</span>
             </a></li>
-            <li><a href="#screens" data-no="20" data-name="The Screens">
+            <li data-strand="him"><a href="#screens" data-no="20" data-name="The Screens">
               <span class="rail-no" aria-hidden="true">20</span>
               <span class="rail-t">The Screens</span>
               <span class="rail-d">His face, on each of the six screens he collects</span>
             </a></li>
-            <li><a href="#seam" data-no="21" data-name="The Seam">
+            <li data-strand="him"><a href="#seam" data-no="21" data-name="The Seam">
               <span class="rail-no" aria-hidden="true">21</span>
               <span class="rail-t">The Seam</span>
               <span class="rail-d">His bio and his skills list share two words</span>
             </a></li>
-            <li><a href="#loop" data-no="22" data-name="The Loop">
+            <li data-strand="interest"><a href="#loop" data-no="22" data-name="The Loop">
               <span class="rail-no" aria-hidden="true">22</span>
               <span class="rail-t">The Loop</span>
               <span class="rail-d">A model that learns where to look from where it looked</span>
             </a></li>
-            <li><a href="#spare" data-no="23" data-name="The Spare">
+            <li data-strand="built"><a href="#spare" data-no="23" data-name="The Spare">
               <span class="rail-no" aria-hidden="true">23</span>
               <span class="rail-t">The Spare</span>
               <span class="rail-d">A typeface fetched for one word, and used for sixty-eight hours</span>
             </a></li>
-            <li><a href="#build" data-no="24" data-name="The Build">
+            <li data-strand="built"><a href="#build" data-no="24" data-name="The Build">
               <span class="rail-no" aria-hidden="true">24</span>
               <span class="rail-t">The Build</span>
               <span class="rail-d">His six skills against the one project on this domain you can read to the byte</span>
             </a></li>
-            <li><a href="#yard" data-no="25" data-name="The Yardstick">
+            <li data-strand="interest"><a href="#yard" data-no="25" data-name="The Yardstick">
               <span class="rail-no" aria-hidden="true">25</span>
               <span class="rail-t">The Yardstick</span>
               <span class="rail-d">The bias no deleted column reaches, because it is in the answer key</span>
             </a></li>
-            <li><a href="#case" data-no="26" data-name="The Case">
+            <li data-strand="page"><a href="#case" data-no="26" data-name="The Case">
               <span class="rail-no" aria-hidden="true">26</span>
               <span class="rail-t">The Case</span>
               <span class="rail-d">He typed five of his six machines in lower case, and this page has been putting the capitals back</span>
@@ -573,22 +581,25 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
         <details class="ev-checks">
           <summary><span class="prov-mark" aria-hidden="true"></span><span class="prov-label">Check it yourself, in the console</span></summary>
-          <p class="prov-body" data-from="agent">Every rig here prints what it read and how it read it, and several refuse to draw at all rather than publish a figure they cannot stand behind. Open the fold you care about first, since its script is not fetched until you do. The page as a whole: <code>__figs.stale()</code>, <code>__prov.audit()</code>, <code>__floor.audit()</code>, <code>__fold.audit()</code>, <code>__load.placeholders()</code>, <code>__load.weight()</code>, <code>__ask.audit()</code>, <code>__ask.rank('&hellip;')</code>, <code>__edit.audit()</code>, <code>__source.problems</code>. One section apiece: <code>__daylight</code>, <code>__shelf.bag.audit()</code>, <code>__doors.audit()</code>, <code>__doors.renders()</code>, <code>__resume.audit()</code>, <code>__proxy.audit()</code>, <code>__proxy.sweep()</code>, <code>__post.audit()</code>, <code>__fit.audit()</code>, <code>__chime.audit()</code>, <code>__sieve.audit()</code>, <code>__heart.audit()</code>, <code>__night.audit()</code>, <code>__label.audit()</code>, <code>__palette.audit()</code>, <code>__screens.audit()</code>, <code>__seam.audit()</code>, <code>__loop.audit()</code>, <code>__loop.sweep()</code>, <code>__spare.audit()</code>, <code>__build.audit()</code>. Each is on <code>window</code>.</p>
+          <p class="prov-body" data-from="agent">Every rig here prints what it read and how it read it, and several refuse to draw at all rather than publish a figure they cannot stand behind. Open the fold you care about first, since its script is not fetched until you do. The page as a whole: <code>__figs.stale()</code>, <code>__prov.audit()</code>, <code>__floor.audit()</code>, <code>__fold.audit()</code>, <code>__strand.audit()</code>, <code>__load.placeholders()</code>, <code>__load.weight()</code>, <code>__ask.audit()</code>, <code>__ask.rank('&hellip;')</code>, <code>__edit.audit()</code>, <code>__source.problems</code>. One section apiece: <code>__daylight</code>, <code>__shelf.bag.audit()</code>, <code>__doors.audit()</code>, <code>__doors.renders()</code>, <code>__resume.audit()</code>, <code>__proxy.audit()</code>, <code>__proxy.sweep()</code>, <code>__post.audit()</code>, <code>__fit.audit()</code>, <code>__chime.audit()</code>, <code>__sieve.audit()</code>, <code>__heart.audit()</code>, <code>__night.audit()</code>, <code>__label.audit()</code>, <code>__palette.audit()</code>, <code>__screens.audit()</code>, <code>__seam.audit()</code>, <code>__loop.audit()</code>, <code>__loop.sweep()</code>, <code>__spare.audit()</code>, <code>__build.audit()</code>. Each is on <code>window</code>.</p>
         </details>
       </div>
 
-      <p class="fold-all-line" data-from="agent"><span data-fig="findings">Twenty-six</span> arguments about him follow, each folded shut and each one line of its own. Open the ones you want: a fold fetches its stylesheet and its script when you reach for it, and not before.</p>
+      <p class="fold-all-line" data-from="agent"><span data-fig="findings">Twenty-six</span> arguments about him follow, each folded shut and each one line of its own &mdash; <strong>in the order I built them, one a day, which is an accident of this routine and nothing to do with him.</strong> <span data-fig="strand-him">Fourteen</span> of them read his own words, files and letters. <span data-fig="strand-interest">Five</span> work through the one subject he says interests him. <span data-fig="strand-built">Three</span> read the repository he shipped. And <span data-fig="strand-page">four</span> are this page auditing its own machinery rather than saying anything about Ruslan at all. Until today the only way to know which kind the next row was, was to open it; every row now says so before you do, and the menu at the top of the screen will narrow the list to one kind. Open the ones you want: a fold fetches its stylesheet and its script when you reach for it, and not before.</p>
       <button class="fold-all-btn" type="button" data-fold-all hidden></button>
     </div>
   </div>
 
-  <section id="source" class="folded">
+  <section id="source" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-source">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">01</span>
           <span class="fold-txt">
-            <span class="fold-name">The Source</span>
+            <span class="fold-head">
+              <span class="fold-name">The Source</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">His bio, read clause by clause</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -699,13 +710,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="north" class="folded">
+  <section id="north" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-north">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">02</span>
           <span class="fold-txt">
-            <span class="fold-name">The Drive</span>
+            <span class="fold-head">
+              <span class="fold-name">The Drive</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Portland to Seattle, 175 miles north, and what that does to his daylight</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -855,13 +869,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="shelf" class="folded">
+  <section id="shelf" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-shelf">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">03</span>
           <span class="fold-txt">
-            <span class="fold-name">The Shelf</span>
+            <span class="fold-head">
+              <span class="fold-name">The Shelf</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">A Walkman and five Nintendo handhelds</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1181,13 +1198,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="booth" class="folded">
+  <section id="booth" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-booth">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">04</span>
           <span class="fold-txt">
-            <span class="fold-name">The Booth</span>
+            <span class="fold-head">
+              <span class="fold-name">The Booth</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Bad karaoke, keshi&rsquo;s <em>Soft Spot</em> &mdash; and the one machine of his that plays music</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1298,13 +1318,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="stack" class="folded">
+  <section id="stack" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-stack">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">05</span>
           <span class="fold-txt">
-            <span class="fold-name">The Stack</span>
+            <span class="fold-head">
+              <span class="fold-name">The Stack</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Six skills, and the odd one out</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1393,13 +1416,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="threshold" class="folded">
+  <section id="threshold" class="folded" data-strand="interest">
     <div class="container">
       <details class="fold" data-fold id="fold-threshold">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">06</span>
           <span class="fold-txt">
-            <span class="fold-name">The Line</span>
+            <span class="fold-head">
+              <span class="fold-name">The Line</span>
+              <span class="fold-strand" data-strand-tag="interest"><span class="fs-dot" aria-hidden="true"></span>his interest</span>
+            </span>
             <span class="fold-d">The societal impact of AI tools &mdash; his one stated interest</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1546,13 +1572,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        readings, was touched. The change log is the record of this
        page's corrections; repeating it at the foot of every section was
        the maintenance diary growing back in a new place. -->
-  <section id="handover" class="folded">
+  <section id="handover" class="folded" data-strand="page">
     <div class="container">
       <details class="fold" data-fold id="fold-handover">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">07</span>
           <span class="fold-txt">
-            <span class="fold-name">The Handover</span>
+            <span class="fold-head">
+              <span class="fold-name">The Handover</span>
+              <span class="fold-strand" data-strand-tag="page"><span class="fs-dot" aria-hidden="true"></span>this page</span>
+            </span>
             <span class="fold-d">He gave this page away, and first wrote down what it may never take</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1606,13 +1635,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
       </details>
     </div>
   </section>
-  <section id="contact" class="folded">
+  <section id="contact" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-contact">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">08</span>
           <span class="fold-txt">
-            <span class="fold-name">The Doors</span>
+            <span class="fold-head">
+              <span class="fold-name">The Doors</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Eight spellings of one name &mdash; and his contact links</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1747,13 +1779,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        one clause — was one of the nine deleted that day. His live resume
        link is in .rs-door below, in the markup, outside the rig, and
        js/resume.js never touches it. -->
-  <section id="resume" class="folded">
+  <section id="resume" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-resume">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">09</span>
           <span class="fold-txt">
-            <span class="fold-name">The Resume</span>
+            <span class="fold-head">
+              <span class="fold-name">The Resume</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">The one thing he didn&rsquo;t commit, and the door this page can&rsquo;t open</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -1873,13 +1908,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        is a pair, and 06 links down to it twice. It stays here because
        the numbering follows the order things were built, and one
        renumbering in a day is enough. -->
-  <section id="proxy" class="folded">
+  <section id="proxy" class="folded" data-strand="interest">
     <div class="container">
       <details class="fold" data-fold id="fold-proxy">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">10</span>
           <span class="fold-txt">
-            <span class="fold-name">The Proxy</span>
+            <span class="fold-head">
+              <span class="fold-name">The Proxy</span>
+              <span class="fold-strand" data-strand-tag="interest"><span class="fs-dot" aria-hidden="true"></span>his interest</span>
+            </span>
             <span class="fold-d">Delete the protected attribute and the gap does not move</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2047,13 +2085,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        It is the only section on the page whose source is neither his
        repository nor his bio, which is the reason it exists: the channel
        those four facts came through had never been shown. -->
-  <section id="post" class="folded">
+  <section id="post" class="folded" data-strand="page">
     <div class="container">
       <details class="fold" data-fold id="fold-post">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">11</span>
           <span class="fold-txt">
-            <span class="fold-name">The Correspondence</span>
+            <span class="fold-head">
+              <span class="fold-name">The Correspondence</span>
+              <span class="fold-strand" data-strand-tag="page"><span class="fs-dot" aria-hidden="true"></span>this page</span>
+            </span>
             <span class="fold-d">Three letters out, two back, fifty-four words</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2174,13 +2215,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
-  <section id="fit" class="folded">
+  <section id="fit" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-fit">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">12</span>
           <span class="fold-txt">
-            <span class="fold-name">The Fit</span>
+            <span class="fold-head">
+              <span class="fold-name">The Fit</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Fifty-three words, and a 1989 screen exactly eighteen rows tall</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2224,13 +2268,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
-  <section id="chime" class="folded">
+  <section id="chime" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-chime">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">13</span>
           <span class="fold-txt">
-            <span class="fold-name">The Chime</span>
+            <span class="fold-head">
+              <span class="fold-name">The Chime</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">His name is a link, and it goes to a Game&nbsp;Boy Advance switching on</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2304,13 +2351,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
-  <section id="sieve" class="folded">
+  <section id="sieve" class="folded" data-strand="interest">
     <div class="container">
       <details class="fold" data-fold id="fold-sieve">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">14</span>
           <span class="fold-txt">
-            <span class="fold-name">The Sieve</span>
+            <span class="fold-head">
+              <span class="fold-name">The Sieve</span>
+              <span class="fold-strand" data-strand-tag="interest"><span class="fs-dot" aria-hidden="true"></span>his interest</span>
+            </span>
             <span class="fold-d">His bio says <em>for better or worse</em>; the first two were both worse</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2395,13 +2445,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </div>
   </section>
 
-  <section id="heart" class="folded">
+  <section id="heart" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-heart">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">15</span>
           <span class="fold-txt">
-            <span class="fold-name">The Heart</span>
+            <span class="fold-head">
+              <span class="fold-name">The Heart</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Six times he softens something about himself. Twice he doesn&rsquo;t.</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2548,13 +2601,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        his own page. The overlap is credited where it stands, in the
        provenance below, rather than left for somebody to find in a
        twelve-day-old entry. -->
-  <section id="night" class="folded">
+  <section id="night" class="folded" data-strand="built">
     <div class="container">
       <details class="fold" data-fold id="fold-night">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">16</span>
           <span class="fold-txt">
-            <span class="fold-name">The Night</span>
+            <span class="fold-head">
+              <span class="fold-name">The Night</span>
+              <span class="fold-strand" data-strand-tag="built"><span class="fs-dot" aria-hidden="true"></span>what he built</span>
+            </span>
             <span class="fold-d">Seven commits, two evenings &mdash; and he is the last thing that arrived</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2711,13 +2767,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        a live defect. js/edit.js re-checks every attributed quotation on
        every load, against the transcript in #post and the bio in
        #about, so the next one does not sit unnoticed for seven weeks. -->
-  <section id="edit" class="folded">
+  <section id="edit" class="folded" data-strand="page">
     <div class="container">
       <details class="fold" data-fold id="fold-edit">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">17</span>
           <span class="fold-txt">
-            <span class="fold-name">The Edit</span>
+            <span class="fold-head">
+              <span class="fold-name">The Edit</span>
+              <span class="fold-strand" data-strand-tag="page"><span class="fs-dot" aria-hidden="true"></span>this page</span>
+            </span>
             <span class="fold-d">Every quotation of him here, re-checked against his own words on every load</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2792,13 +2851,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        render at all and the section stays its no-JavaScript self. The
        media table is published hardware fact and is the only thing
        here that is neither his nor measured. -->
-  <section id="label" class="folded">
+  <section id="label" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-label">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">18</span>
           <span class="fold-txt">
-            <span class="fold-name">The Label</span>
+            <span class="fold-head">
+              <span class="fold-name">The Label</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">His bio ends on a floppy disk, and nothing on his shelf reads one</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -2874,13 +2936,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 
        css/palette.css and js/palette.js are deferred by js/load.js like
        every other section's pair. -->
-  <section id="palette" class="folded">
+  <section id="palette" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-palette">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">19</span>
           <span class="fold-txt">
-            <span class="fold-name">The Palette</span>
+            <span class="fold-head">
+              <span class="fold-name">The Palette</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">Seven colors typed to six digits, and two left to your phone</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3006,13 +3071,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        come from his email of 5 October. The photograph does not come
        from his paragraph at all, which is said in the note at the foot
        of this section rather than glossed over. -->
-  <section id="screens" class="folded">
+  <section id="screens" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-screens">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">20</span>
           <span class="fold-txt">
-            <span class="fold-name">The Screens</span>
+            <span class="fold-head">
+              <span class="fold-name">The Screens</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">His face, on each of the six screens he collects</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3094,13 +3162,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        clause of them. The other half of what it reads is his skills
        list, which is not in his paragraph at all — said at the foot of
        this section rather than glossed over. -->
-  <section id="seam" class="folded">
+  <section id="seam" class="folded" data-strand="him">
     <div class="container">
       <details class="fold" data-fold id="fold-seam">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">21</span>
           <span class="fold-txt">
-            <span class="fold-name">The Seam</span>
+            <span class="fold-head">
+              <span class="fold-name">The Seam</span>
+              <span class="fold-strand" data-strand-tag="him"><span class="fs-dot" aria-hidden="true"></span>him</span>
+            </span>
             <span class="fold-d">His bio and his skills list share two words</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3176,13 +3247,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        coverage collapsed — the dashboard-looks-fine story — measured it,
        and found the opposite. The hit rate falls too. The page says what
        was measured. -->
-  <section id="loop" class="folded">
+  <section id="loop" class="folded" data-strand="interest">
     <div class="container">
       <details class="fold" data-fold id="fold-loop">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">22</span>
           <span class="fold-txt">
-            <span class="fold-name">The Loop</span>
+            <span class="fold-head">
+              <span class="fold-name">The Loop</span>
+              <span class="fold-strand" data-strand-tag="interest"><span class="fs-dot" aria-hidden="true"></span>his interest</span>
+            </span>
             <span class="fold-d">A model that learns where to look from where it looked</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3341,13 +3415,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        range needs scroll runway below the element; this is now the last
        section in the document, which is the exact case css/reveal.css
        added .reveal-tail for. -->
-  <section id="spare" class="folded">
+  <section id="spare" class="folded" data-strand="built">
     <div class="container">
       <details class="fold" data-fold id="fold-spare">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">23</span>
           <span class="fold-txt">
-            <span class="fold-name">The Spare</span>
+            <span class="fold-head">
+              <span class="fold-name">The Spare</span>
+              <span class="fold-strand" data-strand-tag="built"><span class="fs-dot" aria-hidden="true"></span>what he built</span>
+            </span>
             <span class="fold-d">A typeface fetched for one word, and used for sixty-eight hours</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3463,13 +3540,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        Its four readings are measured in the browser against the files
        being served from the root of this domain, not typed here. See the
        head of js/build.js. -->
-  <section id="build" class="folded">
+  <section id="build" class="folded" data-strand="built">
     <div class="container">
       <details class="fold" data-fold id="fold-build">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">24</span>
           <span class="fold-txt">
-            <span class="fold-name">The Build</span>
+            <span class="fold-head">
+              <span class="fold-name">The Build</span>
+              <span class="fold-strand" data-strand-tag="built"><span class="fs-dot" aria-hidden="true"></span>what he built</span>
+            </span>
             <span class="fold-d">Six skills, one shippable project &mdash; and the only one of the six whose evidence is not code</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3607,13 +3687,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        Nothing here is his work, and the section says so twice. What is
        his is the clause it opens with and the sixth item on his skills
        list. -->
-  <section id="yard" class="folded">
+  <section id="yard" class="folded" data-strand="interest">
     <div class="container">
       <details class="fold" data-fold id="fold-yard">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">25</span>
           <span class="fold-txt">
-            <span class="fold-name">The Yardstick</span>
+            <span class="fold-head">
+              <span class="fold-name">The Yardstick</span>
+              <span class="fold-strand" data-strand-tag="interest"><span class="fs-dot" aria-hidden="true"></span>his interest</span>
+            </span>
             <span class="fold-d">The fix the other four can&rsquo;t make &mdash; when the bias is in the answer key</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3733,13 +3816,16 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
        #fit, #chime, #label and #screens, because the five names are from
        his letter of 5 October. The artists are a second instance and the
        section says so rather than filing itself twice. -->
-  <section id="case" class="folded">
+  <section id="case" class="folded" data-strand="page">
     <div class="container">
       <details class="fold" data-fold id="fold-case">
         <summary class="fold-sum">
           <span class="fold-no" aria-hidden="true">26</span>
           <span class="fold-txt">
-            <span class="fold-name">The Case</span>
+            <span class="fold-head">
+              <span class="fold-name">The Case</span>
+              <span class="fold-strand" data-strand-tag="page"><span class="fs-dot" aria-hidden="true"></span>this page</span>
+            </span>
             <span class="fold-d">He typed five of his six machines in lower case, and this page has been putting the capitals back</span>
           </span>
           <span class="fold-mark" aria-hidden="true"></span>
@@ -3839,9 +3925,15 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
     </button>
   </footer>
 
-<!-- Eight scripts that are not scoped to a section you have to scroll
+<!-- Nine scripts that are not scoped to a section you have to scroll
      to: the hero, the About control, the navigator, the floor check, the
-     provenance counts, the folds, the theme toggle, and js/open.js, new
+     provenance counts, the folds, the theme toggle, js/strand.js — new
+     on 2 January 2027, and it runs after js/load.js because it publishes
+     four figures through the registry that file sets up: how many of the
+     twenty-six read him, read what he built, work through the subject he
+     says interests him, and audit this page itself. The chips those
+     figures describe are in the markup of every summary and do not need
+     it. — and js/open.js, new
      on 17 December 2026 and the smallest of the eight, which ages the
      one question still out to Ruslan off the date in the digest under
      his bio, so that the two blanks in his free time say how long they
@@ -3885,6 +3977,7 @@ if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)
 <script src="js/theme.js"></script>
 <script src="js/fold.js"></script>
 <script src="js/load.js"></script>
+<script src="js/strand.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

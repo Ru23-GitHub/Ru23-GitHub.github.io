@@ -83,7 +83,7 @@
       'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
       'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
       'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three',
-      'twenty-four', 'twenty-six', 'twenty-six'];
+      'twenty-four', 'twenty-five', 'twenty-six'];
     var n = WORDS[folds.length] || String(folds.length);
 
     var label = function () {

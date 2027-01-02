@@ -322,3 +322,64 @@ section[id],
 @media (prefers-reduced-motion: reduce){
   .rail-chev{ transition:none; }
 }
+
+/* ---------- narrowing the twenty-six to one strand ----------
+
+   Added 2 January 2027 with the strand chips in css/fold.css. The
+   buttons are hidden in the markup and shown by js/strand.js: without
+   that file nothing can filter, so offering the control would be a lie,
+   and the list stays what it has always been — all twenty-six, in page
+   order. The counts in the labels are written by that script off the
+   document, so they cannot be typed wrong here. */
+
+.rail-strands{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:0 0 11px;
+  padding:0;
+  list-style:none;
+}
+
+.rail-st{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  letter-spacing:var(--track-wide);
+  text-transform:uppercase;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:var(--radius-pill);
+  padding:4px 10px;
+  cursor:pointer;
+}
+
+.rail-st .fs-dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--st-page);
+}
+.rail-st[data-strand-tag="him"] .fs-dot{ background:var(--st-him); }
+.rail-st[data-strand-tag="built"] .fs-dot{ background:var(--st-built); }
+.rail-st[data-strand-tag="interest"] .fs-dot{ background:var(--st-interest); }
+.rail-st[data-strand-tag="page"] .fs-dot{ background:var(--st-page); }
+
+.rail-st:hover{ color:var(--text); border-color:var(--muted); }
+
+.rail-st:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.rail-st[aria-pressed="true"]{
+  color:var(--text);
+  border-color:var(--muted);
+  background:var(--bg-alt);
+}
+
+.rail-st-n{ color:var(--muted); font-variant-numeric:tabular-nums; }
+.rail-st[aria-pressed="true"] .rail-st-n{ color:var(--accent); }
+
+.rail-list li[hidden]{ display:none; }
